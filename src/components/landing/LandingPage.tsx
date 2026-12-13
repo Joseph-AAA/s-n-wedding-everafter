@@ -1,0 +1,250 @@
+"use client";
+
+import { useCallback, useRef, useState } from "react";
+import { motion, useAnimate, useReducedMotion } from "framer-motion";
+import { brideFullName, groomFullName, wedding } from "@/data/wedding";
+import { displayDate } from "@/lib/date";
+import { sections, type SectionId } from "@/lib/sections";
+import { Logo } from "@/components/shared/Logo";
+import { MusicToggle } from "@/components/shared/MusicToggle";
+import { useMusic } from "@/components/shared/MusicProvider";
+import { SceneBackdrop } from "@/components/shared/SceneBackdrop";
+import { HeartDivider, Laurel } from "@/components/shared/Ornaments";
+import { ArrowRightIcon, EnvelopeIcon } from "@/components/shared/Icons";
+import { Envelope } from "./Envelope";
+import { Pedestal } from "./Pedestal";
+
+const ease = [0.22, 1, 0.36, 1] as const;
+
+interface LandingPageProps {
+  /** Called once the opening animation has finished. */
+  onOpened: (target?: SectionId) => void;
+}
+
+export function LandingPage({ onOpened }: LandingPageProps) {
+  const [scope, animate] = useAnimate();
+  const reduce = useReducedMotion();
+  const { isPlaying, play } = useMusic();
+  const [opening, setOpening] = useState(false);
+  const openingRef = useRef(false);
+  // The S&N seal toggles the envelope open / closed as a preview.
+  const [envOpen, setEnvOpen] = useState(false);
+  const envOpenRef = useRef(false);
+  const [busy, setBusy] = useState(false);
+  const busyRef = useRef(false);
+  const date = displayDate(wedding.event.date);
+
+  const t = useCallback((seconds: number) => (reduce ? 0.01 : seconds), [reduce]);
+
+  const startMusic = useCallback(() => {
+    // Called from a click (a user gesture), so this is not autoplay.
+    if (wedding.music.startOnOpen && !isPlaying) play();
+  }, [isPlaying, play]);
+
+  /** Seal pulses, ribbon slips away, flap swings open, letter rises. */
+  const openEnvelope = useCallback(async () => {
+    animate("[data-title]", { opacity: 0.25, filter: "blur(2px)" }, { duration: t(0.6) });
+    animate("[data-env-ribbon]", { opacity: 0, scale: 0.92 }, { duration: t(0.45) });
+    await animate("[data-env-seal]", { scale: [1, 1.14, 1] }, { duration: t(0.45), ease: "easeInOut" });
+    // The flap slips behind the letter once it passes vertical
+    await animate(
+      "[data-env-flap]",
+      { rotateX: [0, -180], zIndex: [30, 30, 5] },
+      { duration: t(0.8), ease: [0.45, 0, 0.2, 1], zIndex: { duration: t(0.8), times: [0, 0.5, 0.51] } },
+    );
+    await animate("[data-env-letter]", { y: "-62%", scale: 1.04 }, { duration: t(0.85), ease });
+  }, [animate, t]);
+
+  /** Exactly the reverse: letter slides back in, flap closes, ribbon returns. */
+  const closeEnvelope = useCallback(async () => {
+    await animate("[data-env-letter]", { y: 0, scale: 1 }, { duration: t(0.7), ease });
+    await animate(
+      "[data-env-flap]",
+      { rotateX: [-180, 0], zIndex: [5, 5, 30] },
+      { duration: t(0.75), ease: [0.45, 0, 0.2, 1], zIndex: { duration: t(0.75), times: [0, 0.5, 0.51] } },
+    );
+    animate("[data-env-ribbon]", { opacity: 1, scale: 1 }, { duration: t(0.45) });
+    animate("[data-title]", { opacity: 1, filter: "blur(0px)" }, { duration: t(0.6) });
+    await animate("[data-env-seal]", { scale: [1, 1.1, 1] }, { duration: t(0.4), ease: "easeInOut" });
+  }, [animate, t]);
+
+  const toggleSeal = useCallback(async () => {
+    if (busyRef.current || openingRef.current) return;
+    busyRef.current = true;
+    setBusy(true);
+    if (envOpenRef.current) {
+      await closeEnvelope();
+      envOpenRef.current = false;
+      setEnvOpen(false);
+    } else {
+      startMusic();
+      await openEnvelope();
+      envOpenRef.current = true;
+      setEnvOpen(true);
+    }
+    busyRef.current = false;
+    setBusy(false);
+  }, [closeEnvelope, openEnvelope, startMusic]);
+
+  const open = useCallback(
+    async (target?: SectionId) => {
+      if (openingRef.current || busyRef.current) return;
+      openingRef.current = true;
+      setOpening(true);
+      startMusic();
+
+      if (reduce) {
+        await animate(scope.current, { opacity: 0 }, { duration: 0.35 });
+        onOpened(target);
+        return;
+      }
+
+      // Steady the envelope, open it (unless the seal already did), then lift away.
+      animate("[data-env-float]", { y: 0 }, { duration: 0.3 });
+      if (!envOpenRef.current) await openEnvelope();
+      animate("[data-env-seal]", { opacity: 0, scale: 0.6 }, { duration: 0.4 });
+      animate("[data-bloom]", { opacity: [0, 1] }, { duration: 0.7, ease: "easeOut" });
+      await animate("[data-env-stage]", { scale: 1.6, y: "-12%" }, { duration: 0.75, ease: [0.6, 0, 0.4, 1] });
+      onOpened(target);
+    },
+    [animate, onOpened, openEnvelope, reduce, scope, startMusic],
+  );
+
+  const reveal = (i: number) => ({
+    initial: { opacity: 0, y: reduce ? 0 : 18, filter: reduce ? "none" : "blur(6px)" },
+    animate: { opacity: 1, y: 0, filter: "blur(0px)" },
+    transition: { duration: 1.1, delay: 0.25 + i * 0.18, ease },
+  });
+
+  return (
+    <motion.main
+      ref={scope}
+      className="relative isolate min-h-[100svh] overflow-hidden"
+      exit={{ opacity: 0 }}
+      transition={{ duration: 0.35 }}
+    >
+      <SceneBackdrop horizon={62} />
+
+      {/* warm bloom used at the end of the opening */}
+      <div
+        data-bloom
+        className="pointer-events-none absolute inset-0 z-50 opacity-0"
+        style={{ background: "radial-gradient(circle at 50% 55%, #fffaf0 0%, #fbe9d3 45%, #f4dccb 100%)" }}
+      />
+
+      <div className="relative z-10 mx-auto flex min-h-[100svh] max-w-6xl flex-col px-5 pb-8 pt-5 sm:px-8">
+        {/* Header */}
+        <header className="flex items-start justify-between">
+          <Logo tone="light" size="md" className="mt-3 origin-top-left scale-[.82] sm:scale-100" />
+          <div className="hidden sm:block">
+            <MusicToggle tone="light" />
+          </div>
+          <div className="sm:hidden">
+            <MusicToggle tone="light" compact />
+          </div>
+        </header>
+
+        {/* Title block */}
+        <section data-title className="mt-10 flex flex-col items-center text-center text-white sm:mt-6" aria-label="Invitation">
+          <motion.p {...reveal(0)} className="font-display text-[11px] uppercase tracking-invite text-white/95 drop-shadow sm:text-sm">
+            {wedding.copy.cordiallyInvited}
+          </motion.p>
+          <motion.div {...reveal(0.5)} className="mt-2 w-full">
+            <HeartDivider width={360} color="#fbe6c0" className="mx-auto" />
+          </motion.div>
+          <motion.p {...reveal(1)} className="mt-1 font-script text-[40px] leading-tight text-white drop-shadow-[0_2px_8px_rgba(110,60,40,.45)] sm:text-[56px]">
+            {wedding.copy.weddingOf}
+          </motion.p>
+
+          <motion.div {...reveal(2)} className="relative mt-1 flex items-center justify-center gap-2 sm:gap-6">
+            <Laurel size={150} color="#f6dfb1" className="hidden shrink-0 sm:block" />
+            <h1 className="font-display font-medium italic leading-[1.05] text-white drop-shadow-[0_3px_10px_rgba(100,50,30,.5)]">
+              <span className="block text-[34px] sm:text-[54px] lg:text-[62px]">{groomFullName}</span>
+              <span className="my-[-0.1em] block font-script text-[46px] not-italic text-[#ffe8bd] drop-shadow-[0_0_12px_rgba(255,220,160,.6)] sm:text-[64px]">&amp;</span>
+              <span className="block text-[34px] sm:text-[54px] lg:text-[62px]">{brideFullName}</span>
+            </h1>
+            <Laurel size={150} color="#f6dfb1" flip className="hidden shrink-0 sm:block" />
+          </motion.div>
+
+          <motion.p {...reveal(3)} className="mt-4 font-display text-lg uppercase tracking-[0.42em] text-white drop-shadow sm:text-2xl">
+            {date.day} {date.month} {date.year}
+          </motion.p>
+          <motion.div {...reveal(3.5)} className="mt-2 w-full">
+            <HeartDivider width={340} color="#fbe6c0" className="mx-auto" />
+          </motion.div>
+        </section>
+
+        {/* Envelope on its pedestal */}
+        <motion.div
+          initial={{ opacity: 0, y: reduce ? 0 : 40, scale: reduce ? 1 : 0.96 }}
+          animate={{ opacity: 1, y: 0, scale: 1 }}
+          transition={{ duration: 1.3, delay: 0.9, ease }}
+          className="relative mx-auto mt-10 w-full max-w-[600px] sm:mt-12"
+        >
+          <div data-env-stage className="relative">
+            <div data-env-float className={`relative z-10 ${opening ? "" : "animate-float"}`}>
+              <div className="relative z-10 mx-auto w-[86%]">
+                <Envelope isOpen={envOpen} onSealClick={toggleSeal} sealDisabled={busy || opening} />
+              </div>
+            </div>
+            <Pedestal className="relative -mt-[9%] h-[clamp(70px,16vw,110px)] w-full" />
+          </div>
+
+          {/* Open Invitation CTA */}
+          <div className="relative z-20 -mt-[clamp(28px,7vw,48px)] flex justify-center">
+            <motion.button
+              type="button"
+              onClick={() => open()}
+              disabled={opening}
+              whileHover={reduce ? undefined : { scale: 1.03 }}
+              whileTap={{ scale: 0.97 }}
+              className="group relative inline-flex h-14 items-center gap-3 overflow-hidden rounded-full border-2 border-[#f6d58e] bg-[linear-gradient(180deg,rgba(120,84,56,.88),rgba(86,58,40,.92))] px-8 font-display text-[22px] text-ivory shadow-[0_0_0_4px_rgba(255,226,160,.18),0_0_28px_rgba(255,206,120,.65),0_10px_30px_rgba(60,30,10,.4)] backdrop-blur-sm transition-shadow duration-500 hover:shadow-[0_0_0_5px_rgba(255,226,160,.28),0_0_44px_rgba(255,206,120,.9),0_12px_34px_rgba(60,30,10,.45)] sm:h-16 sm:px-12 sm:text-[26px]"
+            >
+              <span className="pointer-events-none absolute inset-y-0 left-0 w-1/3 animate-shimmer bg-gradient-to-r from-transparent via-white/25 to-transparent" />
+              <EnvelopeIcon size={26} className="relative" />
+              <span className="relative">{wedding.copy.openInvitation}</span>
+              <ArrowRightIcon size={22} className="relative transition-transform duration-300 group-hover:translate-x-1" />
+            </motion.button>
+          </div>
+        </motion.div>
+
+        {/* Section previews */}
+        <motion.nav
+          aria-label="Invitation sections"
+          initial={{ opacity: 0 }}
+          animate={{ opacity: 1 }}
+          transition={{ duration: 1, delay: 1.6 }}
+          className="mx-auto mt-10 grid w-full max-w-3xl grid-cols-5 sm:mt-14"
+        >
+          {sections
+            .filter((s) => s.inLandingPreview)
+            .map(({ id, previewLabel, Icon }, i) => (
+              <button
+                key={id}
+                type="button"
+                onClick={() => open(id)}
+                disabled={opening}
+                className={`group flex flex-col items-center gap-2 px-1 py-2 text-white transition-colors hover:text-gold-light ${
+                  i > 0 ? "border-l border-white/40" : ""
+                }`}
+              >
+                <Icon size={30} className="drop-shadow-[0_1px_3px_rgba(70,35,40,.55)] transition-transform duration-300 group-hover:-translate-y-0.5 sm:size-9" />
+                <span className="font-display text-[12px] leading-tight drop-shadow-[0_1px_3px_rgba(70,35,40,.65)] sm:text-[17px]">{previewLabel}</span>
+              </button>
+            ))}
+        </motion.nav>
+
+        {/* Footer brand */}
+        <motion.footer
+          initial={{ opacity: 0 }}
+          animate={{ opacity: 1 }}
+          transition={{ duration: 1, delay: 1.9 }}
+          className="mt-auto flex flex-col items-center pt-12"
+        >
+          <Logo tone="light" size="lg" showSubtitle={false} showTagline />
+          <HeartDivider width={260} color="#f3d9a4" className="mt-3" />
+        </motion.footer>
+      </div>
+    </motion.main>
+  );
+}

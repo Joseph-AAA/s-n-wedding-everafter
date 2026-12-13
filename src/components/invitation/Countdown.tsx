@@ -1,0 +1,82 @@
+"use client";
+
+import { useEffect, useMemo, useState } from "react";
+import { AnimatePresence, motion, useReducedMotion } from "framer-motion";
+import { wedding } from "@/data/wedding";
+import { countdownTo, zonedTimeToUtc, type CountdownParts } from "@/lib/date";
+import { Laurel } from "@/components/shared/Ornaments";
+import { Reveal } from "@/components/shared/Reveal";
+
+/** B. Live countdown to the ceremony, computed in the venue's time zone. */
+export function Countdown() {
+  const target = useMemo(
+    () => zonedTimeToUtc(wedding.event.date, wedding.event.ceremonyTime, wedding.event.timeZone),
+    [],
+  );
+  // Rendered client-side only so server and client markup always match.
+  const [parts, setParts] = useState<CountdownParts | null>(null);
+
+  useEffect(() => {
+    const tick = () => setParts(countdownTo(target));
+    tick();
+    const id = window.setInterval(tick, 1000);
+    return () => window.clearInterval(id);
+  }, [target]);
+
+  const units: { key: keyof Omit<CountdownParts, "isComplete">; label: string }[] = [
+    { key: "days", label: "Days" },
+    { key: "hours", label: "Hours" },
+    { key: "minutes", label: "Minutes" },
+    { key: "seconds", label: "Seconds" },
+  ];
+
+  return (
+    <section aria-labelledby="countdown-heading" className="relative px-4 pt-4">
+      <Reveal className="text-center">
+        <h2 id="countdown-heading" className="font-display text-[13px] uppercase tracking-invite text-cocoa sm:text-[15px]">
+          {parts?.isComplete ? wedding.copy.countdownComplete : wedding.copy.countdownHeading}
+        </h2>
+      </Reveal>
+      <Reveal delay={0.1} className="mx-auto mt-4 flex max-w-3xl items-center justify-center gap-2 sm:gap-6">
+        <Laurel size={60} className="hidden shrink-0 -rotate-[70deg] sm:block" />
+        <div className="grid grid-cols-4 gap-2.5 sm:gap-5" role="timer" aria-live="off">
+          {units.map(({ key, label }) => (
+            <div
+              key={key}
+              className="relative flex h-[78px] w-[70px] flex-col items-center justify-center rounded-xl border border-gold/50 bg-gradient-to-b from-white/90 to-[#fbefe6]/90 shadow-[0_6px_18px_rgba(150,100,60,.15),inset_0_1px_0_#fff] sm:h-[88px] sm:w-[100px]"
+            >
+              <Digit value={parts ? String(parts[key]).padStart(2, "0") : "--"} />
+              <span className="font-display text-[13px] text-cocoa-soft sm:text-[15px]">{label}</span>
+            </div>
+          ))}
+        </div>
+        <Laurel size={60} flip className="hidden shrink-0 rotate-[70deg] sm:block" />
+      </Reveal>
+      {parts && (
+        <p className="sr-only">
+          {parts.days} days, {parts.hours} hours and {parts.minutes} minutes until the wedding.
+        </p>
+      )}
+    </section>
+  );
+}
+
+function Digit({ value }: { value: string }) {
+  const reduce = useReducedMotion();
+  return (
+    <span className="relative block h-[36px] overflow-hidden font-display text-[32px] font-medium leading-[36px] text-cocoa sm:h-[42px] sm:text-[38px] sm:leading-[42px]">
+      <AnimatePresence mode="popLayout" initial={false}>
+        <motion.span
+          key={value}
+          initial={reduce ? { opacity: 0 } : { y: "-100%", opacity: 0 }}
+          animate={{ y: 0, opacity: 1 }}
+          exit={reduce ? { opacity: 0 } : { y: "100%", opacity: 0 }}
+          transition={{ duration: 0.45, ease: [0.22, 1, 0.36, 1] }}
+          className="block tabular-nums"
+        >
+          {value}
+        </motion.span>
+      </AnimatePresence>
+    </span>
+  );
+}

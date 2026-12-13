@@ -1,0 +1,41 @@
+"use client";
+
+import { motion } from "framer-motion";
+import { TopNav } from "./TopNav";
+import { HeroInvitation } from "./HeroInvitation";
+import { Countdown } from "./Countdown";
+import { WeddingDetails } from "./WeddingDetails";
+import { FamiliesPreview } from "./FamiliesPreview";
+import { StoryPreview } from "./StoryPreview";
+import { GalleryPreview } from "./GalleryPreview";
+import { RsvpVenue } from "./RsvpVenue";
+import { Footer } from "./Footer";
+
+/** The full invitation experience revealed after the envelope opens. */
+export function InvitationPage() {
+  return (
+    <motion.div
+      initial={{ opacity: 0 }}
+      animate={{ opacity: 1 }}
+      exit={{ opacity: 0 }}
+      transition={{ duration: 0.9, ease: "easeOut" }}
+      className="relative min-h-screen overflow-x-clip"
+      style={{
+        background:
+          "radial-gradient(ellipse 80% 40% at 50% 40%, rgba(255,250,244,.9), transparent 70%), linear-gradient(180deg, #f7e6dc 0%, #fbefe7 30%, #f8e6de 60%, #f4dcd3 100%)",
+      }}
+    >
+      <TopNav />
+      <main>
+        <HeroInvitation />
+        <Countdown />
+        <WeddingDetails />
+        <FamiliesPreview />
+        <StoryPreview />
+        <GalleryPreview />
+        <RsvpVenue />
+      </main>
+      <Footer />
+    </motion.div>
+  );
+}

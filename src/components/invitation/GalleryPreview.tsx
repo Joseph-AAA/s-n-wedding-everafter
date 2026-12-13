@@ -1,0 +1,92 @@
+"use client";
+
+import { useCallback, useEffect, useRef, useState } from "react";
+import { motion } from "framer-motion";
+import { wedding } from "@/data/wedding";
+import { PhotoFrame } from "@/components/shared/PhotoFrame";
+import { GoldButton } from "@/components/shared/GoldButton";
+import { ArrowRightIcon, ChevronLeftIcon, ChevronRightIcon } from "@/components/shared/Icons";
+import { Reveal } from "@/components/shared/Reveal";
+import { SectionHeading } from "./SectionHeading";
+
+/** E. Gallery preview — a snap-scrolling strip of photo cards with arrows. */
+export function GalleryPreview() {
+  const trackRef = useRef<HTMLDivElement>(null);
+  const [canPrev, setCanPrev] = useState(false);
+  const [canNext, setCanNext] = useState(true);
+
+  const update = useCallback(() => {
+    const el = trackRef.current;
+    if (!el) return;
+    setCanPrev(el.scrollLeft > 4);
+    setCanNext(el.scrollLeft + el.clientWidth < el.scrollWidth - 4);
+  }, []);
+
+  useEffect(() => {
+    update();
+    const el = trackRef.current;
+    el?.addEventListener("scroll", update, { passive: true });
+    window.addEventListener("resize", update);
+    return () => {
+      el?.removeEventListener("scroll", update);
+      window.removeEventListener("resize", update);
+    };
+  }, [update]);
+
+  const page = (dir: 1 | -1) => {
+    const el = trackRef.current;
+    if (!el) return;
+    const card = el.querySelector<HTMLElement>("[data-card]");
+    const step = card ? card.offsetWidth + 20 : el.clientWidth * 0.8;
+    el.scrollBy({ left: dir * step, behavior: "smooth" });
+  };
+
+  const arrow = "flex h-10 w-10 shrink-0 items-center justify-center rounded-full border border-gold/60 bg-white/80 text-cocoa shadow-[0_3px_12px_rgba(169,124,60,.2)] transition-all hover:bg-white hover:shadow-[0_5px_16px_rgba(169,124,60,.3)] disabled:opacity-35 disabled:hover:shadow-none";
+
+  return (
+    <section id="gallery" aria-labelledby="gallery-heading" className="relative scroll-mt-24 px-2 pt-12 sm:px-4">
+      <SectionHeading id="gallery-heading">{wedding.copy.galleryHeading}</SectionHeading>
+
+      <Reveal delay={0.1} className="mx-auto mt-7 flex max-w-6xl items-center gap-2 sm:gap-4">
+        <button type="button" className={`${arrow} hidden sm:flex`} onClick={() => page(-1)} disabled={!canPrev} aria-label="Previous photos">
+          <ChevronLeftIcon size={20} />
+        </button>
+        <div
+          ref={trackRef}
+          className="no-scrollbar flex flex-1 snap-x snap-mandatory gap-5 overflow-x-auto scroll-smooth px-2 py-3"
+          role="region"
+          aria-label="Photo gallery preview"
+          tabIndex={0}
+        >
+          {wedding.gallery.map((photo, i) => (
+            <motion.figure
+              key={i}
+              data-card
+              whileHover={{ y: -4 }}
+              transition={{ type: "spring", stiffness: 300, damping: 22 }}
+              className="w-[72%] shrink-0 snap-start overflow-hidden rounded-2xl border-[3px] border-white bg-white shadow-[0_10px_24px_-8px_rgba(120,80,50,.35)] sm:w-[calc((100%-40px)/3)] lg:w-[calc((100%-60px)/4)]"
+            >
+              <PhotoFrame photo={photo} className="aspect-[4/3] w-full" />
+              <figcaption className="sr-only">{photo.alt}</figcaption>
+            </motion.figure>
+          ))}
+        </div>
+        <button type="button" className={`${arrow} hidden sm:flex`} onClick={() => page(1)} disabled={!canNext} aria-label="Next photos">
+          <ChevronRightIcon size={20} />
+        </button>
+      </Reveal>
+
+      <div className="mt-5 flex items-center justify-center gap-3">
+        <button type="button" className={`${arrow} sm:hidden`} onClick={() => page(-1)} disabled={!canPrev} aria-label="Previous photos">
+          <ChevronLeftIcon size={18} />
+        </button>
+        <GoldButton href={wedding.routes.gallery} variant="outline" size="sm">
+          View Gallery <ArrowRightIcon size={16} />
+        </GoldButton>
+        <button type="button" className={`${arrow} sm:hidden`} onClick={() => page(1)} disabled={!canNext} aria-label="Next photos">
+          <ChevronRightIcon size={18} />
+        </button>
+      </div>
+    </section>
+  );
+}

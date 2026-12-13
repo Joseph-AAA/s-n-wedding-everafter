@@ -1,0 +1,54 @@
+import { wedding } from "@/data/wedding";
+
+interface LogoProps {
+  tone?: "light" | "dark";
+  size?: "sm" | "md" | "lg";
+  showSubtitle?: boolean;
+  showTagline?: boolean;
+  className?: string;
+}
+
+/** EverAfter Studio wordmark with the looping heart flourish. */
+export function Logo({ tone = "light", size = "md", showSubtitle = true, showTagline = false, className = "" }: LogoProps) {
+  const text = tone === "light" ? "text-gold-gradient" : "text-cocoa-gradient";
+  const stroke = tone === "light" ? "#f3d9a4" : "#b88a4c";
+  const sub = tone === "light" ? "text-white/95 drop-shadow-[0_1px_2px_rgba(70,35,40,.55)]" : "text-cocoa-soft";
+  const sizes = {
+    sm: { word: "text-[22px]", heart: 26, sub: "text-[8px]" },
+    md: { word: "text-[28px] sm:text-[30px]", heart: 32, sub: "text-[9px]" },
+    lg: { word: "text-[34px] sm:text-[38px]", heart: 42, sub: "text-[10px]" },
+  }[size];
+
+  return (
+    <div className={`flex flex-col items-center leading-none ${className}`}>
+      <div className="relative">
+        <svg
+          width={sizes.heart}
+          height={sizes.heart * 0.8}
+          viewBox="0 0 40 32"
+          className="absolute left-1/2 -top-[0.62em] -translate-x-1/2 drop-shadow-[0_1px_2px_rgba(80,40,10,0.25)]"
+          aria-hidden="true"
+        >
+          <path
+            d="M20 29C8 21 3 15 4.5 9.2 6 3.4 13.6 2 17.2 6.4 18.6 8 19.4 9.6 20 11c.6-1.4 1.4-3 2.8-4.6C26.4 2 34 3.4 35.5 9.2 37 15 32 21 20 29Zm0 0c-2 2-5 2.6-7.5 2"
+            fill="none"
+            stroke={stroke}
+            strokeWidth="1.4"
+            strokeLinecap="round"
+          />
+        </svg>
+        <span className={`font-display ${sizes.word} font-medium tracking-[0.01em] ${text} ${tone === "light" ? "drop-shadow-[0_1px_3px_rgba(70,35,30,0.55)]" : "drop-shadow-[0_1px_1px_rgba(60,30,10,0.2)]"}`}>
+          {wedding.studio.name}
+        </span>
+      </div>
+      {showSubtitle && (
+        <span className={`mt-1.5 font-display uppercase ${sizes.sub} tracking-[0.35em] ${sub}`}>{wedding.studio.subtitle}</span>
+      )}
+      {showTagline && (
+        <span className={`mt-2.5 font-display uppercase text-[10px] sm:text-[11px] tracking-[0.3em] ${sub}`}>
+          {wedding.studio.tagline}
+        </span>
+      )}
+    </div>
+  );
+}

@@ -1,0 +1,48 @@
+"use client";
+
+import { motion } from "framer-motion";
+import { useMusic } from "./MusicProvider";
+import { MusicIcon, WavesIcon } from "./Icons";
+
+interface MusicToggleProps {
+  /** "light" for dark/dusk backgrounds (landing), "dark" for cream backgrounds. */
+  tone?: "light" | "dark";
+  compact?: boolean;
+}
+
+export function MusicToggle({ tone = "light", compact = false }: MusicToggleProps) {
+  const { isPlaying, toggle } = useMusic();
+  const colors =
+    tone === "light"
+      ? "border-white/60 text-white hover:bg-white/15 shadow-[0_0_18px_rgba(255,230,190,0.25)]"
+      : "border-gold/60 text-cocoa hover:bg-white/50 shadow-[0_2px_12px_rgba(169,124,60,0.15)]";
+
+  return (
+    <button
+      type="button"
+      data-music-toggle
+      onClick={toggle}
+      aria-pressed={isPlaying}
+      aria-label={isPlaying ? "Turn music off" : "Turn music on"}
+      className={`group relative inline-flex items-center gap-2 rounded-full border bg-white/5 backdrop-blur-sm transition-all duration-300 ${colors} ${
+        compact ? "h-10 w-10 justify-center" : "h-10 px-4"
+      }`}
+    >
+      <motion.span
+        animate={isPlaying ? { rotate: [0, -8, 8, 0] } : { rotate: 0 }}
+        transition={isPlaying ? { duration: 2.4, repeat: Infinity, ease: "easeInOut" } : {}}
+        className="inline-flex"
+      >
+        <MusicIcon size={17} />
+      </motion.span>
+      {!compact && (
+        <>
+          <span className="font-display text-[15px] font-medium tracking-wide">
+            {isPlaying ? "Music On" : "Music Off"}
+          </span>
+          <WavesIcon size={16} muted={!isPlaying} className={isPlaying ? "animate-twinkle" : "opacity-70"} />
+        </>
+      )}
+    </button>
+  );
+}

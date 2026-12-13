@@ -1,0 +1,149 @@
+"use client";
+
+import { motion, useReducedMotion } from "framer-motion";
+import { brideFullName, groomFullName, wedding } from "@/data/wedding";
+import { displayDate } from "@/lib/date";
+import { SceneBackdrop } from "@/components/shared/SceneBackdrop";
+import { Lantern } from "@/components/shared/Lantern";
+import { WaxSeal } from "@/components/shared/WaxSeal";
+import { BlossomBranch, FloralSpray } from "@/components/shared/Blossoms";
+import { CornerFlourish, HeartDivider, Laurel } from "@/components/shared/Ornaments";
+
+const ease = [0.22, 1, 0.36, 1] as const;
+
+/** A. Wedding introduction — the invitation card rising out of its envelope. */
+export function HeroInvitation() {
+  const reduce = useReducedMotion();
+  const date = displayDate(wedding.event.date);
+
+  const item = (i: number) => ({
+    initial: { opacity: 0, y: reduce ? 0 : 14, filter: reduce ? "none" : "blur(5px)" },
+    animate: { opacity: 1, y: 0, filter: "blur(0px)" },
+    transition: { duration: 1, delay: 0.7 + i * 0.13, ease },
+  });
+
+  return (
+    <section id="invitation" className="relative isolate overflow-hidden pb-10 pt-24 sm:pt-28" aria-label="Wedding invitation">
+      <SceneBackdrop horizon={68} lanterns={false} />
+      {/* fade the scene into the cream content below */}
+      <div className="pointer-events-none absolute inset-x-0 bottom-0 h-40 bg-gradient-to-b from-transparent to-[#f7e6dc]" />
+
+      {/* Illuminated lanterns flanking the card */}
+      <div className="pointer-events-none absolute inset-x-0 bottom-[14%] z-[5] mx-auto flex max-w-6xl justify-between px-1 sm:px-6">
+        <Lantern height={250} delay={0} className="origin-bottom scale-[.42] sm:scale-75 lg:scale-100 -ml-10 sm:ml-0" />
+        <Lantern height={250} delay={1.1} className="origin-bottom scale-[.42] sm:scale-75 lg:scale-100 -mr-10 sm:mr-0" />
+      </div>
+
+      <div className="relative z-10 mx-auto w-full max-w-[640px] px-3 sm:px-0">
+        {/* Back of the open envelope */}
+        <motion.div
+          initial={{ opacity: 0, y: reduce ? 0 : 30 }}
+          animate={{ opacity: 1, y: 0 }}
+          transition={{ duration: 0.9, ease }}
+          className="absolute inset-x-3 bottom-0 h-[34%] sm:inset-x-0"
+        >
+          <div className="absolute inset-0 rounded-b-md paper-texture shadow-[0_30px_50px_-20px_rgba(90,50,30,.55)]" />
+          {/* opened flap edges peeking at the sides */}
+          <svg viewBox="0 0 300 40" preserveAspectRatio="none" className="absolute -top-[10%] inset-x-0 h-[22%] w-full">
+            <path d="M0 40 18 0H282L300 40Z" fill="#f3e5d1" />
+            <path d="M0 40 18 0H282L300 40" fill="none" stroke="#c9a063" strokeWidth="1" />
+          </svg>
+        </motion.div>
+
+        {/* The invitation card */}
+        <motion.article
+          initial={{ opacity: 0, y: reduce ? 0 : 140 }}
+          animate={{ opacity: 1, y: 0 }}
+          transition={{ duration: 1.4, delay: 0.2, ease }}
+          className="relative z-10 mx-[4%] rounded-[10px] paper-texture px-5 pb-[clamp(88px,22vw,140px)] pt-9 text-center shadow-[0_18px_40px_-12px_rgba(110,70,40,.45)] sm:px-12 sm:pt-11"
+        >
+          <div className="pointer-events-none absolute inset-[8px] rounded-[6px] border border-gold/45" />
+          <CornerFlourish size={56} className="absolute left-2 top-2" />
+          <CornerFlourish size={56} className="absolute right-2 top-2 rotate-90" />
+
+          <motion.p {...item(0)} className="font-display text-[11px] uppercase tracking-invite text-cocoa sm:text-[13px]">
+            {wedding.copy.cordiallyInvited}
+          </motion.p>
+          <motion.p {...item(1)} className="mt-1 font-script text-[34px] text-gold-deep sm:text-[44px]">
+            {wedding.copy.weddingOf}
+          </motion.p>
+
+          <motion.div {...item(2)} className="relative flex items-center justify-center">
+            <Laurel size={92} className="absolute -left-3 top-[55%] hidden -translate-y-1/2 sm:block" />
+            <h1 className="font-display font-semibold italic leading-[1.08] text-cocoa-gradient">
+              <span className="block text-[30px] sm:text-[44px]">{groomFullName}</span>
+              <span className="block font-script text-[30px] font-normal not-italic text-gold-deep sm:text-[38px]">&amp;</span>
+              <span className="block text-[30px] sm:text-[44px]">{brideFullName}</span>
+            </h1>
+            <Laurel size={92} flip className="absolute -right-3 top-[55%] hidden -translate-y-1/2 sm:block" />
+          </motion.div>
+
+          <motion.div {...item(3)}>
+            <HeartDivider width={280} className="mx-auto mt-3" />
+          </motion.div>
+
+          <motion.div {...item(4)} className="mt-3 space-y-0.5 font-display text-[16px] leading-snug text-cocoa sm:text-[18px]">
+            {wedding.copy.invitationMessage.map((line) => (
+              <p key={line}>{line}</p>
+            ))}
+          </motion.div>
+
+          <motion.div {...item(5)} className="mt-5 flex items-center justify-center gap-4 font-display text-cocoa sm:gap-6">
+            <span className="text-lg tracking-[0.2em] sm:text-xl">{date.weekdayShort}</span>
+            <span className="h-10 w-px bg-gold/60" />
+            <span className="text-5xl font-medium leading-none sm:text-6xl">{date.day}</span>
+            <span className="h-10 w-px bg-gold/60" />
+            <span className="text-lg tracking-[0.2em] sm:text-xl">{date.monthShort}</span>
+          </motion.div>
+          <motion.p {...item(6)} className="mt-1 flex items-center justify-center gap-3 font-display text-lg tracking-[0.3em] text-cocoa">
+            <span className="h-px w-6 bg-gold/60" />
+            {date.year}
+            <span className="h-px w-6 bg-gold/60" />
+          </motion.p>
+
+          {/* blossoms on the card's top-left corner */}
+          <div className="pointer-events-none absolute left-[-20%] top-[-11%] w-[36%] origin-top-right animate-sway sm:left-[-17%]">
+            <BlossomBranch width={240} flip className="h-auto w-full -rotate-[24deg]" />
+          </div>
+        </motion.article>
+
+        {/* Front pocket of the envelope */}
+        <motion.div
+          initial={{ opacity: 0, y: reduce ? 0 : 30 }}
+          animate={{ opacity: 1, y: 0 }}
+          transition={{ duration: 0.9, ease }}
+          className="absolute inset-x-3 bottom-0 z-20 h-[clamp(110px,26vw,170px)] sm:inset-x-0"
+        >
+          <svg viewBox="0 0 300 100" preserveAspectRatio="none" className="absolute inset-0 h-full w-full drop-shadow-[0_-3px_6px_rgba(110,70,40,.16)]">
+            <defs>
+              <linearGradient id="hero-pocket" x1="0" x2="0" y1="0" y2="1">
+                <stop offset="0" stopColor="#fbf3e7" />
+                <stop offset="1" stopColor="#efdcc4" />
+              </linearGradient>
+            </defs>
+            <path d="M0 0 150 62 300 0V100H0Z" fill="url(#hero-pocket)" />
+            <path d="M0 0 150 62 300 0" fill="none" stroke="url(#gold-metal-h)" strokeWidth="1.4" />
+            <path d="M0 100 120 70M300 100 180 70" stroke="#d9bf8f" strokeWidth=".6" opacity=".7" />
+            <path d="M1.5 0V98.5H298.5V0" fill="none" stroke="#c9a063" strokeWidth="1.2" opacity=".7" />
+          </svg>
+          {/* ribbon + seal at the point of the V */}
+          <div className="absolute left-1/2 top-[62%] w-[34%] -translate-x-1/2 -translate-y-1/2">
+            <svg viewBox="0 0 200 80" className="absolute left-1/2 top-[60%] w-[150%] -translate-x-1/2 overflow-visible">
+              <path d="M95 20 30 78h22l52-50Z" fill="url(#satin)" stroke="#d9bf8f" strokeWidth=".7" />
+              <path d="M105 20l65 58h-22L96 28Z" fill="url(#satin)" stroke="#d9bf8f" strokeWidth=".7" />
+            </svg>
+            <motion.div
+              initial={{ scale: reduce ? 1 : 0.6, opacity: 0 }}
+              animate={{ scale: 1, opacity: 1 }}
+              transition={{ duration: 0.8, delay: 1.2, ease }}
+              className="relative mx-auto w-[66%]"
+            >
+              <WaxSeal size={140} className="h-auto w-full" />
+            </motion.div>
+          </div>
+          <FloralSpray width={240} className="absolute -right-[6%] -top-[38%] h-auto w-[40%] animate-sway" flip />
+        </motion.div>
+      </div>
+    </section>
+  );
+}
