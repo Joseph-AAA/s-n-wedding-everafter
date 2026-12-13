@@ -123,6 +123,12 @@ export const wedding = {
     /** PLACEHOLDER — local audio file under /public. Replace with the couple's chosen song. */
     src: "/audio/placeholder-wedding-theme.wav",
     volume: 0.45,
+    /**
+     * Music is ON by default. Browsers block sound until the guest's first
+     * tap/click/key press, so playback starts immediately where allowed,
+     * otherwise on that first interaction anywhere on the page.
+     */
+    defaultOn: true,
     /** Start the music when the guest taps "Open Invitation" (a user gesture, so it's not autoplay). */
     startOnOpen: true,
   },

@@ -6,7 +6,7 @@ import { brideFullName, groomFullName, wedding } from "@/data/wedding";
 import { displayDate } from "@/lib/date";
 import { sections, type SectionId } from "@/lib/sections";
 import { Logo } from "@/components/shared/Logo";
-import { MusicToggle } from "@/components/shared/MusicToggle";
+import { SiteHeader } from "@/components/shared/SiteHeader";
 import { useMusic } from "@/components/shared/MusicProvider";
 import { SceneBackdrop } from "@/components/shared/SceneBackdrop";
 import { HeartDivider, Laurel } from "@/components/shared/Ornaments";
@@ -38,6 +38,7 @@ export function LandingPage({ onOpened }: LandingPageProps) {
 
   const startMusic = useCallback(() => {
     // Called from a click (a user gesture), so this is not autoplay.
+    // Opening the seal / invitation always switches music on (the music button can turn it off again).
     if (wedding.music.startOnOpen && !isPlaying) play();
   }, [isPlaying, play]);
 
@@ -134,18 +135,11 @@ export function LandingPage({ onOpened }: LandingPageProps) {
 
       <div className="relative z-10 mx-auto flex min-h-[100svh] max-w-6xl flex-col px-5 pb-8 pt-5 sm:px-8">
         {/* Header */}
-        <header className="flex items-start justify-between">
-          <Logo tone="light" size="md" className="mt-3 origin-top-left scale-[.82] sm:scale-100" />
-          <div className="hidden sm:block">
-            <MusicToggle tone="light" />
-          </div>
-          <div className="sm:hidden">
-            <MusicToggle tone="light" compact />
-          </div>
-        </header>
+        {/* Navbar — same fixed bar as the invitation page */}
+        <SiteHeader onLogoClick={() => window.scrollTo({ top: 0, behavior: "smooth" })} />
 
         {/* Title block */}
-        <section data-title className="mt-10 flex flex-col items-center text-center text-white sm:mt-6" aria-label="Invitation">
+        <section data-title className="mt-[84px] flex flex-col items-center text-center text-white sm:mt-[88px]" aria-label="Invitation">
           <motion.p {...reveal(0)} className="font-display text-[11px] uppercase tracking-invite text-white/95 drop-shadow sm:text-sm">
             {wedding.copy.cordiallyInvited}
           </motion.p>

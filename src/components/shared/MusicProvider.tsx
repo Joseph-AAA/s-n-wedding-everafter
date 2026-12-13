@@ -7,19 +7,22 @@ import { wedding } from "@/data/wedding";
  * Background music, mounted once in the root layout so playback continues
  * across client-side navigation between invitation pages.
  *
- * - Never autoplays: playback only starts from a user gesture.
- * - The guest's on/off preference is remembered for the browser session. If
- *   they had music on and reload, it resumes on their next tap/click (a
- *   gesture), never before.
+ * - On by default (`wedding.music.defaultOn`). Browsers forbid sound before
+ *   the visitor interacts, so we try to play on load and, if blocked, start
+ *   on the first tap / click / key press anywhere on the page.
+ * - The guest's on/off choice is remembered for the browser session.
  */
 
 const STORAGE_KEY = "everafter:music";
+const GESTURES = ["pointerdown", "touchend", "keydown", "click"] as const;
 
 interface MusicContextValue {
+  /** The guest's preference — what the toggle shows. */
+  isOn: boolean;
+  /** Whether sound is actually playing right now. */
   isPlaying: boolean;
   /** Toggle playback. Call from a click handler. */
   toggle: () => void;
-  /** Start playback (from a user gesture). */
   play: () => void;
   pause: () => void;
 }
@@ -30,12 +33,16 @@ export function MusicProvider({ children }: { children: React.ReactNode }) {
   const audioRef = useRef<HTMLAudioElement | null>(null);
   const fadeRef = useRef<number | null>(null);
   const [isPlaying, setIsPlaying] = useState(false);
+  // Deterministic initial value (matches server render); session choice is applied after mount.
+  const [isOn, setIsOn] = useState<boolean>(wedding.music.defaultOn);
+  const isOnRef = useRef(isOn);
+  isOnRef.current = isOn;
 
   const getAudio = useCallback(() => {
     if (!audioRef.current) {
       const audio = new Audio(wedding.music.src);
       audio.loop = true;
-      audio.preload = "none";
+      audio.preload = "auto";
       audio.volume = 0;
       audio.addEventListener("play", () => setIsPlaying(true));
       audio.addEventListener("pause", () => setIsPlaying(false));
@@ -58,43 +65,68 @@ export function MusicProvider({ children }: { children: React.ReactNode }) {
     fadeRef.current = requestAnimationFrame(step);
   }, []);
 
-  const play = useCallback(() => {
+  /** Try to start sound; resolves false if the browser blocks it. */
+  const attemptPlay = useCallback(async () => {
     const audio = getAudio();
-    sessionStorage.setItem(STORAGE_KEY, "on");
-    audio
-      .play()
-      .then(() => fadeTo(audio, wedding.music.volume))
-      .catch(() => setIsPlaying(false));
+    try {
+      await audio.play();
+      fadeTo(audio, wedding.music.volume);
+      return true;
+    } catch {
+      setIsPlaying(false);
+      return false;
+    }
   }, [fadeTo, getAudio]);
 
+  const play = useCallback(() => {
+    setIsOn(true);
+    sessionStorage.setItem(STORAGE_KEY, "on");
+    void attemptPlay();
+  }, [attemptPlay]);
+
   const pause = useCallback(() => {
-    const audio = audioRef.current;
+    setIsOn(false);
     sessionStorage.setItem(STORAGE_KEY, "off");
+    const audio = audioRef.current;
     if (!audio) return;
     fadeTo(audio, 0, () => audio.pause());
     setIsPlaying(false);
   }, [fadeTo]);
 
   const toggle = useCallback(() => {
-    if (isPlaying) pause();
+    // "On" but blocked by the browser → this click is the gesture that starts it.
+    if (isOn && isPlaying) pause();
     else play();
-  }, [isPlaying, pause, play]);
+  }, [isOn, isPlaying, pause, play]);
 
-  // Resume a remembered "on" preference on the first user gesture after reload.
+  // On load: apply the session choice, then try to play; if blocked, start on the first gesture.
   useEffect(() => {
-    if (sessionStorage.getItem(STORAGE_KEY) !== "on") return;
-    const resume = (e: Event) => {
-      // Let explicit music-toggle clicks handle themselves.
-      if ((e.target as HTMLElement | null)?.closest?.("[data-music-toggle]")) return;
-      if (!audioRef.current || audioRef.current.paused) play();
+    const saved = sessionStorage.getItem(STORAGE_KEY);
+    const wantOn = saved ? saved === "on" : wedding.music.defaultOn;
+    setIsOn(wantOn);
+    if (!wantOn) return;
+
+    let done = false;
+    const cleanup = () => GESTURES.forEach((g) => window.removeEventListener(g, onGesture, true));
+    const onGesture = (e: Event) => {
+      if (done) return;
+      // The music toggle handles its own click.
+      if ((e.target as HTMLElement | null)?.closest?.("[data-music-toggle]")) return cleanup();
+      if (!isOnRef.current) return cleanup();
+      void attemptPlay().then((ok) => {
+        if (ok) {
+          done = true;
+          cleanup();
+        }
+      });
     };
-    window.addEventListener("pointerdown", resume, { once: true });
-    window.addEventListener("keydown", resume, { once: true });
-    return () => {
-      window.removeEventListener("pointerdown", resume);
-      window.removeEventListener("keydown", resume);
-    };
-  }, [play]);
+
+    void attemptPlay().then((ok) => {
+      if (ok) return;
+      GESTURES.forEach((g) => window.addEventListener(g, onGesture, { capture: true, passive: true }));
+    });
+    return cleanup;
+  }, [attemptPlay]);
 
   // Pause when the tab is hidden; resume when visible again if it was playing.
   useEffect(() => {
@@ -121,7 +153,7 @@ export function MusicProvider({ children }: { children: React.ReactNode }) {
     [],
   );
 
-  const value = useMemo(() => ({ isPlaying, toggle, play, pause }), [isPlaying, toggle, play, pause]);
+  const value = useMemo(() => ({ isOn, isPlaying, toggle, play, pause }), [isOn, isPlaying, toggle, play, pause]);
   return <MusicContext.Provider value={value}>{children}</MusicContext.Provider>;
 }
 

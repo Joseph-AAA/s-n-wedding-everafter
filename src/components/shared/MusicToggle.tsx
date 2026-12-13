@@ -11,6 +11,7 @@ interface MusicToggleProps {
 }
 
 export function MusicToggle({ tone = "light", compact = false }: MusicToggleProps) {
+  // Show what is actually audible: "Music Off" while the browser is still blocking sound.
   const { isPlaying, toggle } = useMusic();
   const colors =
     tone === "light"

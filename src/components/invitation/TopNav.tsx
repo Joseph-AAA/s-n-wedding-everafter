@@ -3,8 +3,7 @@
 import { useCallback, useEffect, useRef, useState } from "react";
 import { motion } from "framer-motion";
 import { sections, scrollToSection, type SectionId } from "@/lib/sections";
-import { Logo } from "@/components/shared/Logo";
-import { MusicToggle } from "@/components/shared/MusicToggle";
+import { SiteHeader } from "@/components/shared/SiteHeader";
 
 /**
  * Tracks which section is in view. A clicked item is highlighted immediately
@@ -58,64 +57,39 @@ function useActiveSection(): [SectionId, (id: SectionId) => void] {
 
 export function TopNav() {
   const [active, select] = useActiveSection();
-  const [scrolled, setScrolled] = useState(false);
-
-  useEffect(() => {
-    const onScroll = () => setScrolled(window.scrollY > 40);
-    onScroll();
-    window.addEventListener("scroll", onScroll, { passive: true });
-    return () => window.removeEventListener("scroll", onScroll);
-  }, []);
-
-  const light = !scrolled; // white text over the dusk sky, cocoa once on cream glass
 
   return (
     <>
-      <header
-        className={`fixed inset-x-0 top-0 z-40 transition-all duration-500 ${
-          scrolled ? "glass-cream shadow-[0_4px_24px_rgba(120,80,50,.12)]" : "bg-gradient-to-b from-[#5f4c68]/45 to-transparent"
-        }`}
-      >
-        <div className="mx-auto flex h-[68px] max-w-6xl items-center justify-between gap-4 px-4 sm:px-6">
-          <button type="button" onClick={() => select("invitation")} aria-label="Back to top" className="pt-2">
-            <Logo tone={light ? "light" : "dark"} size="sm" />
-          </button>
-
-          <nav aria-label="Invitation sections" className="hidden items-center gap-0.5 lg:flex">
-            {sections.map(({ id, label, Icon }) => {
-              const isActive = active === id;
-              return (
-                <button
-                  key={id}
-                  type="button"
-                  onClick={() => select(id)}
-                  aria-current={isActive ? "true" : undefined}
-                  className={`relative flex items-center rounded-full px-3.5 py-1.5 font-display text-[15px] transition-colors ${
-                    light ? "text-white hover:text-gold-light" : "text-cocoa hover:text-gold-deep"
-                  } ${id === "invitation" ? "flex-row gap-2" : "flex-col gap-0.5"}`}
-                >
-                  {isActive && (
-                    <motion.span
-                      layoutId="nav-pill"
-                      className={`absolute inset-0 rounded-full border ${light ? "border-gold-light/80 bg-white/10" : "border-gold/70 bg-white/70"}`}
-                      transition={{ type: "spring", stiffness: 380, damping: 32 }}
-                    />
-                  )}
-                  <Icon size={id === "invitation" ? 18 : 20} className="relative" />
-                  <span className="relative leading-none">{label}</span>
-                </button>
-              );
-            })}
-          </nav>
-
-          <div className="hidden sm:block">
-            <MusicToggle tone={light ? "light" : "dark"} />
-          </div>
-          <div className="sm:hidden">
-            <MusicToggle tone={light ? "light" : "dark"} compact />
-          </div>
-        </div>
-      </header>
+      <SiteHeader onLogoClick={() => select("invitation")}>
+        {(light) => (
+            <nav aria-label="Invitation sections" className="hidden items-center gap-0.5 lg:flex">
+              {sections.map(({ id, label, Icon }) => {
+                const isActive = active === id;
+                return (
+                  <button
+                    key={id}
+                    type="button"
+                    onClick={() => select(id)}
+                    aria-current={isActive ? "true" : undefined}
+                    className={`relative flex items-center rounded-full px-3.5 py-1.5 font-display text-[15px] transition-colors ${
+                      light ? "text-white hover:text-gold-light" : "text-cocoa hover:text-gold-deep"
+                    } ${id === "invitation" ? "flex-row gap-2" : "flex-col gap-0.5"}`}
+                  >
+                    {isActive && (
+                      <motion.span
+                        layoutId="nav-pill"
+                        className={`absolute inset-0 rounded-full border ${light ? "border-gold-light/80 bg-white/10" : "border-gold/70 bg-white/70"}`}
+                        transition={{ type: "spring", stiffness: 380, damping: 32 }}
+                      />
+                    )}
+                    <Icon size={id === "invitation" ? 18 : 20} className="relative" />
+                    <span className="relative leading-none">{label}</span>
+                  </button>
+                );
+              })}
+            </nav>
+        )}
+      </SiteHeader>
 
       {/* Mobile bottom navigation */}
       <nav
