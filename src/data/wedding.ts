@@ -141,6 +141,22 @@ export const wedding = {
     rsvp: "/rsvp",
   },
 
+  /** Social sharing (Open Graph) — the preview shown on WhatsApp, Facebook, Messenger… */
+  site: {
+    /**
+     * Public site URL used for absolute share-image links. Leave empty on Vercel:
+     * the production domain is detected automatically. Set it if you add a
+     * custom domain, e.g. "https://sn-wedding.com".
+     */
+    url: "" as string,
+    shareTitle: "The Wedding of Saw Nyi Nyi Htoo & Naw Calista",
+    shareDescription: "You are cordially invited to celebrate the wedding of Saw Nyi Nyi Htoo and Naw Calista.",
+    /** Regenerate with `npm run generate:og` (see scripts/generate-og-image.mjs). */
+    ogImage: "/images/wedding-og.jpg",
+    /** Bump after regenerating so WhatsApp / Facebook drop their cached copy. */
+    ogImageVersion: 1,
+  },
+
   studio: {
     name: "EverAfter Studio",
     subtitle: "Wedding Invitation",
@@ -155,6 +171,18 @@ export type Wedding = typeof wedding;
 export const groomFullName = `${wedding.couple.groom.title} ${wedding.couple.groom.name}`;
 export const brideFullName = `${wedding.couple.bride.title} ${wedding.couple.bride.name}`;
 export const coupleShortNames = `${wedding.couple.groom.name} & ${wedding.couple.bride.name}`;
+
+/**
+ * Absolute base URL for metadata. Order: explicit config → Vercel production
+ * domain (set automatically by Vercel at build time) → Vercel deployment URL
+ * → local dev.
+ */
+export function siteUrl(): string {
+  if (wedding.site.url) return wedding.site.url.replace(/\/$/, "");
+  const vercel = process.env.VERCEL_PROJECT_PRODUCTION_URL || process.env.VERCEL_URL;
+  if (vercel) return `https://${vercel}`;
+  return "http://localhost:3000";
+}
 
 export function googleMapsUrl(): string {
   const q = wedding.venue.mapsQuery || [wedding.venue.name, ...wedding.venue.addressLines].join(", ");

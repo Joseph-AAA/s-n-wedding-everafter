@@ -9,7 +9,18 @@ import { Curtain, SilkRibbon } from "./Silk";
  *
  * `horizon` is the % from the top where the terrace begins.
  */
-export function SceneBackdrop({ horizon = 60, lanterns = true, className = "" }: { horizon?: number; lanterns?: boolean; className?: string }) {
+export function SceneBackdrop({
+  horizon = 60,
+  lanterns = true,
+  arch = true,
+  className = "",
+}: {
+  horizon?: number;
+  lanterns?: boolean;
+  /** Show the floral arch on the right (default true). */
+  arch?: boolean;
+  className?: string;
+}) {
   return (
     <div className={`pointer-events-none absolute inset-0 overflow-hidden ${className}`} aria-hidden="true">
       {/* Sky */}
@@ -84,6 +95,7 @@ export function SceneBackdrop({ horizon = 60, lanterns = true, className = "" }:
       </div>
 
       {/* Floral arch with draped curtains and fairy lights (right) — hidden on phones to keep the title clear */}
+      {arch && (
       <div className="absolute right-[-4%] hidden w-[34%] max-w-[400px] sm:block lg:right-[0%]" style={{ top: `${horizon - 30}%`, height: "36%" }}>
         <Curtain className="absolute left-[6%] top-[6%] h-[94%] w-[34%] animate-drape" />
         <Curtain flip className="absolute right-[2%] top-[6%] h-[94%] w-[34%] animate-drape [animation-delay:-5s]" />
@@ -112,6 +124,7 @@ export function SceneBackdrop({ horizon = 60, lanterns = true, className = "" }:
           })}
         </svg>
       </div>
+      )}
 
       {/* Lanterns on the terrace */}
       {lanterns && (
