@@ -37,7 +37,8 @@ export function GalleryPreview() {
     const el = trackRef.current;
     if (!el) return;
     const card = el.querySelector<HTMLElement>("[data-card]");
-    const step = card ? card.offsetWidth + 20 : el.clientWidth * 0.8;
+    const gap = parseFloat(getComputedStyle(el).columnGap) || 0;
+    const step = card ? card.offsetWidth + gap : el.clientWidth * 0.8;
     el.scrollBy({ left: dir * step, behavior: "smooth" });
   };
 
@@ -53,7 +54,7 @@ export function GalleryPreview() {
         </button>
         <div
           ref={trackRef}
-          className="no-scrollbar flex flex-1 snap-x snap-mandatory gap-5 overflow-x-auto scroll-smooth px-2 py-3"
+          className="no-scrollbar flex flex-1 snap-x snap-mandatory gap-4 overflow-x-auto scroll-smooth py-3 before:w-[calc(16%-16px)] before:shrink-0 before:content-[''] after:w-[calc(16%-16px)] after:shrink-0 after:content-[''] sm:gap-5 sm:px-2 sm:before:hidden sm:after:hidden"
           role="region"
           aria-label="Photo gallery preview"
           tabIndex={0}
@@ -64,7 +65,7 @@ export function GalleryPreview() {
               data-card
               whileHover={{ y: -4 }}
               transition={{ type: "spring", stiffness: 300, damping: 22 }}
-              className="w-[72%] shrink-0 snap-start overflow-hidden rounded-2xl border-[3px] border-white bg-white shadow-[0_10px_24px_-8px_rgba(120,80,50,.35)] sm:w-[calc((100%-40px)/3)] lg:w-[calc((100%-60px)/4)]"
+              className="w-[68%] shrink-0 snap-center overflow-hidden sm:snap-start rounded-2xl border-[3px] border-white bg-white shadow-[0_10px_24px_-8px_rgba(120,80,50,.35)] sm:w-[calc((100%-40px)/3)] lg:w-[calc((100%-60px)/4)]"
             >
               <PhotoFrame photo={photo} className="aspect-[4/3] w-full" />
               <figcaption className="sr-only">{photo.alt}</figcaption>
