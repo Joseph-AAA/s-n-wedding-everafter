@@ -3,16 +3,8 @@
 import { useCallback, useEffect, useRef, useState } from "react";
 import { motion } from "framer-motion";
 import { useRouter } from "next/navigation";
-import { wedding } from "@/data/wedding";
-import { navigateToInvitation, sections, scrollToSection, type SectionId } from "@/lib/sections";
+import { navigateToInvitation, peekIncomingSection, sections, scrollToSection, type SectionId } from "@/lib/sections";
 import { SiteHeader } from "@/components/shared/SiteHeader";
-
-/** Sections that open a dedicated page instead of scrolling the invitation. */
-const pageRoutes: Partial<Record<SectionId, string>> = {
-  families: wedding.routes.families,
-  story: wedding.routes.story,
-  gallery: wedding.routes.gallery,
-};
 
 /**
  * Tracks which section is in view. A clicked item is highlighted immediately
@@ -20,8 +12,10 @@ const pageRoutes: Partial<Record<SectionId, string>> = {
  * sections at the very bottom (RSVP / Venue share one row) could never win.
  */
 function useActiveSection(): [SectionId, (id: SectionId) => void] {
-  const [active, setActive] = useState<SectionId>("invitation");
-  const lockedRef = useRef(false);
+  // Arriving from another page's navbar: highlight that section straight away.
+  const [arriving] = useState(() => peekIncomingSection());
+  const [active, setActive] = useState<SectionId>(arriving ?? "invitation");
+  const lockedRef = useRef(arriving !== null);
   const unlockTimer = useRef<number | null>(null);
 
   const scheduleUnlock = useCallback(() => {
@@ -40,6 +34,10 @@ function useActiveSection(): [SectionId, (id: SectionId) => void] {
   );
 
   useEffect(() => {
+    if (lockedRef.current) {
+      // Hold the arrival highlight until the landing scroll has settled.
+      unlockTimer.current = window.setTimeout(() => (lockedRef.current = false), 1400);
+    }
     const onScroll = () => lockedRef.current && scheduleUnlock();
     window.addEventListener("scroll", onScroll, { passive: true });
     return () => {
@@ -66,8 +64,11 @@ function useActiveSection(): [SectionId, (id: SectionId) => void] {
 
 /**
  * Navigation shared by the invitation ("/") and the dedicated pages.
- * `page` names the dedicated page being shown (e.g. "families"): that item
- * stays highlighted and the other items lead back into the invitation.
+ * Every item scrolls to its section of the invitation; the full pages
+ * (/families, /our-story, /gallery, /rsvp) open from the buttons inside
+ * those sections. `page` names the dedicated page being shown (e.g.
+ * "families"): that item stays highlighted and scrolls the page to the top,
+ * while the other items lead back into the invitation.
  */
 export function TopNav({ page }: { page?: SectionId } = {}) {
   const router = useRouter();
@@ -76,9 +77,7 @@ export function TopNav({ page }: { page?: SectionId } = {}) {
 
   const select = useCallback(
     (id: SectionId) => {
-      const route = pageRoutes[id];
       if (id === page) window.scrollTo({ top: 0, behavior: "smooth" });
-      else if (route) router.push(route);
       else if (page) navigateToInvitation(router.push, id);
       else scrollSelect(id);
     },

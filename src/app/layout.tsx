@@ -60,7 +60,7 @@ export const viewport: Viewport = {
 
 export default function RootLayout({ children }: { children: React.ReactNode }) {
   return (
-    <html lang="en" className={`${cormorant.variable} ${pinyon.variable} ${jost.variable}`}>
+    <html lang="en" data-scroll-behavior="smooth" className={`${cormorant.variable} ${pinyon.variable} ${jost.variable}`}>
       <body>
         <SvgDefs />
         <MusicProvider>{children}</MusicProvider>

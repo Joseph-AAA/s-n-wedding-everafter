@@ -26,13 +26,18 @@ export const sections: SectionLink[] = [
   { id: "venue", label: "Venue", previewLabel: "Venue Map", Icon: PinIcon, inLandingPreview: true },
 ];
 
-export function scrollToSection(id: SectionId) {
+/** Scrolls the invitation to a section, below the fixed header. `instant` lands without animating. */
+export function scrollToSection(id: SectionId, instant = false) {
   const el = document.getElementById(id);
   if (!el) return;
   const reduce = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
   const offset = id === "invitation" ? 0 : 84;
-  const top = el.getBoundingClientRect().top + window.scrollY - offset;
-  window.scrollTo({ top: Math.max(0, top), behavior: reduce ? "auto" : "smooth" });
+  // offsetTop ignores transforms, so a section still sliding in with its
+  // reveal animation is measured at its final position.
+  let y = 0;
+  for (let n: HTMLElement | null = el; n; n = n.offsetParent as HTMLElement | null) y += n.offsetTop;
+  const top = y - offset;
+  window.scrollTo({ top: Math.max(0, top), behavior: instant || reduce ? "instant" : "smooth" });
 }
 
 /**
