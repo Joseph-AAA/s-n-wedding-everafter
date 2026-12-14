@@ -5,6 +5,7 @@ import { TopNav } from "./TopNav";
 import { HeroInvitation } from "./HeroInvitation";
 import { Countdown } from "./Countdown";
 import { WeddingDetails } from "./WeddingDetails";
+import { DressCode } from "./DressCode";
 import { FamiliesPreview } from "./FamiliesPreview";
 import { StoryPreview } from "./StoryPreview";
 import { GalleryPreview } from "./GalleryPreview";
@@ -30,6 +31,7 @@ export function InvitationPage() {
         <HeroInvitation />
         <Countdown />
         <WeddingDetails />
+        <DressCode />
         <FamiliesPreview />
         <StoryPreview />
         <GalleryPreview />

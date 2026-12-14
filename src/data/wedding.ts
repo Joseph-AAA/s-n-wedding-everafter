@@ -222,6 +222,29 @@ export const wedding = {
     closingQuote: "Every photo tells a part of our story.",
   },
 
+  /**
+   * Wedding dress code — the couple's guest colour palette. This is wedding
+   * content, not a site theme: it stays the same whichever site theme
+   * (Romantic today, Earthy later) is active. `swatch` values are sampled
+   * from the supplied image so the chips match it.
+   */
+  dressCode: {
+    title: "Wedding Dress Code",
+    message: "We would love our guests to celebrate with us in these beautiful colours.",
+    image: {
+      src: "/images/dress-code/dress-code-colours.jpg",
+      alt: "Wedding dress code colour palette: Warm Sand, Slate Blue, Terracotta and Deep Olive, each shown with example dresses and suits in that colour.",
+      width: 1178,
+      height: 613,
+    },
+    colours: [
+      { name: "Warm Sand", swatch: "#d8c4ac" },
+      { name: "Slate Blue", swatch: "#7e8f9b" },
+      { name: "Terracotta", swatch: "#c77a5e" },
+      { name: "Deep Olive", swatch: "#55694d" },
+    ],
+  },
+
   /** The story preview photo. */
   storyPhoto: {
     src: null,

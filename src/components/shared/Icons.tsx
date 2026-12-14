@@ -103,6 +103,13 @@ export const CloseIcon = (p: IconProps) => (
   </Base>
 );
 
+export const ZoomIcon = (p: IconProps) => (
+  <Base {...p}>
+    <circle cx="10.5" cy="10.5" r="6" />
+    <path d="m15 15 5 5M10.5 8v5M8 10.5h5" />
+  </Base>
+);
+
 export const ClockIcon = (p: IconProps) => (
   <Base {...p}>
     <circle cx="12" cy="12" r="8.5" />
