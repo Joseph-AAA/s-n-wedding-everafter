@@ -42,7 +42,7 @@ export function GalleryPreview() {
     el.scrollBy({ left: dir * step, behavior: "smooth" });
   };
 
-  const arrow = "flex h-10 w-10 shrink-0 items-center justify-center rounded-full border border-gold/60 bg-white/80 text-cocoa shadow-[0_3px_12px_rgba(169,124,60,.2)] transition-all hover:bg-white hover:shadow-[0_5px_16px_rgba(169,124,60,.3)] disabled:opacity-35 disabled:hover:shadow-none";
+  const arrow = "flex h-10 w-10 shrink-0 items-center justify-center rounded-full border border-line/60 bg-white/80 text-cocoa shadow-[0_3px_12px_color-mix(in_srgb,var(--ea-primary-600,#a97c3c)_20%,transparent)] transition-all hover:bg-white hover:shadow-[0_5px_16px_color-mix(in_srgb,var(--ea-primary-600,#a97c3c)_30%,transparent)] disabled:opacity-35 disabled:hover:shadow-none";
 
   return (
     <section id="gallery" aria-labelledby="gallery-heading" className="relative scroll-mt-24 px-2 pt-12 sm:px-4">
@@ -65,7 +65,7 @@ export function GalleryPreview() {
               data-card
               whileHover={{ y: -4 }}
               transition={{ type: "spring", stiffness: 300, damping: 22 }}
-              className="w-[68%] shrink-0 snap-center overflow-hidden sm:snap-start rounded-2xl border-[3px] border-white bg-white shadow-[0_10px_24px_-8px_rgba(120,80,50,.35)] sm:w-[calc((100%-40px)/3)] lg:w-[calc((100%-60px)/4)]"
+              className="w-[68%] shrink-0 snap-center overflow-hidden sm:snap-start rounded-2xl border-[3px] border-white bg-white shadow-[0_10px_24px_-8px_color-mix(in_srgb,var(--ea-foreground,#785032)_35%,transparent)] sm:w-[calc((100%-40px)/3)] lg:w-[calc((100%-60px)/4)]"
             >
               <PhotoFrame photo={photo} className="aspect-[4/3] w-full" />
               <figcaption className="sr-only">{photo.alt}</figcaption>

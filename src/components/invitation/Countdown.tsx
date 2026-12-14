@@ -43,7 +43,7 @@ export function Countdown() {
           {units.map(({ key, label }) => (
             <div
               key={key}
-              className="relative flex h-[78px] w-[70px] flex-col items-center justify-center rounded-xl border border-gold/50 bg-gradient-to-b from-white/90 to-[#fbefe6]/90 shadow-[0_6px_18px_rgba(150,100,60,.15),inset_0_1px_0_#fff] sm:h-[88px] sm:w-[100px]"
+              className="relative flex h-[78px] w-[70px] flex-col items-center justify-center rounded-xl border border-line/50 bg-gradient-to-b from-white/90 to-[var(--ea-background-300,#fbefe6)]/90 shadow-[0_6px_18px_color-mix(in_srgb,var(--ea-primary-700,#96643c)_15%,transparent),inset_0_1px_0_#fff] sm:h-[88px] sm:w-[100px]"
             >
               <Digit value={parts ? String(parts[key]).padStart(2, "0") : "--"} />
               <span className="font-display text-[13px] text-cocoa-soft sm:text-[15px]">{label}</span>

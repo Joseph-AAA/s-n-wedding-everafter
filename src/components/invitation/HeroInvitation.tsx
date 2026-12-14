@@ -26,7 +26,7 @@ export function HeroInvitation() {
     <section id="invitation" className="relative isolate overflow-hidden pb-10 pt-24 sm:pt-28" aria-label="Wedding invitation">
       <SceneBackdrop horizon={68} lanterns={false} />
       {/* fade the scene into the cream content below */}
-      <div className="pointer-events-none absolute inset-x-0 bottom-0 h-40 bg-gradient-to-b from-transparent to-[#f7e6dc]" />
+      <div className="pointer-events-none absolute inset-x-0 bottom-0 h-40 bg-gradient-to-b from-transparent to-[var(--ea-background,#f7e6dc)]" />
 
       {/* Illuminated lanterns flanking the card */}
       <div className="pointer-events-none absolute inset-x-0 bottom-[14%] z-[5] mx-auto flex max-w-6xl justify-between px-1 sm:px-6">
@@ -42,11 +42,11 @@ export function HeroInvitation() {
           transition={{ duration: 0.9, ease }}
           className="absolute inset-x-3 bottom-0 h-[34%] sm:inset-x-0"
         >
-          <div className="absolute inset-0 rounded-b-md paper-texture shadow-[0_30px_50px_-20px_rgba(90,50,30,.55)]" />
+          <div className="absolute inset-0 rounded-b-md paper-texture shadow-[0_30px_50px_-20px_color-mix(in_srgb,var(--ea-foreground-700,#5a321e)_55%,transparent)]" />
           {/* opened flap edges peeking at the sides */}
           <svg viewBox="0 0 300 40" preserveAspectRatio="none" className="absolute -top-[10%] inset-x-0 h-[22%] w-full">
-            <path d="M0 40 18 0H282L300 40Z" fill="#f3e5d1" />
-            <path d="M0 40 18 0H282L300 40" fill="none" stroke="#c9a063" strokeWidth="1" />
+            <path d="M0 40 18 0H282L300 40Z" style={{ fill: "var(--ea-background,#f3e5d1)" }} />
+            <path d="M0 40 18 0H282L300 40" fill="none" strokeWidth="1" style={{ stroke: "var(--ea-primary,#c9a063)" }} />
           </svg>
         </motion.div>
 
@@ -55,9 +55,9 @@ export function HeroInvitation() {
           initial={{ opacity: 0, y: reduce ? 0 : 140 }}
           animate={{ opacity: 1, y: 0 }}
           transition={{ duration: 1.4, delay: 0.2, ease }}
-          className="relative z-10 mx-[4%] rounded-[10px] paper-texture px-5 pb-[clamp(88px,22vw,140px)] pt-9 text-center shadow-[0_18px_40px_-12px_rgba(110,70,40,.45)] sm:px-12 sm:pt-11"
+          className="relative z-10 mx-[4%] rounded-[10px] paper-texture px-5 pb-[clamp(88px,22vw,140px)] pt-9 text-center shadow-[0_18px_40px_-12px_color-mix(in_srgb,var(--ea-foreground,#6e4628)_45%,transparent)] sm:px-12 sm:pt-11"
         >
-          <div className="pointer-events-none absolute inset-[8px] rounded-[6px] border border-gold/45" />
+          <div className="pointer-events-none absolute inset-[8px] rounded-[6px] border border-line/45" />
           <CornerFlourish size={56} className="absolute left-2 top-2" />
           <CornerFlourish size={56} className="absolute right-2 top-2 rotate-90" />
 
@@ -114,23 +114,23 @@ export function HeroInvitation() {
           transition={{ duration: 0.9, ease }}
           className="absolute inset-x-3 bottom-0 z-20 h-[clamp(110px,26vw,170px)] sm:inset-x-0"
         >
-          <svg viewBox="0 0 300 100" preserveAspectRatio="none" className="absolute inset-0 h-full w-full drop-shadow-[0_-3px_6px_rgba(110,70,40,.16)]">
+          <svg viewBox="0 0 300 100" preserveAspectRatio="none" className="absolute inset-0 h-full w-full drop-shadow-[0_-3px_6px_color-mix(in_srgb,var(--ea-foreground,#6e4628)_16%,transparent)]">
             <defs>
               <linearGradient id="hero-pocket" x1="0" x2="0" y1="0" y2="1">
-                <stop offset="0" stopColor="#fbf3e7" />
-                <stop offset="1" stopColor="#efdcc4" />
+                <stop offset="0" style={{ stopColor: "var(--ea-background-200,#fbf3e7)" }} />
+                <stop offset="1" style={{ stopColor: "var(--ea-background,#efdcc4)" }} />
               </linearGradient>
             </defs>
             <path d="M0 0 150 62 300 0V100H0Z" fill="url(#hero-pocket)" />
             <path d="M0 0 150 62 300 0" fill="none" stroke="url(#gold-metal-h)" strokeWidth="1.4" />
-            <path d="M0 100 120 70M300 100 180 70" stroke="#d9bf8f" strokeWidth=".6" opacity=".7" />
-            <path d="M1.5 0V98.5H298.5V0" fill="none" stroke="#c9a063" strokeWidth="1.2" opacity=".7" />
+            <path d="M0 100 120 70M300 100 180 70" strokeWidth=".6" opacity=".7" style={{ stroke: "var(--ea-primary-300,#d9bf8f)" }} />
+            <path d="M1.5 0V98.5H298.5V0" fill="none" strokeWidth="1.2" opacity=".7" style={{ stroke: "var(--ea-primary,#c9a063)" }} />
           </svg>
           {/* ribbon + seal at the point of the V */}
           <div className="absolute left-1/2 top-[62%] w-[34%] -translate-x-1/2 -translate-y-1/2">
             <svg viewBox="0 0 200 80" className="absolute left-1/2 top-[60%] w-[150%] -translate-x-1/2 overflow-visible">
-              <path d="M95 20 30 78h22l52-50Z" fill="url(#satin)" stroke="#d9bf8f" strokeWidth=".7" />
-              <path d="M105 20l65 58h-22L96 28Z" fill="url(#satin)" stroke="#d9bf8f" strokeWidth=".7" />
+              <path d="M95 20 30 78h22l52-50Z" fill="url(#satin)" strokeWidth=".7" style={{ stroke: "var(--ea-primary-300,#d9bf8f)" }} />
+              <path d="M105 20l65 58h-22L96 28Z" fill="url(#satin)" strokeWidth=".7" style={{ stroke: "var(--ea-primary-300,#d9bf8f)" }} />
             </svg>
             <motion.div
               initial={{ scale: reduce ? 1 : 0.6, opacity: 0 }}

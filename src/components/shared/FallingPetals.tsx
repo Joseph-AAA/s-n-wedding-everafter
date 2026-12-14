@@ -70,7 +70,7 @@ export function FallingPetals({ density = 1, className = "" }: { density?: numbe
                 d="M2 14C4 5 14 0 24 3c4 1 5 4 3 6-1-1-3-1-3 1 0 6-8 13-15 12C4 21 1 18 2 14Z"
                 fill={p.hue > 0.5 ? "url(#petal-blush)" : "url(#petal-white)"}
               />
-              <path d="M5 15c5-3 10-6 17-9" stroke="#e48fa3" strokeOpacity=".35" strokeWidth=".7" fill="none" />
+              <path d="M5 15c5-3 10-6 17-9" strokeOpacity=".35" strokeWidth=".7" fill="none" style={{ stroke: "var(--ea-secondary,#e48fa3)" }} />
             </svg>
           </span>
         </span>

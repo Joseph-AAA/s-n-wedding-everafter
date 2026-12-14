@@ -20,26 +20,24 @@ export function WaxSeal({ size = 120, className = "" }: { size?: number; classNa
   return (
     <svg width={size} height={size} viewBox="0 0 100 100" className={className} role="img" aria-label={`${first} and ${second} wax seal`}>
       <polygon points={blob} fill="url(#wax-copper)" filter="url(#soft-shadow)" />
-      <circle cx="50" cy="50" r="38.5" fill="none" stroke="#6d3318" strokeOpacity=".45" strokeWidth="2.2" />
+      <circle cx="50" cy="50" r="38.5" fill="none" strokeOpacity=".45" strokeWidth="2.2" style={{ stroke: "var(--ea-accent-800,#6d3318)" }} />
       <circle cx="50" cy="50" r="37" fill="url(#wax-inner)" />
-      <circle cx="50" cy="50" r="37" fill="none" stroke="#f0b98a" strokeOpacity=".35" strokeWidth=".8" />
+      <circle cx="50" cy="50" r="37" fill="none" strokeOpacity=".35" strokeWidth=".8" style={{ stroke: "var(--ea-primary-300,#f0b98a)" }} />
       {leaves.map((l, i) => (
-        <ellipse key={i} cx={l.x} cy={l.y} rx="3.6" ry="1.4" fill="#f1c08f" opacity=".7" transform={`rotate(${l.r} ${l.x} ${l.y})`} />
+        <ellipse key={i} cx={l.x} cy={l.y} rx="3.6" ry="1.4" opacity=".7" transform={`rotate(${l.r} ${l.x} ${l.y})`} style={{ fill: "var(--ea-primary-300,#f1c08f)" }} />
       ))}
       <text
         x="50"
         y="60"
         textAnchor="middle"
-        style={{ fontFamily: "var(--font-cormorant), serif", fontStyle: "italic", fontWeight: 600 }}
+        style={{ fill: "var(--ea-primary-100,#ffe1bb)", stroke: "var(--ea-accent-800,#5e2a12)", fontFamily: "var(--font-cormorant), serif", fontStyle: "italic", fontWeight: 600 }}
         fontSize="30"
-        fill="#ffe1bb"
-        stroke="#5e2a12"
         strokeOpacity=".45"
         strokeWidth=".5"
         letterSpacing="-1"
       >
         {first}
-        <tspan fontSize="22" dy="-4" dx="0" fill="#ffefcf" style={{ fontFamily: "var(--font-pinyon), cursive", fontStyle: "normal", fontWeight: 400 }}>
+        <tspan fontSize="22" dy="-4" dx="0" style={{ fill: "var(--ea-primary-50,#ffefcf)", fontFamily: "var(--font-pinyon), cursive", fontStyle: "normal", fontWeight: 400 }}>
           &amp;
         </tspan>
         <tspan dy="4" dx="0">{second}</tspan>

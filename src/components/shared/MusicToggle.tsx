@@ -15,8 +15,8 @@ export function MusicToggle({ tone = "light", compact = false }: MusicToggleProp
   const { isPlaying, toggle } = useMusic();
   const colors =
     tone === "light"
-      ? "border-white/60 text-white hover:bg-white/15 shadow-[0_0_18px_rgba(255,230,190,0.25)]"
-      : "border-gold/60 text-cocoa hover:bg-white/50 shadow-[0_2px_12px_rgba(169,124,60,0.15)]";
+      ? "border-white/60 text-white hover:bg-white/15 shadow-[0_0_18px_color-mix(in_srgb,var(--ea-primary-100,#ffe6be)_25%,transparent)]"
+      : "border-line/60 text-cocoa hover:bg-white/50 shadow-[0_2px_12px_color-mix(in_srgb,var(--ea-primary-600,#a97c3c)_15%,transparent)]";
 
   return (
     <button

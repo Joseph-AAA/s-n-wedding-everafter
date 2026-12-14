@@ -6,6 +6,11 @@ import { displayDate } from "@/lib/date";
 import { MusicProvider } from "@/components/shared/MusicProvider";
 import { SvgDefs } from "@/components/shared/SvgDefs";
 import { PlaceholderNotice } from "@/components/shared/PlaceholderNotice";
+import { ThemeHead } from "@/theme-engine";
+import { ThemeProvider } from "@/theme-engine/client";
+import { themePresets } from "@/theme/presets";
+import { allowThemePreference, showFloatingThemeSwitcher, siteTheme } from "@/theme/site";
+import { FloatingThemeSwitcher } from "@/components/theme/FloatingThemeSwitcher";
 
 // Fonts are self-hosted by next/font at build time (no runtime requests to Google).
 const cormorant = Cormorant_Garamond({
@@ -60,11 +65,25 @@ export const viewport: Viewport = {
 
 export default function RootLayout({ children }: { children: React.ReactNode }) {
   return (
-    <html lang="en" data-scroll-behavior="smooth" className={`${cormorant.variable} ${pinyon.variable} ${jost.variable}`}>
+    // suppressHydrationWarning: the theme boot script may set CSS variables
+    // on <html> before React hydrates (only <html>'s own attributes).
+    <html
+      lang="en"
+      data-scroll-behavior="smooth"
+      data-ea-theme={siteTheme.themeId}
+      className={`${cormorant.variable} ${pinyon.variable} ${jost.variable}`}
+      suppressHydrationWarning
+    >
+      <head>
+        <ThemeHead siteId={siteTheme.siteId} presets={themePresets} published={siteTheme} allowPreference={allowThemePreference} />
+      </head>
       <body>
-        <SvgDefs />
-        <MusicProvider>{children}</MusicProvider>
-        <PlaceholderNotice />
+        <ThemeProvider siteId={siteTheme.siteId} presets={themePresets} published={siteTheme} allowPreference={allowThemePreference}>
+          <SvgDefs />
+          <MusicProvider>{children}</MusicProvider>
+          <PlaceholderNotice />
+          {showFloatingThemeSwitcher && <FloatingThemeSwitcher />}
+        </ThemeProvider>
       </body>
     </html>
   );

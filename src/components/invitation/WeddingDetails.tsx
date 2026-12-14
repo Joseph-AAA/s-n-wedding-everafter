@@ -22,9 +22,9 @@ export function WeddingDetails() {
           <Reveal
             key={label}
             delay={i * 0.08}
-            className={`flex items-center gap-4 px-5 lg:justify-center ${i > 0 ? "lg:border-l lg:border-gold/40" : ""} ${i % 2 === 1 ? "sm:border-l sm:border-gold/40 lg:border-l" : ""}`}
+            className={`flex items-center gap-4 px-5 lg:justify-center ${i > 0 ? "lg:border-l lg:border-line/40" : ""} ${i % 2 === 1 ? "sm:border-l sm:border-line/40 lg:border-l" : ""}`}
           >
-            <span className="flex h-12 w-12 shrink-0 items-center justify-center rounded-full border border-gold/40 bg-white/60 text-gold-deep shadow-[0_3px_10px_rgba(169,124,60,.12)]">
+            <span className="flex h-12 w-12 shrink-0 items-center justify-center rounded-full border border-line/40 bg-white/60 text-gold-deep shadow-[0_3px_10px_color-mix(in_srgb,var(--ea-primary-600,#a97c3c)_12%,transparent)]">
               <Icon size={26} />
             </span>
             <div className="min-w-0">

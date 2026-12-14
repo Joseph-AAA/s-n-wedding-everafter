@@ -107,7 +107,7 @@ export function TopNav({ page }: { page?: SectionId } = {}) {
                     {isActive && (
                       <motion.span
                         layoutId="nav-pill"
-                        className={`absolute inset-0 rounded-full border ${light ? "border-gold-light/80 bg-white/10" : "border-gold/70 bg-white/70"}`}
+                        className={`absolute inset-0 rounded-full border ${light ? "border-gold-light/80 bg-white/10" : "border-line/70 bg-white/70"}`}
                         transition={{ type: "spring", stiffness: 380, damping: 32 }}
                       />
                     )}
@@ -123,7 +123,7 @@ export function TopNav({ page }: { page?: SectionId } = {}) {
       {/* Mobile bottom navigation */}
       <nav
         aria-label="Invitation sections"
-        className="glass-cream fixed inset-x-3 bottom-3 z-40 flex justify-between rounded-2xl border border-gold/30 px-2 py-1.5 shadow-[0_8px_30px_rgba(120,80,50,.22)] lg:hidden"
+        className="glass-cream fixed inset-x-3 bottom-3 z-40 flex justify-between rounded-2xl border border-line/30 px-2 py-1.5 shadow-[0_8px_30px_color-mix(in_srgb,var(--ea-foreground,#785032)_22%,transparent)] lg:hidden"
         style={{ paddingBottom: "max(6px, env(safe-area-inset-bottom))" }}
       >
         {sections.map(({ id, label, shortLabel, Icon }) => {

@@ -11,7 +11,7 @@ export function Footer() {
         className="pointer-events-none absolute inset-x-0 bottom-0 h-40 animate-drape"
         style={{
           background:
-            "linear-gradient(170deg, rgba(255,255,255,0) 20%, rgba(255,246,240,.9) 45%, rgba(248,224,214,.6) 60%, rgba(255,250,246,.85) 75%, rgba(255,255,255,0) 95%)",
+            "linear-gradient(170deg, rgba(255,255,255,0) 20%, color-mix(in srgb,var(--ea-background-100,#fff6f0) 90%,transparent) 45%, color-mix(in srgb,var(--ea-background,#f8e0d6) 60%,transparent) 60%, rgba(255,250,246,.85) 75%, rgba(255,255,255,0) 95%)",
           borderRadius: "50% 50% 0 0 / 30% 30% 0 0",
           filter: "blur(2px)",
         }}

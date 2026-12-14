@@ -32,7 +32,7 @@ export function DressCode() {
           onClick={() => setOpen(true)}
           aria-haspopup="dialog"
           aria-label="View the dress code colours larger"
-          className="group relative block w-full overflow-hidden rounded-2xl border border-gold/40 bg-ivory p-1.5 shadow-[0_10px_30px_rgba(120,80,50,.16)] transition duration-300 hover:-translate-y-0.5 hover:shadow-[0_14px_36px_rgba(120,80,50,.24)] focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-gold sm:p-2.5"
+          className="group relative block w-full overflow-hidden rounded-2xl border border-line/40 bg-ivory p-1.5 shadow-[0_10px_30px_color-mix(in_srgb,var(--ea-foreground,#785032)_16%,transparent)] transition duration-300 hover:-translate-y-0.5 hover:shadow-[0_14px_36px_color-mix(in_srgb,var(--ea-foreground,#785032)_24%,transparent)] focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-gold sm:p-2.5"
         >
           <Image
             src={image.src}
@@ -42,7 +42,7 @@ export function DressCode() {
             sizes="(max-width: 896px) 100vw, 896px"
             className="h-auto w-full rounded-xl"
           />
-          <span className="absolute bottom-3 right-3 inline-flex items-center gap-1.5 rounded-full border border-gold/50 bg-white/85 px-3 py-1 font-display text-[14px] font-semibold text-cocoa shadow-[0_3px_10px_rgba(120,80,50,.18)] transition group-hover:bg-white sm:bottom-5 sm:right-5">
+          <span className="absolute bottom-3 right-3 inline-flex items-center gap-1.5 rounded-full border border-line/50 bg-white/85 px-3 py-1 font-display text-[14px] font-semibold text-cocoa shadow-[0_3px_10px_color-mix(in_srgb,var(--ea-foreground,#785032)_18%,transparent)] transition group-hover:bg-white sm:bottom-5 sm:right-5">
             <ZoomIcon size={16} /> View larger
           </span>
         </button>
@@ -54,7 +54,7 @@ export function DressCode() {
             <li key={name} className="flex items-center justify-center gap-2.5">
               <span
                 aria-hidden="true"
-                className="h-7 w-7 shrink-0 rounded-full border-2 border-white shadow-[0_0_0_1px_rgba(201,160,99,.55),0_3px_8px_rgba(120,80,50,.18)]"
+                className="h-7 w-7 shrink-0 rounded-full border-2 border-white shadow-[0_0_0_1px_color-mix(in_srgb,var(--ea-primary,#c9a063)_55%,transparent),0_3px_8px_color-mix(in_srgb,var(--ea-foreground,#785032)_18%,transparent)]"
                 style={{ background: swatch }}
               />
               <span className="font-display text-[15px] font-semibold uppercase tracking-[0.12em] text-cocoa sm:text-[16px]">{name}</span>
@@ -105,7 +105,7 @@ function DressCodeLightbox({ open, onClose }: { open: boolean; onClose: () => vo
           animate={{ opacity: 1 }}
           exit={{ opacity: 0 }}
           transition={{ duration: 0.25 }}
-          className="fixed inset-0 z-[70] flex items-center justify-center bg-[#2e1f22]/85 p-3 backdrop-blur-sm sm:p-6"
+          className="fixed inset-0 z-[70] flex items-center justify-center bg-[var(--ea-heading-700,#2e1f22)]/85 p-3 backdrop-blur-sm sm:p-6"
           onClick={(e) => e.target === e.currentTarget && close()}
         >
           <button
@@ -113,7 +113,7 @@ function DressCodeLightbox({ open, onClose }: { open: boolean; onClose: () => vo
             type="button"
             onClick={close}
             aria-label="Close"
-            className="absolute right-4 top-4 z-10 flex h-11 w-11 items-center justify-center rounded-full border border-gold/60 bg-white/85 text-cocoa shadow-[0_4px_14px_rgba(0,0,0,.2)] transition hover:bg-white"
+            className="absolute right-4 top-4 z-10 flex h-11 w-11 items-center justify-center rounded-full border border-line/60 bg-white/85 text-cocoa shadow-[0_4px_14px_rgba(0,0,0,.2)] transition hover:bg-white"
           >
             <CloseIcon size={22} />
           </button>

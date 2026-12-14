@@ -2,21 +2,29 @@
 
 /* ── Design tokens ─────────────────────────────────────────────────────────── */
 @theme {
-  --color-ivory: #fffaf3;
-  --color-cream: #f8efe3;
-  --color-parchment: #f3e6d6;
-  --color-beige: #e9d8c4;
-  --color-champagne: #e8cfa0;
-  --color-gold: #c9a063;
-  --color-gold-deep: #a97c3c;
-  --color-gold-light: #f1dcae;
-  --color-rose-gold: #b76e5b;
-  --color-copper: #9a5530;
-  --color-blush: #f2c9cf;
-  --color-blush-deep: #e7a5b1;
-  --color-cocoa: #4a2e22;
-  --color-cocoa-soft: #6e4a3a;
-  --color-dusk: #6f5a7a;
+  /*
+   * Colour tokens, bound to the theme engine. Each reads an --ea-* variable
+   * and falls back to the original Romantic Luxury value, so with no theme
+   * override (the default) every colour is exactly as designed. Another theme
+   * sets the --ea-* variables (see src/theme-engine and src/theme/presets.ts).
+   */
+  --color-ivory: var(--ea-card, #fffaf3);
+  --color-cream: var(--ea-background-200, #f8efe3);
+  --color-parchment: var(--ea-background, #f3e6d6);
+  --color-beige: var(--ea-border-100, #e9d8c4);
+  --color-champagne: var(--ea-primary-200, #e8cfa0);
+  --color-gold: var(--ea-primary, #c9a063);
+  --color-gold-deep: var(--ea-primary-600, #a97c3c);
+  --color-gold-light: var(--ea-primary-100, #f1dcae);
+  --color-rose-gold: var(--ea-accent, #b76e5b);
+  --color-copper: var(--ea-accent-600, #9a5530);
+  --color-blush: var(--ea-secondary-200, #f2c9cf);
+  --color-blush-deep: var(--ea-secondary, #e7a5b1);
+  --color-cocoa: var(--ea-heading, #4a2e22);
+  --color-cocoa-soft: var(--ea-foreground, #6e4a3a);
+  --color-dusk: var(--ea-decoration, #6f5a7a);
+  /* Borders and dividers (previously written as border-gold). */
+  --color-line: var(--ea-border, #c9a063);
 
   --font-display: var(--font-cormorant), "Cormorant Garamond", Georgia, serif;
   --font-script: var(--font-pinyon), "Pinyon Script", cursive;
@@ -103,7 +111,7 @@
     -webkit-tap-highlight-color: transparent;
   }
   body {
-    background: #e9cfc6;
+    background: var(--ea-card-600,#e9cfc6);
     color: var(--color-cocoa);
     font-family: var(--font-body);
     -webkit-font-smoothing: antialiased;
@@ -123,13 +131,13 @@
 
 /* ── Utilities ─────────────────────────────────────────────────────────────── */
 @utility text-gold-gradient {
-  background: linear-gradient(180deg, #fff3d6 0%, #f0d29a 45%, #c99a55 100%);
+  background: linear-gradient(180deg, var(--ea-card,#fff3d6) 0%, var(--ea-border-200,#f0d29a) 45%, var(--ea-border,#c99a55) 100%);
   -webkit-background-clip: text;
   background-clip: text;
   color: transparent;
 }
 @utility text-cocoa-gradient {
-  background: linear-gradient(180deg, #7a4a34 0%, #4a2e22 70%);
+  background: linear-gradient(180deg, var(--ea-foreground,#7a4a34) 0%, var(--ea-heading,#4a2e22) 70%);
   -webkit-background-clip: text;
   background-clip: text;
   color: transparent;
@@ -146,12 +154,12 @@
 @utility paper-texture {
   background-image:
     radial-gradient(circle at 20% 15%, rgba(255, 255, 255, 0.9), transparent 55%),
-    radial-gradient(circle at 85% 90%, rgba(233, 205, 170, 0.35), transparent 60%),
+    radial-gradient(circle at 85% 90%, color-mix(in srgb,var(--ea-primary-200,#e9cdaa) 35%,transparent), transparent 60%),
     url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='160' height='160'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.9' numOctaves='2' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 .55 0 0 0 0 .42 0 0 0 0 .3 0 0 0 .06 0'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E"),
-    linear-gradient(160deg, #fffaf2 0%, #f8eedf 55%, #f1e2cd 100%);
+    linear-gradient(160deg, #fffaf2 0%, var(--ea-background-300,#f8eedf) 55%, var(--ea-background,#f1e2cd) 100%);
 }
 @utility glass-cream {
-  background: linear-gradient(160deg, rgba(255, 251, 245, 0.82), rgba(250, 238, 228, 0.66));
+  background: linear-gradient(160deg, rgba(255, 251, 245, 0.82), color-mix(in srgb,var(--ea-background-300,#faeee4) 66%,transparent));
   backdrop-filter: blur(10px);
   -webkit-backdrop-filter: blur(10px);
 }

@@ -130,7 +130,7 @@ export function LandingPage({ onOpened }: LandingPageProps) {
       <div
         data-bloom
         className="pointer-events-none absolute inset-0 z-50 opacity-0"
-        style={{ background: "radial-gradient(circle at 50% 55%, #fffaf0 0%, #fbe9d3 45%, #f4dccb 100%)" }}
+        style={{ background: "radial-gradient(circle at 50% 55%, var(--ea-card,#fffaf0) 0%, var(--ea-background,#fbe9d3) 45%, var(--ea-background,#f4dccb) 100%)" }}
       />
 
       <div className="relative z-10 mx-auto flex min-h-[100svh] max-w-6xl flex-col px-5 pb-8 pt-5 sm:px-8">
@@ -144,27 +144,27 @@ export function LandingPage({ onOpened }: LandingPageProps) {
             {wedding.copy.cordiallyInvited}
           </motion.p>
           <motion.div {...reveal(0.5)} className="mt-2 w-full">
-            <HeartDivider width={360} color="#fbe6c0" className="mx-auto" />
+            <HeartDivider width={360} color="var(--ea-primary-100,#fbe6c0)" className="mx-auto" />
           </motion.div>
-          <motion.p {...reveal(1)} className="mt-1 font-script text-[40px] leading-tight text-white drop-shadow-[0_2px_8px_rgba(110,60,40,.45)] sm:text-[56px]">
+          <motion.p {...reveal(1)} className="mt-1 font-script text-[40px] leading-tight text-white drop-shadow-[0_2px_8px_color-mix(in_srgb,var(--ea-foreground-600,#6e3c28)_45%,transparent)] sm:text-[56px]">
             {wedding.copy.weddingOf}
           </motion.p>
 
           <motion.div {...reveal(2)} className="relative mt-1 flex items-center justify-center gap-2 sm:gap-6">
-            <Laurel size={150} color="#f6dfb1" className="hidden shrink-0 sm:block" />
-            <h1 className="font-display font-medium italic leading-[1.05] text-white drop-shadow-[0_3px_10px_rgba(100,50,30,.5)]">
+            <Laurel size={150} color="var(--ea-primary-200,#f6dfb1)" className="hidden shrink-0 sm:block" />
+            <h1 className="font-display font-medium italic leading-[1.05] text-white drop-shadow-[0_3px_10px_color-mix(in_srgb,var(--ea-accent-800,#64321e)_50%,transparent)]">
               <span className="block text-[34px] sm:text-[54px] lg:text-[62px]">{groomFullName}</span>
-              <span className="my-[-0.1em] block font-script text-[46px] not-italic text-[#ffe8bd] drop-shadow-[0_0_12px_rgba(255,220,160,.6)] sm:text-[64px]">&amp;</span>
+              <span className="my-[-0.1em] block font-script text-[46px] not-italic text-[var(--ea-primary-100,#ffe8bd)] drop-shadow-[0_0_12px_color-mix(in_srgb,var(--ea-primary-200,#ffdca0)_60%,transparent)] sm:text-[64px]">&amp;</span>
               <span className="block text-[34px] sm:text-[54px] lg:text-[62px]">{brideFullName}</span>
             </h1>
-            <Laurel size={150} color="#f6dfb1" flip className="hidden shrink-0 sm:block" />
+            <Laurel size={150} color="var(--ea-primary-200,#f6dfb1)" flip className="hidden shrink-0 sm:block" />
           </motion.div>
 
           <motion.p {...reveal(3)} className="mt-4 font-display text-lg uppercase tracking-[0.42em] text-white drop-shadow sm:text-2xl">
             {date.day} {date.month} {date.year}
           </motion.p>
           <motion.div {...reveal(3.5)} className="mt-2 w-full">
-            <HeartDivider width={340} color="#fbe6c0" className="mx-auto" />
+            <HeartDivider width={340} color="var(--ea-primary-100,#fbe6c0)" className="mx-auto" />
           </motion.div>
         </section>
 
@@ -192,7 +192,7 @@ export function LandingPage({ onOpened }: LandingPageProps) {
               disabled={opening}
               whileHover={reduce ? undefined : { scale: 1.03 }}
               whileTap={{ scale: 0.97 }}
-              className="group relative inline-flex h-14 items-center gap-3 overflow-hidden rounded-full border-2 border-[#f6d58e] bg-[linear-gradient(180deg,rgba(120,84,56,.88),rgba(86,58,40,.92))] px-8 font-display text-[22px] text-ivory shadow-[0_0_0_4px_rgba(255,226,160,.18),0_0_28px_rgba(255,206,120,.65),0_10px_30px_rgba(60,30,10,.4)] backdrop-blur-sm transition-shadow duration-500 hover:shadow-[0_0_0_5px_rgba(255,226,160,.28),0_0_44px_rgba(255,206,120,.9),0_12px_34px_rgba(60,30,10,.45)] sm:h-16 sm:px-12 sm:text-[26px]"
+              className="group relative inline-flex h-14 items-center gap-3 overflow-hidden rounded-full border-2 border-[var(--ea-primary-200,#f6d58e)] bg-[linear-gradient(180deg,color-mix(in_srgb,var(--ea-foreground,#785438)_88%,transparent),color-mix(in_srgb,var(--ea-foreground-600,#563a28)_92%,transparent))] px-8 font-display text-[22px] text-ivory shadow-[0_0_0_4px_color-mix(in_srgb,var(--ea-primary-200,#ffe2a0)_18%,transparent),0_0_28px_color-mix(in_srgb,var(--ea-primary-200,#ffce78)_65%,transparent),0_10px_30px_color-mix(in_srgb,var(--ea-heading-700,#3c1e0a)_40%,transparent)] backdrop-blur-sm transition-shadow duration-500 hover:shadow-[0_0_0_5px_color-mix(in_srgb,var(--ea-primary-200,#ffe2a0)_28%,transparent),0_0_44px_color-mix(in_srgb,var(--ea-primary-200,#ffce78)_90%,transparent),0_12px_34px_color-mix(in_srgb,var(--ea-heading-700,#3c1e0a)_45%,transparent)] sm:h-16 sm:px-12 sm:text-[26px]"
             >
               <span className="pointer-events-none absolute inset-y-0 left-0 w-1/3 animate-shimmer bg-gradient-to-r from-transparent via-white/25 to-transparent" />
               <EnvelopeIcon size={26} className="relative" />
@@ -222,8 +222,8 @@ export function LandingPage({ onOpened }: LandingPageProps) {
                   i > 0 ? "border-l border-white/40" : ""
                 }`}
               >
-                <Icon size={30} className="drop-shadow-[0_1px_3px_rgba(70,35,40,.55)] transition-transform duration-300 group-hover:-translate-y-0.5 sm:size-9" />
-                <span className="font-display text-[12px] leading-tight drop-shadow-[0_1px_3px_rgba(70,35,40,.65)] sm:text-[17px]">{previewLabel}</span>
+                <Icon size={30} className="drop-shadow-[0_1px_3px_color-mix(in_srgb,var(--ea-heading-600,#462328)_55%,transparent)] transition-transform duration-300 group-hover:-translate-y-0.5 sm:size-9" />
+                <span className="font-display text-[12px] leading-tight drop-shadow-[0_1px_3px_color-mix(in_srgb,var(--ea-heading-600,#462328)_65%,transparent)] sm:text-[17px]">{previewLabel}</span>
               </button>
             ))}
         </motion.nav>
@@ -236,7 +236,7 @@ export function LandingPage({ onOpened }: LandingPageProps) {
           className="mt-auto flex flex-col items-center pt-12"
         >
           <Logo tone="light" size="lg" showSubtitle={false} showTagline />
-          <HeartDivider width={260} color="#f3d9a4" className="mt-3" />
+          <HeartDivider width={260} color="var(--ea-primary-200,#f3d9a4)" className="mt-3" />
         </motion.footer>
       </div>
     </motion.main>

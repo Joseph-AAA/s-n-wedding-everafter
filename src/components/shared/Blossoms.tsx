@@ -27,11 +27,11 @@ export function BlossomG({
   return (
     <g transform={`translate(${x - size / 2} ${y - size / 2}) scale(${s}) rotate(${rotate} 50 50)`} opacity={opacity}>
       {[0, 72, 144, 216, 288].map((r) => (
-        <path key={r} d={PETAL} fill={fillFor(tone)} stroke="#e6a0b0" strokeOpacity=".35" strokeWidth=".8" transform={`rotate(${r} 50 50)`} />
+        <path key={r} d={PETAL} fill={fillFor(tone)} strokeOpacity=".35" strokeWidth=".8" transform={`rotate(${r} 50 50)`} style={{ stroke: "var(--ea-secondary,#e6a0b0)" }} />
       ))}
       {/* petal veins */}
       {[0, 72, 144, 216, 288].map((r) => (
-        <path key={`v${r}`} d="M50 48 50 26" stroke="#e48fa3" strokeOpacity=".35" strokeWidth=".9" transform={`rotate(${r} 50 50)`} />
+        <path key={`v${r}`} d="M50 48 50 26" strokeOpacity=".35" strokeWidth=".9" transform={`rotate(${r} 50 50)`} style={{ stroke: "var(--ea-secondary,#e48fa3)" }} />
       ))}
       {/* stamens */}
       {Array.from({ length: 12 }, (_, i) => {
@@ -41,13 +41,13 @@ export function BlossomG({
         const ey = +(50 + Math.sin(a) * len).toFixed(2);
         return (
           <g key={`s${i}`}>
-            <line x1="50" y1="50" x2={ex} y2={ey} stroke="#d8728a" strokeWidth=".9" />
+            <line x1="50" y1="50" x2={ex} y2={ey} strokeWidth=".9" style={{ stroke: "var(--ea-secondary-600,#d8728a)" }} />
             <circle cx={ex} cy={ey} r="1.9" fill="#e9b24f" />
           </g>
         );
       })}
       <circle cx="50" cy="50" r="5" fill="#d9a441" />
-      <circle cx="49" cy="49" r="2.2" fill="#f6d27d" />
+      <circle cx="49" cy="49" r="2.2" style={{ fill: "var(--ea-primary-200,#f6d27d)" }} />
     </g>
   );
 }
@@ -148,7 +148,7 @@ export function FloralSpray({ className = "", width = 260, flip = false }: { cla
         [80, 20], [86, 32], [72, 40], [210, 50], [196, 58], [222, 62], [15, 100], [28, 92], [240, 152], [228, 140], [95, 48], [180, 64],
       ].map(([x, y], i) => (
         <g key={i}>
-          <circle cx={x} cy={y} r="3.2" fill="#fff6f4" stroke="#f0c5cd" strokeWidth=".6" />
+          <circle cx={x} cy={y} r="3.2" fill="#fff6f4" strokeWidth=".6" style={{ stroke: "var(--ea-secondary-300,#f0c5cd)" }} />
           <circle cx={x} cy={y} r="1" fill="#e9b24f" />
         </g>
       ))}

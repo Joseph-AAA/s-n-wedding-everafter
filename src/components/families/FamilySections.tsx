@@ -16,12 +16,12 @@ const fp = wedding.familiesPage;
 
 /** Shared card surface — ivory glass, fine gold border, soft shadow. */
 const card =
-  "relative rounded-[22px] border border-gold/40 bg-[linear-gradient(160deg,rgba(255,252,247,.92),rgba(252,240,232,.78))] shadow-[0_14px_36px_-16px_rgba(120,80,50,.35)]";
+  "relative rounded-[22px] border border-line/40 bg-[linear-gradient(160deg,rgba(255,252,247,.92),color-mix(in_srgb,var(--ea-background-200,#fcf0e8)_78%,transparent))] shadow-[0_14px_36px_-16px_color-mix(in_srgb,var(--ea-foreground,#785032)_35%,transparent)]";
 
 /** The gold icon medallion used on the Wedding Details row. */
 function IconBadge({ Icon, size = 22 }: { Icon: ComponentType<{ size?: number }>; size?: number }) {
   return (
-    <span className="flex h-11 w-11 shrink-0 items-center justify-center rounded-full border border-gold/40 bg-white/70 text-gold-deep shadow-[0_3px_10px_rgba(169,124,60,.12)]">
+    <span className="flex h-11 w-11 shrink-0 items-center justify-center rounded-full border border-line/40 bg-white/70 text-gold-deep shadow-[0_3px_10px_color-mix(in_srgb,var(--ea-primary-600,#a97c3c)_12%,transparent)]">
       <Icon size={size} />
     </span>
   );
@@ -49,7 +49,7 @@ export function ParentsSection() {
       <div className="mx-auto mt-10 grid max-w-5xl gap-10 md:grid-cols-2 md:gap-8">
         {families.map((f, i) => (
           <Reveal key={f.heading} delay={i * 0.12} className={`${card} px-6 pb-8 pt-10 text-center`}>
-            <span className="absolute left-1/2 top-0 -translate-x-1/2 -translate-y-1/2 whitespace-nowrap rounded-full border border-gold-light/70 bg-[linear-gradient(180deg,#c39158_0%,#a5733d_55%,#8d5f2f_100%)] px-6 py-1.5 font-display text-[18px] font-semibold text-ivory shadow-[0_6px_18px_rgba(140,90,40,.3),inset_0_1px_0_rgba(255,240,210,.55)] sm:text-[20px]">
+            <span className="absolute left-1/2 top-0 -translate-x-1/2 -translate-y-1/2 whitespace-nowrap rounded-full border border-gold-light/70 bg-[linear-gradient(180deg,var(--ea-primary,#c39158)_0%,var(--ea-primary-700,#a5733d)_55%,var(--ea-primary-700,#8d5f2f)_100%)] px-6 py-1.5 font-display text-[18px] font-semibold text-ivory shadow-[0_6px_18px_color-mix(in_srgb,var(--ea-primary-700,#8c5a28)_30%,transparent),inset_0_1px_0_color-mix(in_srgb,var(--ea-background-300,#fff0d2)_55%,transparent)] sm:text-[20px]">
               {f.heading}
             </span>
             <div className="flex justify-center">
@@ -111,16 +111,16 @@ function HillsArt() {
     <svg viewBox="0 0 400 120" preserveAspectRatio="xMidYMax slice" className="absolute inset-0 h-full w-full">
       <defs>
         <linearGradient id="fam-hills-sky" x1="0" x2="0" y1="0" y2="1">
-          <stop offset="0" stopColor="#fbefe6" stopOpacity="0" />
-          <stop offset="1" stopColor="#f3d9c4" />
+          <stop offset="0" stopOpacity="0" style={{ stopColor: "var(--ea-background-300,#fbefe6)" }} />
+          <stop offset="1" style={{ stopColor: "var(--ea-background,#f3d9c4)" }} />
         </linearGradient>
       </defs>
       <rect width="400" height="120" fill="url(#fam-hills-sky)" />
-      <circle cx="300" cy="62" r="26" fill="#fff1d8" opacity=".8" />
-      <path d="M0 80 60 52l50 20 60-34 70 30 60-22 100 28v46H0Z" fill="#d8b9ab" opacity=".55" />
-      <path d="M0 96c50-14 100-12 150-2s110 8 160-4 70-6 90 0v30H0Z" fill="#c7b08f" opacity=".55" />
+      <circle cx="300" cy="62" r="26" opacity=".8" style={{ fill: "var(--ea-background-300,#fff1d8)" }} />
+      <path d="M0 80 60 52l50 20 60-34 70 30 60-22 100 28v46H0Z" opacity=".55" style={{ fill: "var(--ea-accent-200,#d8b9ab)" }} />
+      <path d="M0 96c50-14 100-12 150-2s110 8 160-4 70-6 90 0v30H0Z" opacity=".55" style={{ fill: "var(--ea-primary-300,#c7b08f)" }} />
       <path d="M0 108c60-8 120-6 200 2s150 2 200-4v14H0Z" fill="#a9b789" opacity=".55" />
-      <g transform="translate(70 70)" fill="#8b6450" opacity=".45">
+      <g transform="translate(70 70)" opacity=".45" style={{ fill: "var(--ea-accent-600,#8b6450)" }}>
         <path d="M0 26 16 12l16 14Z" />
         <rect x="4" y="26" width="24" height="14" />
       </g>
@@ -134,7 +134,7 @@ function MeadowArt() {
     [6, 52, 34], [16, 38, 26], [27, 58, 30], [38, 44, 22], [50, 60, 32], [61, 40, 24], [72, 56, 30], [83, 42, 26], [93, 58, 34],
   ];
   return (
-    <div className="absolute inset-0 bg-[linear-gradient(180deg,rgba(251,239,230,0),#f6dcd2)]">
+    <div className="absolute inset-0 bg-[linear-gradient(180deg,color-mix(in_srgb,var(--ea-background-300,#fbefe6)_0%,transparent),var(--ea-background,#f6dcd2))]">
       <svg viewBox="0 0 400 40" preserveAspectRatio="none" className="absolute inset-x-0 bottom-0 h-10 w-full">
         <path d="M0 22c60-10 120-8 200 0s140 6 200-2v20H0Z" fill="#b9c79a" opacity=".55" />
       </svg>
@@ -188,7 +188,7 @@ export function AboutCouple() {
 
 function Portrait({ photo }: { photo: WeddingPhoto }) {
   return (
-    <div className="shrink-0 rounded-full bg-[linear-gradient(160deg,#f1dcae,#c9a063_50%,#a97c3c)] p-[3px] shadow-[0_8px_22px_-8px_rgba(120,80,50,.5)]">
+    <div className="shrink-0 rounded-full bg-[linear-gradient(160deg,var(--ea-primary-200,#f1dcae),var(--ea-primary,#c9a063)_50%,var(--ea-primary-600,#a97c3c))] p-[3px] shadow-[0_8px_22px_-8px_color-mix(in_srgb,var(--ea-foreground,#785032)_50%,transparent)]">
       <div className="rounded-full bg-ivory p-1">
         <PhotoFrame photo={photo} sizes="140px" className="h-[124px] w-[124px] rounded-full sm:h-[132px] sm:w-[132px]" />
       </div>

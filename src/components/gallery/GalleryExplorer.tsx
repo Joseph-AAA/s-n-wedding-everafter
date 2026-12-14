@@ -86,13 +86,13 @@ export function GalleryExplorer() {
                 aria-pressed={active}
                 aria-controls="gallery-grid"
                 className={`relative flex shrink-0 items-center gap-2 rounded-full px-5 py-2.5 font-display text-[16px] font-semibold transition-colors sm:text-[17px] ${
-                  active ? "text-ivory" : "border border-gold/50 bg-white/75 text-cocoa shadow-[0_3px_12px_rgba(169,124,60,.14)] hover:bg-white"
+                  active ? "text-ivory" : "border border-line/50 bg-white/75 text-cocoa shadow-[0_3px_12px_color-mix(in_srgb,var(--ea-primary-600,#a97c3c)_14%,transparent)] hover:bg-white"
                 }`}
               >
                 {active && (
                   <motion.span
                     layoutId="gallery-tab"
-                    className="absolute inset-0 rounded-full border border-gold-light/70 bg-[linear-gradient(180deg,#c39158_0%,#a5733d_55%,#8d5f2f_100%)] shadow-[0_6px_18px_rgba(140,90,40,.35),inset_0_1px_0_rgba(255,240,210,.55)]"
+                    className="absolute inset-0 rounded-full border border-gold-light/70 bg-[linear-gradient(180deg,var(--ea-primary,#c39158)_0%,var(--ea-primary-700,#a5733d)_55%,var(--ea-primary-700,#8d5f2f)_100%)] shadow-[0_6px_18px_color-mix(in_srgb,var(--ea-primary-700,#8c5a28)_35%,transparent),inset_0_1px_0_color-mix(in_srgb,var(--ea-background-300,#fff0d2)_55%,transparent)]"
                     transition={{ type: "spring", stiffness: 380, damping: 32 }}
                   />
                 )}
@@ -134,7 +134,7 @@ export function GalleryExplorer() {
                         type="button"
                         onClick={() => setOpenIndex(i)}
                         aria-label={`Open photo ${i + 1} of ${photos.length}: ${p.alt}`}
-                        className="group block w-full overflow-hidden rounded-2xl border-[3px] border-white bg-white text-left shadow-[0_10px_24px_-10px_rgba(120,80,50,.35)] transition-all duration-300 hover:-translate-y-1 hover:shadow-[0_16px_32px_-10px_rgba(120,80,50,.45)] active:scale-[.98]"
+                        className="group block w-full overflow-hidden rounded-2xl border-[3px] border-white bg-white text-left shadow-[0_10px_24px_-10px_color-mix(in_srgb,var(--ea-foreground,#785032)_35%,transparent)] transition-all duration-300 hover:-translate-y-1 hover:shadow-[0_16px_32px_-10px_color-mix(in_srgb,var(--ea-foreground,#785032)_45%,transparent)] active:scale-[.98]"
                       >
                         <PhotoFrame
                           photo={asFrame(p)}
@@ -173,15 +173,15 @@ function CategoryCard({ category, active, onPick }: { category: (typeof galleryC
       aria-pressed={active}
       aria-controls="gallery-grid"
       aria-label={`Show ${category.label} photos`}
-      className={`group relative flex h-full w-full flex-col overflow-hidden rounded-[22px] border bg-[linear-gradient(160deg,rgba(255,252,247,.92),rgba(252,240,232,.78))] p-2.5 text-left shadow-[0_14px_36px_-16px_rgba(120,80,50,.35)] transition-all duration-300 hover:-translate-y-1 hover:shadow-[0_20px_40px_-16px_rgba(120,80,50,.45)] ${
-        active ? "border-gold ring-2 ring-gold/40" : "border-gold/40"
+      className={`group relative flex h-full w-full flex-col overflow-hidden rounded-[22px] border bg-[linear-gradient(160deg,rgba(255,252,247,.92),color-mix(in_srgb,var(--ea-background-200,#fcf0e8)_78%,transparent))] p-2.5 text-left shadow-[0_14px_36px_-16px_color-mix(in_srgb,var(--ea-foreground,#785032)_35%,transparent)] transition-all duration-300 hover:-translate-y-1 hover:shadow-[0_20px_40px_-16px_color-mix(in_srgb,var(--ea-foreground,#785032)_45%,transparent)] ${
+        active ? "border-line ring-2 ring-gold/40" : "border-line/40"
       }`}
     >
       {cover ? (
         <PhotoFrame photo={asFrame(cover)} sizes="(max-width: 768px) 100vw, 50vw" className="aspect-[2/1] w-full rounded-[16px]" />
       ) : (
-        <div className="relative flex aspect-[2/1] w-full items-center justify-center rounded-[16px] bg-[linear-gradient(160deg,#fbf3ee,#f3e3dc)]" aria-hidden="true">
-          <span className="flex h-20 w-20 items-center justify-center rounded-full border border-gold/40 bg-white/80 text-gold-deep shadow-[0_6px_18px_rgba(169,124,60,.18)]">
+        <div className="relative flex aspect-[2/1] w-full items-center justify-center rounded-[16px] bg-[linear-gradient(160deg,#fbf3ee,var(--ea-background,#f3e3dc))]" aria-hidden="true">
+          <span className="flex h-20 w-20 items-center justify-center rounded-full border border-line/40 bg-white/80 text-gold-deep shadow-[0_6px_18px_color-mix(in_srgb,var(--ea-primary-600,#a97c3c)_18%,transparent)]">
             <Icon size={40} />
           </span>
           <FloralSpray width={140} className="absolute bottom-2 left-4 h-auto w-[110px] opacity-90" />
@@ -195,7 +195,7 @@ function CategoryCard({ category, active, onPick }: { category: (typeof galleryC
           {empty && <p className="font-display text-[19px] text-cocoa">Photos coming soon</p>}
           <p className="mt-1 font-display text-[17px] leading-snug text-cocoa-soft">{category.description}</p>
           {!empty && (
-            <span className="mt-3 inline-flex items-center gap-2 rounded-full border border-gold/70 bg-white/80 px-4 py-1 font-display text-[16px] font-semibold text-cocoa transition-colors group-hover:bg-white">
+            <span className="mt-3 inline-flex items-center gap-2 rounded-full border border-line/70 bg-white/80 px-4 py-1 font-display text-[16px] font-semibold text-cocoa transition-colors group-hover:bg-white">
               {count ? `${count} ${count === 1 ? "Photo" : "Photos"}` : "View preview"} <ArrowRightIcon size={15} />
             </span>
           )}
@@ -207,8 +207,8 @@ function CategoryCard({ category, active, onPick }: { category: (typeof galleryC
 
 function EmptyState({ label }: { label: string }) {
   return (
-    <div className="mx-auto max-w-md rounded-[22px] border border-gold/40 bg-white/60 px-6 py-10 text-center shadow-[0_14px_36px_-16px_rgba(120,80,50,.3)]">
-      <span className="mx-auto flex h-14 w-14 items-center justify-center rounded-full border border-gold/40 bg-white/80 text-gold-deep">
+    <div className="mx-auto max-w-md rounded-[22px] border border-line/40 bg-white/60 px-6 py-10 text-center shadow-[0_14px_36px_-16px_color-mix(in_srgb,var(--ea-foreground,#785032)_30%,transparent)]">
+      <span className="mx-auto flex h-14 w-14 items-center justify-center rounded-full border border-line/40 bg-white/80 text-gold-deep">
         <CameraIcon size={28} />
       </span>
       <p className="mt-4 font-script text-[34px] leading-none text-cocoa">Photos coming soon</p>
@@ -279,7 +279,7 @@ function Lightbox({ photos, index, onIndex }: { photos: GalleryPhoto[]; index: n
 
   const photo = open ? photos[index] : null;
   const btn =
-    "flex h-11 w-11 items-center justify-center rounded-full border border-gold/60 bg-white/85 text-cocoa shadow-[0_4px_14px_rgba(0,0,0,.2)] transition hover:bg-white";
+    "flex h-11 w-11 items-center justify-center rounded-full border border-line/60 bg-white/85 text-cocoa shadow-[0_4px_14px_rgba(0,0,0,.2)] transition hover:bg-white";
 
   return (
     <AnimatePresence>
@@ -293,7 +293,7 @@ function Lightbox({ photos, index, onIndex }: { photos: GalleryPhoto[]; index: n
           animate={{ opacity: 1 }}
           exit={{ opacity: 0 }}
           transition={{ duration: 0.25 }}
-          className="fixed inset-0 z-[70] flex items-center justify-center bg-[#2e1f22]/85 p-4 backdrop-blur-sm"
+          className="fixed inset-0 z-[70] flex items-center justify-center bg-[var(--ea-heading-700,#2e1f22)]/85 p-4 backdrop-blur-sm"
           onClick={(e) => e.target === e.currentTarget && close()}
           onTouchStart={(e) => (touchX.current = e.touches[0].clientX)}
           onTouchEnd={(e) => {

@@ -22,13 +22,13 @@ export function StoryHero() {
   return (
     <section aria-labelledby="story-title" className="relative isolate overflow-hidden pb-24 pt-24 sm:pb-28 sm:pt-28">
       <SceneBackdrop horizon={70} />
-      <div className="pointer-events-none absolute inset-x-0 bottom-0 h-40 bg-gradient-to-b from-transparent to-[#f7e6dc]" />
+      <div className="pointer-events-none absolute inset-x-0 bottom-0 h-40 bg-gradient-to-b from-transparent to-[var(--ea-background,#f7e6dc)]" />
 
       <div className="relative z-10 mx-auto grid max-w-6xl items-center gap-8 px-4 md:grid-cols-[1.05fr_1fr] md:gap-10 sm:px-6">
         {/* Title card (first on phones, right on desktop) */}
         <motion.div {...rise(0.15, 40)} className="relative md:order-2">
-          <div className="relative rounded-[14px] paper-texture px-6 pb-9 pt-8 text-center shadow-[0_18px_40px_-12px_rgba(110,70,40,.45)] sm:px-10 sm:pt-10">
-            <div className="pointer-events-none absolute inset-[8px] rounded-[9px] border border-gold/45" />
+          <div className="relative rounded-[14px] paper-texture px-6 pb-9 pt-8 text-center shadow-[0_18px_40px_-12px_color-mix(in_srgb,var(--ea-foreground,#6e4628)_45%,transparent)] sm:px-10 sm:pt-10">
+            <div className="pointer-events-none absolute inset-[8px] rounded-[9px] border border-line/45" />
             <CornerFlourish size={50} className="absolute left-2 top-2" />
             <CornerFlourish size={50} className="absolute right-2 top-2 rotate-90" />
 
@@ -50,7 +50,7 @@ export function StoryHero() {
 
         {/* Couple photo */}
         <motion.div {...rise(0.3, 30)} className="relative md:order-1">
-          <div className="relative rounded-[18px] border border-gold/60 bg-white/40 p-1.5 shadow-[0_18px_40px_-14px_rgba(110,70,40,.45)]">
+          <div className="relative rounded-[18px] border border-line/60 bg-white/40 p-1.5 shadow-[0_18px_40px_-14px_color-mix(in_srgb,var(--ea-foreground,#6e4628)_45%,transparent)]">
             <PhotoFrame
               photo={wedding.storyPhoto}
               priority

@@ -9,7 +9,7 @@ import { FloralSpray } from "@/components/shared/Blossoms";
 export function StoryPreview() {
   return (
     <section id="story" aria-labelledby="story-heading" className="relative mt-14 scroll-mt-24 overflow-hidden">
-      <div className="absolute inset-0 bg-[linear-gradient(90deg,rgba(255,236,226,.0),rgba(255,244,236,.7)_45%,rgba(255,244,236,.0))]" />
+      <div className="absolute inset-0 bg-[linear-gradient(90deg,color-mix(in_srgb,var(--ea-background-300,#ffece2)_0%,transparent),color-mix(in_srgb,var(--ea-background-200,#fff4ec)_70%,transparent)_45%,color-mix(in_srgb,var(--ea-background-200,#fff4ec)_0%,transparent))]" />
       <div className="relative mx-auto grid max-w-6xl items-center gap-6 px-4 md:grid-cols-[1.1fr_1fr] md:gap-10">
         <Reveal className="relative">
           <PhotoFrame
@@ -26,7 +26,7 @@ export function StoryPreview() {
           <h2 id="story-heading" className="inline-flex items-center gap-3 font-script text-[42px] leading-none text-cocoa sm:text-[50px]">
             {wedding.copy.storyHeading}
             <svg width="64" height="24" viewBox="0 0 64 24" aria-hidden="true">
-              <path d="M2 18c14 2 20-4 26-8M30 16c-5-4-7-7-6-10 1-3 5-4 7-1 2-3 6-2 7 1 1 3-1 6-8 10Zm8-4c8 4 16 6 24 4" fill="none" stroke="#c9a063" strokeWidth="1.1" />
+              <path d="M2 18c14 2 20-4 26-8M30 16c-5-4-7-7-6-10 1-3 5-4 7-1 2-3 6-2 7 1 1 3-1 6-8 10Zm8-4c8 4 16 6 24 4" fill="none" strokeWidth="1.1" style={{ stroke: "var(--ea-primary,#c9a063)" }} />
             </svg>
           </h2>
           <p className="mx-auto mt-3 max-w-md font-display text-[19px] leading-relaxed text-cocoa md:mx-0">{wedding.copy.storyExcerpt}</p>

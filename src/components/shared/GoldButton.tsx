@@ -16,9 +16,9 @@ interface GoldButtonProps {
 
 const styles: Record<Variant, string> = {
   solid:
-    "text-ivory border border-gold-light/70 bg-[linear-gradient(180deg,#c39158_0%,#a5733d_55%,#8d5f2f_100%)] shadow-[0_6px_18px_rgba(140,90,40,.35),inset_0_1px_0_rgba(255,240,210,.55)] hover:shadow-[0_8px_26px_rgba(200,140,70,.5),inset_0_1px_0_rgba(255,240,210,.7)]",
+    "text-ivory border border-gold-light/70 bg-[linear-gradient(180deg,var(--ea-button-300,#c39158)_0%,var(--ea-button,#a5733d)_55%,var(--ea-button-600,#8d5f2f)_100%)] shadow-[0_6px_18px_color-mix(in_srgb,var(--ea-button-600,#8c5a28)_35%,transparent),inset_0_1px_0_color-mix(in_srgb,var(--ea-background-300,#fff0d2)_55%,transparent)] hover:shadow-[0_8px_26px_color-mix(in_srgb,var(--ea-primary,#c88c46)_50%,transparent),inset_0_1px_0_color-mix(in_srgb,var(--ea-background-300,#fff0d2)_70%,transparent)]",
   outline:
-    "text-cocoa border border-gold/80 bg-white/70 shadow-[0_3px_12px_rgba(169,124,60,.14)] hover:bg-white hover:shadow-[0_6px_18px_rgba(169,124,60,.25)]",
+    "text-cocoa border border-line/80 bg-white/70 shadow-[0_3px_12px_color-mix(in_srgb,var(--ea-primary-600,#a97c3c)_14%,transparent)] hover:bg-white hover:shadow-[0_6px_18px_color-mix(in_srgb,var(--ea-primary-600,#a97c3c)_25%,transparent)]",
 };
 
 /** Premium pill button with a passing light sheen on hover. */

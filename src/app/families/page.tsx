@@ -23,7 +23,7 @@ export default function FamiliesPage() {
       className="relative min-h-screen overflow-x-clip"
       style={{
         background:
-          "radial-gradient(ellipse 80% 40% at 50% 40%, rgba(255,250,244,.9), transparent 70%), linear-gradient(180deg, #f7e6dc 0%, #fbefe7 30%, #f8e6de 60%, #f4dcd3 100%)",
+          "radial-gradient(ellipse 80% 40% at 50% 40%, rgba(255,250,244,.9), transparent 70%), linear-gradient(180deg, var(--ea-background,#f7e6dc) 0%, var(--ea-background-300,#fbefe7) 30%, var(--ea-background,#f8e6de) 60%, var(--ea-background,#f4dcd3) 100%)",
       }}
     >
       <FallingPetals density={0.6} />

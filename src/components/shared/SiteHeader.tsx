@@ -35,7 +35,7 @@ export function SiteHeader({ onLogoClick, logoLabel = "Back to top", children }:
   return (
     <header
       className={`fixed inset-x-0 top-0 z-40 transition-all duration-500 ${
-        scrolled ? "glass-cream shadow-[0_4px_24px_rgba(120,80,50,.12)]" : "bg-gradient-to-b from-[#5f4c68]/45 to-transparent"
+        scrolled ? "glass-cream shadow-[0_4px_24px_color-mix(in_srgb,var(--ea-foreground,#785032)_12%,transparent)]" : "bg-gradient-to-b from-[var(--ea-foreground,#5f4c68)]/45 to-transparent"
       }`}
     >
       <div className="mx-auto flex h-[68px] max-w-6xl items-center justify-between gap-4 px-4 sm:px-6">

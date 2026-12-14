@@ -33,7 +33,7 @@ const tornEdge = (() => {
 export function StoryIntro() {
   return (
     <section aria-label="Introduction" className="relative z-10 -mt-14 px-4 sm:px-6">
-      <Reveal className="mx-auto max-w-3xl drop-shadow-[0_10px_18px_rgba(120,80,50,.18)]">
+      <Reveal className="mx-auto max-w-3xl drop-shadow-[0_10px_18px_color-mix(in_srgb,var(--ea-foreground,#785032)_18%,transparent)]">
         <div className="paper-texture flex items-center justify-center gap-3 px-5 py-7 sm:gap-6 sm:px-10" style={{ clipPath: tornEdge }}>
           <Laurel size={56} className="hidden shrink-0 -rotate-[60deg] sm:block" />
           <div className="text-center">
@@ -115,8 +115,8 @@ function Marker({ Icon, delay }: { Icon: IconType; delay: number }) {
   return (
     <Reveal delay={delay} y={0} className="relative z-10">
       <span aria-hidden="true" className="absolute inset-[-6px] rounded-full bg-gold-light/40 blur-md animate-glow" />
-      <span className="relative flex h-[54px] w-[54px] items-center justify-center rounded-full bg-[linear-gradient(160deg,#f1dcae,#c9a063_55%,#a97c3c)] p-[2px] shadow-[0_6px_16px_rgba(140,90,40,.3)] md:h-16 md:w-16">
-        <span className="flex h-full w-full items-center justify-center rounded-full bg-[radial-gradient(circle_at_35%_30%,#fffaf2,#f6e6d0)] text-gold-deep">
+      <span className="relative flex h-[54px] w-[54px] items-center justify-center rounded-full bg-[linear-gradient(160deg,var(--ea-primary-200,#f1dcae),var(--ea-primary,#c9a063)_55%,var(--ea-primary-600,#a97c3c))] p-[2px] shadow-[0_6px_16px_color-mix(in_srgb,var(--ea-primary-700,#8c5a28)_30%,transparent)] md:h-16 md:w-16">
+        <span className="flex h-full w-full items-center justify-center rounded-full bg-[radial-gradient(circle_at_35%_30%,#fffaf2,var(--ea-background,#f6e6d0))] text-gold-deep">
           <Icon size={28} />
         </span>
       </span>
@@ -129,13 +129,13 @@ function Polaroid({ photo, tilt, flowersLeft }: { photo: WeddingPhoto; tilt: num
   return (
     <div className={`relative mx-auto w-full max-w-[400px] md:max-w-[420px] md:px-4 ${flowersLeft ? "md:mr-0" : "md:ml-0"}`}>
       <div
-        className="relative bg-white p-2.5 pb-4 shadow-[0_16px_34px_-12px_rgba(90,55,35,.4)] transition-transform duration-500 hover:rotate-0 sm:p-3 sm:pb-5"
+        className="relative bg-white p-2.5 pb-4 shadow-[0_16px_34px_-12px_color-mix(in_srgb,var(--ea-foreground-600,#5a3723)_40%,transparent)] transition-transform duration-500 hover:rotate-0 sm:p-3 sm:pb-5"
         style={{ transform: `rotate(${tilt}deg)` }}
       >
         <PhotoFrame photo={photo} sizes="(max-width: 768px) 90vw, 40vw" className="aspect-[4/3] w-full" />
         <span
           aria-hidden="true"
-          className="absolute -top-3 left-1/2 h-6 w-24 bg-[linear-gradient(180deg,rgba(241,220,174,.85),rgba(232,207,160,.75))] shadow-[0_1px_3px_rgba(120,80,50,.15)]"
+          className="absolute -top-3 left-1/2 h-6 w-24 bg-[linear-gradient(180deg,color-mix(in_srgb,var(--ea-primary-200,#f1dcae)_85%,transparent),color-mix(in_srgb,var(--ea-primary-200,#e8cfa0)_75%,transparent))] shadow-[0_1px_3px_color-mix(in_srgb,var(--ea-foreground,#785032)_15%,transparent)]"
           style={{ transform: `translateX(-50%) rotate(${-tilt}deg)` }}
         />
       </div>
@@ -157,7 +157,7 @@ export function StoryClosing() {
       <FloralSpray width={240} flip className="pointer-events-none absolute -right-10 bottom-0 h-auto w-[150px] animate-sway [animation-delay:-3.5s] sm:w-[230px]" />
       <Reveal className="relative mx-auto max-w-2xl text-center">
         <HeartDivider width={300} className="mx-auto" />
-        <blockquote className="mt-5 rounded-[40px] border border-gold/60 bg-[linear-gradient(160deg,rgba(255,252,247,.9),rgba(252,240,232,.75))] px-6 py-6 shadow-[0_12px_30px_-14px_rgba(120,80,50,.35)] sm:rounded-full sm:px-12">
+        <blockquote className="mt-5 rounded-[40px] border border-line/60 bg-[linear-gradient(160deg,rgba(255,252,247,.9),color-mix(in_srgb,var(--ea-background-200,#fcf0e8)_75%,transparent))] px-6 py-6 shadow-[0_12px_30px_-14px_color-mix(in_srgb,var(--ea-foreground,#785032)_35%,transparent)] sm:rounded-full sm:px-12">
           <p className="font-script text-[26px] leading-snug text-cocoa sm:text-[34px]">
             <span aria-hidden="true" className="mr-1 font-display text-gold-deep">“</span>
             {sp.closingQuote.map((line, i) => (

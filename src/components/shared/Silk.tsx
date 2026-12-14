@@ -8,9 +8,9 @@ export function SilkRibbon({ className = "", variant = "top" }: { className?: st
         <linearGradient id={id} x1="0" y1="0" x2="1" y2="1">
           <stop offset="0" stopColor="#fff" stopOpacity="0" />
           <stop offset=".25" stopColor="#fffaf4" stopOpacity=".85" />
-          <stop offset=".42" stopColor="#f6dfd3" stopOpacity=".35" />
-          <stop offset=".55" stopColor="#fff7ef" stopOpacity=".9" />
-          <stop offset=".72" stopColor="#f3d6cb" stopOpacity=".3" />
+          <stop offset=".42" stopOpacity=".35" style={{ stopColor: "var(--ea-background,#f6dfd3)" }} />
+          <stop offset=".55" stopOpacity=".9" style={{ stopColor: "var(--ea-card,#fff7ef)" }} />
+          <stop offset=".72" stopOpacity=".3" style={{ stopColor: "var(--ea-background,#f3d6cb)" }} />
           <stop offset="1" stopColor="#fff" stopOpacity="0" />
         </linearGradient>
         <linearGradient id={`${id}-hi`} x1="0" x2="1">
@@ -50,17 +50,17 @@ export function Curtain({ className = "", flip = false }: { className?: string; 
       <defs>
         <linearGradient id="curtain-folds" x1="0" x2="1">
           <stop offset="0" stopColor="#fffaf6" stopOpacity=".95" />
-          <stop offset=".15" stopColor="#f3e3dc" stopOpacity=".7" />
+          <stop offset=".15" stopOpacity=".7" style={{ stopColor: "var(--ea-background,#f3e3dc)" }} />
           <stop offset=".3" stopColor="#fffaf6" stopOpacity=".95" />
-          <stop offset=".45" stopColor="#efdcd5" stopOpacity=".65" />
+          <stop offset=".45" stopOpacity=".65" style={{ stopColor: "var(--ea-background,#efdcd5)" }} />
           <stop offset=".6" stopColor="#fffaf6" stopOpacity=".9" />
-          <stop offset=".78" stopColor="#f1dfd8" stopOpacity=".6" />
+          <stop offset=".78" stopOpacity=".6" style={{ stopColor: "var(--ea-background,#f1dfd8)" }} />
           <stop offset="1" stopColor="#fffaf6" stopOpacity=".85" />
         </linearGradient>
       </defs>
       {/* gathered at the top, tied back two-thirds down, pooling on the floor */}
       <path d="M0 0H70C62 60 40 140 34 190 46 230 70 270 92 300H0Z" fill="url(#curtain-folds)" />
-      <path d="M0 186C14 194 26 194 38 188" stroke="#d8b98a" strokeWidth="3" fill="none" />
+      <path d="M0 186C14 194 26 194 38 188" strokeWidth="3" fill="none" style={{ stroke: "var(--ea-primary-300,#d8b98a)" }} />
       <circle cx="36" cy="189" r="3.5" fill="url(#gold-metal)" />
     </svg>
   );
