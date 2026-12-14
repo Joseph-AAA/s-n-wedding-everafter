@@ -34,3 +34,26 @@ export function scrollToSection(id: SectionId) {
   const top = el.getBoundingClientRect().top + window.scrollY - offset;
   window.scrollTo({ top: Math.max(0, top), behavior: reduce ? "auto" : "smooth" });
 }
+
+/**
+ * Hand-off for navigating from a separate page (e.g. /families) back into the
+ * invitation. The invitation lives on "/" behind the envelope, so the target
+ * section is parked here before a client-side navigation to "/#invitation";
+ * <Experience> reads it on mount to open straight into the invitation and
+ * scroll to that section. A hard reload starts fresh (null), as before.
+ */
+let incomingSection: SectionId | null = null;
+
+export function navigateToInvitation(push: (href: string) => void, section: SectionId = "invitation") {
+  incomingSection = section;
+  push("/#invitation");
+}
+
+/** Read the parked section without clearing it (safe in render / Strict Mode). */
+export function peekIncomingSection(): SectionId | null {
+  return incomingSection;
+}
+
+export function clearIncomingSection() {
+  incomingSection = null;
+}

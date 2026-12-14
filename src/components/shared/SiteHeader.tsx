@@ -18,6 +18,8 @@ export function useScrolled(threshold = 40) {
 
 interface SiteHeaderProps {
   onLogoClick: () => void;
+  /** Accessible label for the logo button. */
+  logoLabel?: string;
   /** Optional centre content (the invitation's section links). Receives the current tone. */
   children?: (light: boolean) => React.ReactNode;
 }
@@ -26,7 +28,7 @@ interface SiteHeaderProps {
  * Fixed top bar shared by the landing page and the invitation: transparent
  * with white text over the dusk sky, cream glass with cocoa text once scrolled.
  */
-export function SiteHeader({ onLogoClick, children }: SiteHeaderProps) {
+export function SiteHeader({ onLogoClick, logoLabel = "Back to top", children }: SiteHeaderProps) {
   const scrolled = useScrolled();
   const light = !scrolled;
 
@@ -37,7 +39,7 @@ export function SiteHeader({ onLogoClick, children }: SiteHeaderProps) {
       }`}
     >
       <div className="mx-auto flex h-[68px] max-w-6xl items-center justify-between gap-4 px-4 sm:px-6">
-        <button type="button" onClick={onLogoClick} aria-label="Back to top" className="pt-2">
+        <button type="button" onClick={onLogoClick} aria-label={logoLabel} className="pt-2">
           <Logo tone={light ? "light" : "dark"} size="sm" />
         </button>
 

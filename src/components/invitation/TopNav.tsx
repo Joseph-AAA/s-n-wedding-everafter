@@ -2,8 +2,17 @@
 
 import { useCallback, useEffect, useRef, useState } from "react";
 import { motion } from "framer-motion";
-import { sections, scrollToSection, type SectionId } from "@/lib/sections";
+import { useRouter } from "next/navigation";
+import { wedding } from "@/data/wedding";
+import { navigateToInvitation, sections, scrollToSection, type SectionId } from "@/lib/sections";
 import { SiteHeader } from "@/components/shared/SiteHeader";
+
+/** Sections that open a dedicated page instead of scrolling the invitation. */
+const pageRoutes: Partial<Record<SectionId, string>> = {
+  families: wedding.routes.families,
+  story: wedding.routes.story,
+  gallery: wedding.routes.gallery,
+};
 
 /**
  * Tracks which section is in view. A clicked item is highlighted immediately
@@ -55,12 +64,33 @@ function useActiveSection(): [SectionId, (id: SectionId) => void] {
   return [active, select];
 }
 
-export function TopNav() {
-  const [active, select] = useActiveSection();
+/**
+ * Navigation shared by the invitation ("/") and the dedicated pages.
+ * `page` names the dedicated page being shown (e.g. "families"): that item
+ * stays highlighted and the other items lead back into the invitation.
+ */
+export function TopNav({ page }: { page?: SectionId } = {}) {
+  const router = useRouter();
+  const [observed, scrollSelect] = useActiveSection();
+  const active = page ?? observed;
+
+  const select = useCallback(
+    (id: SectionId) => {
+      const route = pageRoutes[id];
+      if (id === page) window.scrollTo({ top: 0, behavior: "smooth" });
+      else if (route) router.push(route);
+      else if (page) navigateToInvitation(router.push, id);
+      else scrollSelect(id);
+    },
+    [page, router, scrollSelect],
+  );
 
   return (
     <>
-      <SiteHeader onLogoClick={() => select("invitation")}>
+      <SiteHeader
+        onLogoClick={() => (page ? navigateToInvitation(router.push) : select("invitation"))}
+        logoLabel={page ? "Back to the invitation" : undefined}
+      >
         {(light) => (
             <nav aria-label="Invitation sections" className="hidden items-center gap-0.5 lg:flex">
               {sections.map(({ id, label, Icon }) => {
@@ -70,7 +100,7 @@ export function TopNav() {
                     key={id}
                     type="button"
                     onClick={() => select(id)}
-                    aria-current={isActive ? "true" : undefined}
+                    aria-current={isActive ? (page ? "page" : "true") : undefined}
                     className={`relative flex items-center rounded-full px-3.5 py-1.5 font-display text-[15px] transition-colors ${
                       light ? "text-white hover:text-gold-light" : "text-cocoa hover:text-gold-deep"
                     } ${id === "invitation" ? "flex-row gap-2" : "flex-col gap-0.5"}`}
@@ -104,7 +134,7 @@ export function TopNav() {
               key={id}
               type="button"
               onClick={() => select(id)}
-              aria-current={isActive ? "true" : undefined}
+              aria-current={isActive ? (page ? "page" : "true") : undefined}
               className={`relative flex flex-1 flex-col items-center gap-0.5 rounded-xl py-1 font-display text-[10.5px] transition-colors sm:text-[12px] ${
                 isActive ? "text-gold-deep" : "text-cocoa-soft"
               }`}

@@ -5,7 +5,7 @@ import { AnimatePresence } from "framer-motion";
 import { LandingPage } from "./landing/LandingPage";
 import { InvitationPage } from "./invitation/InvitationPage";
 import { FallingPetals } from "./shared/FallingPetals";
-import { scrollToSection, type SectionId } from "@/lib/sections";
+import { clearIncomingSection, peekIncomingSection, scrollToSection, type SectionId } from "@/lib/sections";
 
 type View = "landing" | "invitation";
 const HASH = "#invitation";
@@ -17,10 +17,15 @@ const HASH = "#invitation";
  * opens straight into the invitation.
  */
 export function Experience() {
-  const [view, setView] = useState<View>("landing");
-  const [pendingSection, setPendingSection] = useState<SectionId | null>(null);
+  // Arriving from another page's nav (e.g. /families) opens straight into the invitation.
+  const [view, setView] = useState<View>(() => (peekIncomingSection() ? "invitation" : "landing"));
+  const [pendingSection, setPendingSection] = useState<SectionId | null>(() => {
+    const s = peekIncomingSection();
+    return s && s !== "invitation" ? s : null;
+  });
 
   useEffect(() => {
+    clearIncomingSection();
     const sync = () => setView(window.location.hash === HASH ? "invitation" : "landing");
     sync();
     window.addEventListener("popstate", sync);

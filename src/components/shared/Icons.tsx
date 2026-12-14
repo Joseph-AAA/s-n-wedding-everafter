@@ -68,6 +68,41 @@ export const FamilyIcon = (p: IconProps) => (
   </Base>
 );
 
+export const BookIcon = (p: IconProps) => (
+  <Base {...p}>
+    <path d="M12 6.5C10 5 7 4.5 3.5 5v13c3.5-.5 6.5 0 8.5 1.5 2-1.5 5-2 8.5-1.5V5C17 4.5 14 5 12 6.5Z" />
+    <path d="M12 6.5v13M6 8.5c1.6 0 3 .3 4 .8M6 11.5c1.6 0 3 .3 4 .8M14 9.3c1-.5 2.4-.8 4-.8M14 12.3c1-.5 2.4-.8 4-.8" />
+  </Base>
+);
+
+export const UserIcon = (p: IconProps) => (
+  <Base {...p}>
+    <circle cx="12" cy="8" r="3.8" />
+    <path d="M4.5 20.5c.6-4.2 3.6-6.8 7.5-6.8s6.9 2.6 7.5 6.8" />
+  </Base>
+);
+
+export const RingIcon = (p: IconProps) => (
+  <Base {...p}>
+    <circle cx="12" cy="14.5" r="5.8" />
+    <path d="m9.6 8.9-1.4-2.6L10 4h4l1.8 2.3-1.4 2.6M8.2 6.3h7.6" />
+  </Base>
+);
+
+export const CameraIcon = (p: IconProps) => (
+  <Base {...p}>
+    <path d="M3.5 8.5A1.5 1.5 0 0 1 5 7h2.6l1.6-2.2h5.6L16.4 7H19a1.5 1.5 0 0 1 1.5 1.5v9.5A1.5 1.5 0 0 1 19 19.5H5A1.5 1.5 0 0 1 3.5 18Z" />
+    <circle cx="12" cy="13" r="3.6" />
+    <path d="M17.3 9.8h.4" strokeWidth={1.8} />
+  </Base>
+);
+
+export const CloseIcon = (p: IconProps) => (
+  <Base {...p}>
+    <path d="m6 6 12 12M18 6 6 18" />
+  </Base>
+);
+
 export const ClockIcon = (p: IconProps) => (
   <Base {...p}>
     <circle cx="12" cy="12" r="8.5" />

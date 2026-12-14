@@ -1,32 +1,41 @@
 import type { Metadata } from "next";
-import Link from "next/link";
 import { wedding } from "@/data/wedding";
-import { Logo } from "@/components/shared/Logo";
-import { HeartDivider } from "@/components/shared/Ornaments";
+import { TopNav } from "@/components/invitation/TopNav";
+import { Footer } from "@/components/invitation/Footer";
+import { FallingPetals } from "@/components/shared/FallingPetals";
+import { FamiliesHero } from "@/components/families/FamiliesHero";
+import { AboutCouple, FamiliesClosing, FamilyStories, ParentsSection } from "@/components/families/FamilySections";
 
 export const metadata: Metadata = {
-  title: `${wedding.copy.familiesHeading} · ${wedding.couple.groom.name} & ${wedding.couple.bride.name}`,
+  title: `${wedding.familiesPage.title} · ${wedding.couple.groom.name} & ${wedding.couple.bride.name}`,
+  description: wedding.familiesPage.subtitle,
+  alternates: { canonical: wedding.routes.families },
 };
 
 /**
- * /families — placeholder route. The detailed family page will be built later;
- * no family names or photos are shown until the couple supplies them.
+ * /families — Our Beloved Families. Shares the invitation's navigation,
+ * music, petals and footer. Content lives in `wedding.familiesPage`; details
+ * the couple hasn't supplied yet show a "to be shared soon" line.
  */
 export default function FamiliesPage() {
   return (
-    <main className="flex min-h-screen flex-col items-center justify-center bg-[linear-gradient(180deg,#f7e6dc,#fbefe7)] px-6 text-center">
-      <Logo tone="dark" size="lg" />
-      <h1 className="mt-10 font-script text-5xl text-cocoa sm:text-6xl">{wedding.copy.familiesHeading}</h1>
-      <HeartDivider width={260} className="mt-3" />
-      <p className="mt-4 max-w-md font-display text-lg text-cocoa-soft">
-        This page is being lovingly prepared. Please check back soon.
-      </p>
-      <Link
-        href="/#invitation"
-        className="mt-8 inline-flex h-11 items-center rounded-full border border-gold/80 bg-white/70 px-7 font-display text-[17px] font-semibold text-cocoa shadow-[0_3px_12px_rgba(169,124,60,.14)] transition hover:bg-white"
-      >
-        ← Back to the invitation
-      </Link>
-    </main>
+    <div
+      className="relative min-h-screen overflow-x-clip"
+      style={{
+        background:
+          "radial-gradient(ellipse 80% 40% at 50% 40%, rgba(255,250,244,.9), transparent 70%), linear-gradient(180deg, #f7e6dc 0%, #fbefe7 30%, #f8e6de 60%, #f4dcd3 100%)",
+      }}
+    >
+      <FallingPetals density={0.6} />
+      <TopNav page="families" />
+      <main>
+        <FamiliesHero />
+        <ParentsSection />
+        <FamilyStories />
+        <AboutCouple />
+        <FamiliesClosing />
+      </main>
+      <Footer />
+    </div>
   );
 }

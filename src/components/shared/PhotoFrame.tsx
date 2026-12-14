@@ -36,6 +36,7 @@ const backgrounds: Record<PhotoPlaceholder, string> = {
   landscape: "linear-gradient(180deg,#f1d8c0 0%,#f7e4cc 40%,#c9cfa4 75%,#a9b789 100%)",
   rings: "linear-gradient(160deg,#fbf3ee 0%,#f3e3dc 60%,#ebd2ca 100%)",
   families: "linear-gradient(180deg,#f6e3d6 0%,#f8ebe0 50%,#efd9cc 100%)",
+  portrait: "radial-gradient(circle at 50% 30%,#fff3e4 0%,#f3dccd 55%,#e7c6b6 100%)",
 };
 
 function PlaceholderArt({ kind, label }: { kind: PhotoPlaceholder; label: string }) {
@@ -109,6 +110,17 @@ function PlaceholderArt({ kind, label }: { kind: PhotoPlaceholder; label: string
             </g>
           </g>
         )}
+        {kind === "portrait" && (
+          <g>
+            {/* soft head-and-shoulders silhouette */}
+            <g opacity=".42" fill="#9b6b58">
+              <ellipse cx="100" cy="62" rx="19" ry="22" />
+              <path d="M52 150c2-30 20-50 48-50s46 20 48 50Z" />
+            </g>
+            <BlossomG x={160} y={30} size={24} tone="white" />
+            <BlossomG x={40} y={36} size={18} tone="pink" />
+          </g>
+        )}
         {kind === "rings" && (
           <g>
             <ellipse cx="100" cy="112" rx="70" ry="14" fill="#e8cfc4" opacity=".6" />
@@ -120,7 +132,7 @@ function PlaceholderArt({ kind, label }: { kind: PhotoPlaceholder; label: string
           </g>
         )}
       </svg>
-      <span className="absolute bottom-2 left-1/2 -translate-x-1/2 whitespace-nowrap rounded-full bg-white/60 px-2.5 py-0.5 font-display text-[11px] italic text-cocoa-soft backdrop-blur-sm">
+      <span className={`absolute ${kind === "portrait" ? "bottom-[22%]" : "bottom-2"} left-1/2 -translate-x-1/2 whitespace-nowrap rounded-full bg-white/60 px-2.5 py-0.5 font-display text-[11px] italic text-cocoa-soft backdrop-blur-sm`}>
         Photo coming soon
       </span>
     </div>

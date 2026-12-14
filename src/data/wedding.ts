@@ -13,7 +13,7 @@
  *      development (never in production builds).
  */
 
-export type PhotoPlaceholder = "couple" | "bouquet" | "landscape" | "rings" | "families";
+export type PhotoPlaceholder = "couple" | "bouquet" | "landscape" | "rings" | "families" | "portrait";
 
 export interface WeddingPhoto {
   /** Path under /public, e.g. "/images/gallery/01.jpg". `null` → elegant placeholder art. */
@@ -28,9 +28,13 @@ export const wedding = {
   confirmed: {
     date: true,
     times: false,
-    venue: false,
+    venue: true,
     photos: false,
     music: false,
+    /** Parents' names, family stories and the couple's intros on /families. */
+    families: false,
+    /** Milestone dates, stories and photos on /our-story. */
+    story: false,
   },
 
   couple: {
@@ -41,8 +45,8 @@ export const wedding = {
   },
 
   event: {
-    /** Wedding date, ISO calendar date (YYYY-MM-DD) at the venue. Confirmed: 14 February 2027. */
-    date: "2027-02-14",
+    /** Wedding date, ISO calendar date (YYYY-MM-DD) at the venue. Confirmed: 16 January 2027. */
+    date: "2027-01-16",
     /** PLACEHOLDER — ceremony start, 24h "HH:mm" local venue time. Drives the countdown. */
     ceremonyTime: "10:00",
     /** PLACEHOLDER — reception start, 24h "HH:mm" local venue time. */
@@ -58,12 +62,16 @@ export const wedding = {
   },
 
   venue: {
-    /** PLACEHOLDER */
-    name: "Venue Name (To Be Confirmed)",
-    /** PLACEHOLDER */
-    addressLines: ["Venue address to be confirmed"],
-    /** PLACEHOLDER — text Google Maps searches for (name + full address works best). */
-    mapsQuery: "",
+    /** Confirmed. */
+    name: "Kuala Lumpur Baptist Church (KLBC)",
+    /** Confirmed. */
+    addressLines: [
+      "1st Floor",
+      "70, Changkat Bukit Bintang, Bukit Bintang",
+      "50200 Kuala Lumpur, Wilayah Persekutuan Kuala Lumpur, Malaysia",
+    ],
+    /** Text Google Maps searches for. */
+    mapsQuery: "Kuala Lumpur Baptist Church, 70 Changkat Bukit Bintang, 50200 Kuala Lumpur, Malaysia",
     /**
      * Optional: a Google Maps embed URL ("Share → Embed a map" → src).
      * When empty, an illustrated map preview is shown instead.
@@ -101,6 +109,118 @@ export const wedding = {
     alt: "Our families",
     placeholder: "families",
   } satisfies WeddingPhoto as WeddingPhoto,
+
+  /**
+   * The Our Families page (/families).
+   *
+   *  ⚠️  PLACEHOLDER — every empty string below is waiting for the couple.
+   *      While a value is empty the page shows a gentle "to be shared soon"
+   *      line instead, so no invented names or stories are ever published.
+   *      Never fill these in with guesses — only with text the couple supplies.
+   */
+  familiesPage: {
+    title: "Our Beloved Families",
+    subtitle:
+      "With the blessings of our beloved parents, we celebrate the love, support and families that brought us together.",
+    parentsHeading: "With the Blessing of Our Beloved Parents",
+    closing: ["Together with our families,", "we look forward to celebrating this beautiful beginning with you."],
+    groomFamily: {
+      heading: "The Groom’s Family",
+      /** PLACEHOLDER — e.g. "Mr. & Mrs. …" exactly as the couple wants it printed. */
+      parents: "",
+      caption: "Parents of the Groom",
+      storyTitle: "The Groom’s Family Story",
+      /** PLACEHOLDER — one or more paragraphs written or approved by the couple. */
+      story: [] as string[],
+    },
+    brideFamily: {
+      heading: "The Bride’s Family",
+      /** PLACEHOLDER */
+      parents: "",
+      caption: "Parents of the Bride",
+      storyTitle: "The Bride’s Family Story",
+      /** PLACEHOLDER */
+      story: [] as string[],
+    },
+    aboutGroom: {
+      heading: "About the Groom",
+      /** PLACEHOLDER — portrait under /public, e.g. "/images/families/groom.jpg". */
+      photo: { src: null, alt: "Portrait of Saw Nyi Nyi Htoo", placeholder: "portrait" } satisfies WeddingPhoto as WeddingPhoto,
+      /** PLACEHOLDER — a short introduction. */
+      intro: "",
+      /** PLACEHOLDER — e.g. "Kuala Lumpur, Malaysia". Hidden while empty. */
+      location: "",
+    },
+    aboutBride: {
+      heading: "About the Bride",
+      /** PLACEHOLDER */
+      photo: { src: null, alt: "Portrait of Naw Calista", placeholder: "portrait" } satisfies WeddingPhoto as WeddingPhoto,
+      /** PLACEHOLDER */
+      intro: "",
+      /** PLACEHOLDER — hidden while empty. */
+      location: "",
+    },
+  },
+
+  /**
+   * The Our Story page (/our-story).
+   *
+   *  ⚠️  PLACEHOLDER — milestone dates, text and photos are waiting for the
+   *      couple. Empty values show a gentle "to be shared soon" line; never
+   *      fill them with guesses. "Our Next Chapter" uses the confirmed
+   *      wedding date automatically.
+   */
+  storyPage: {
+    title: "Our Story",
+    intro: ["A story of friendship, love, and a journey", "that has led us to this beautiful new chapter."],
+    closingQuote: ["From the first hello to a lifetime together,", "this is our love story."],
+    milestones: [
+      {
+        id: "met",
+        title: "How We Met",
+        /** PLACEHOLDER — e.g. "March 2020". */
+        date: "",
+        /** PLACEHOLDER — paragraphs written or approved by the couple. */
+        text: [] as string[],
+        photo: { src: null, alt: "How we met", placeholder: "couple" } satisfies WeddingPhoto as WeddingPhoto,
+      },
+      {
+        id: "closer",
+        title: "Growing Closer",
+        /** PLACEHOLDER */
+        date: "",
+        /** PLACEHOLDER */
+        text: [] as string[],
+        photo: { src: null, alt: "Growing closer", placeholder: "landscape" } satisfies WeddingPhoto as WeddingPhoto,
+      },
+      {
+        id: "proposal",
+        title: "The Proposal",
+        /** PLACEHOLDER */
+        date: "",
+        /** PLACEHOLDER */
+        text: [] as string[],
+        photo: { src: null, alt: "The proposal", placeholder: "rings" } satisfies WeddingPhoto as WeddingPhoto,
+      },
+      {
+        id: "next",
+        title: "Our Next Chapter",
+        /** Empty → the confirmed wedding date is shown. */
+        date: "",
+        text: [
+          "Now, we are ready to begin a new journey together as husband and wife, and we are so happy to have you be a part of it.",
+        ] as string[],
+        photo: { src: null, alt: "Our next chapter", placeholder: "couple" } satisfies WeddingPhoto as WeddingPhoto,
+      },
+    ],
+  },
+
+  /** The Gallery page (/gallery). Photos live in src/data/gallery.ts. */
+  galleryPage: {
+    title: "Our Gallery",
+    subtitle: ["A collection of", "our special moments"],
+    closingQuote: "Every photo tells a part of our story.",
+  },
 
   /** The story preview photo. */
   storyPhoto: {
