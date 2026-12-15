@@ -26,9 +26,13 @@
   /* Borders and dividers (previously written as border-gold). */
   --color-line: var(--ea-border, #c9a063);
 
-  --font-display: var(--font-cormorant), "Cormorant Garamond", Georgia, serif;
-  --font-script: var(--font-pinyon), "Pinyon Script", cursive;
-  --font-body: var(--font-jost), "Jost", system-ui, sans-serif;
+  /*
+   * Latin fonts first; Burmese falls through to Noto Serif Myanmar, Chinese
+   * to the device's Song/Kai (serif / brush) faces, then its UI face.
+   */
+  --font-display: var(--font-cormorant), "Cormorant Garamond", var(--font-myanmar), "Myanmar Text", "Songti SC", "STSong", "Noto Serif CJK SC", "Noto Serif SC", "Source Han Serif SC", "Microsoft YaHei", "PingFang SC", Georgia, serif;
+  --font-script: var(--font-pinyon), "Pinyon Script", var(--font-myanmar), "Myanmar Text", "Kaiti SC", "STKaiti", "KaiTi", "Noto Serif CJK SC", "Noto Serif SC", "Microsoft YaHei", cursive;
+  --font-body: var(--font-jost), "Jost", var(--font-myanmar), "Myanmar Text", "PingFang SC", "Noto Sans CJK SC", "Microsoft YaHei", system-ui, sans-serif;
 
   --animate-float: float 6s ease-in-out infinite;
   --animate-sway: sway 7s ease-in-out infinite;
@@ -162,6 +166,37 @@
   background: linear-gradient(160deg, rgba(255, 251, 245, 0.82), color-mix(in srgb,var(--ea-background-300,#faeee4) 66%,transparent));
   backdrop-filter: blur(10px);
   -webkit-backdrop-filter: blur(10px);
+}
+
+/* ── Languages ─────────────────────────────────────────────────────────────── */
+/* While the <head> script has chosen a language the server didn't render, keep
+   the page hidden for that instant (it removes itself after 1.5 s regardless). */
+html[data-ea-i18n-pending] body {
+  visibility: hidden;
+}
+/*
+ * Burmese and Chinese glyphs are much taller/wider than the Latin script face,
+ * and Burmese stacks marks above and below. Scale fallback glyphs to the Latin
+ * size, give lines room, and drop the wide Latin letter-spacing.
+ */
+:lang(my) .font-script {
+  font-size-adjust: 0.3;
+  line-height: 1.65 !important;
+}
+/* (not boxes with a fixed pixel line-height, such as the countdown digits) */
+:lang(my) :is(.font-display, .font-body):not([class*="leading-["]) {
+  font-size-adjust: 0.42;
+  line-height: 1.7;
+}
+:lang(my) [class*="tracking-"] {
+  letter-spacing: normal;
+}
+:lang(zh) .font-script {
+  font-size-adjust: ic-width 0.72;
+  line-height: 1.35 !important;
+}
+:lang(zh) [class*="tracking-"] {
+  letter-spacing: 0.08em;
 }
 
 /* ── Reduced motion ────────────────────────────────────────────────────────── */

@@ -1,4 +1,7 @@
+"use client";
+
 import { googleMapsUrl, wedding } from "@/data/wedding";
+import { useT } from "@/i18n/useLanguage";
 import { GoldButton } from "@/components/shared/GoldButton";
 import { ArrowRightIcon, EnvelopeIcon, ExternalIcon, PinIcon } from "@/components/shared/Icons";
 import { Reveal } from "@/components/shared/Reveal";
@@ -19,18 +22,19 @@ export function RsvpVenue() {
 }
 
 function Rsvp() {
+  const { t } = useT();
   return (
     <section id="rsvp" aria-labelledby="rsvp-heading" className="scroll-mt-24 p-7 sm:p-9 md:border-r md:border-line/30">
       <div className="flex items-center gap-3">
         <EnvelopeIcon size={34} className="text-cocoa" />
         <h2 id="rsvp-heading" className="font-display text-[32px] font-medium text-cocoa">
-          {wedding.copy.rsvpHeading}
+          {t("previews.rsvpHeading")}
         </h2>
       </div>
-      <p className="mt-3 max-w-xs font-display text-[17px] leading-snug text-cocoa">{wedding.copy.rsvpMessage}</p>
+      <p className="mt-3 max-w-xs font-display text-[17px] leading-snug text-cocoa">{t("previews.rsvpMessage")}</p>
       <div className="mt-6">
         <GoldButton href={wedding.routes.rsvp}>
-          Confirm Your RSVP <ArrowRightIcon size={18} />
+          {t("previews.rsvpButton")} <ArrowRightIcon size={18} />
         </GoldButton>
       </div>
     </section>
@@ -39,13 +43,14 @@ function Rsvp() {
 
 function Venue() {
   const { name, addressLines, mapEmbedUrl } = wedding.venue;
+  const { t } = useT();
   return (
     <section id="venue" aria-labelledby="venue-heading" className="grid scroll-mt-24 items-center gap-5 border-t border-line/30 p-7 sm:grid-cols-[1fr_auto] sm:p-9 md:border-t-0">
       <div>
         <div className="flex items-center gap-3">
           <PinIcon size={30} className="text-cocoa" />
           <h2 id="venue-heading" className="font-display text-[30px] font-medium text-cocoa">
-            {wedding.copy.venueHeading}
+            {t("previews.venueHeading")}
           </h2>
         </div>
         <address className="mt-3 font-display text-[17px] not-italic leading-snug text-cocoa">
@@ -57,8 +62,8 @@ function Venue() {
           ))}
         </address>
         <div className="mt-5">
-          <GoldButton href={googleMapsUrl()} external variant="outline" size="sm" ariaLabel={`View ${name} on Google Maps (opens in a new tab)`}>
-            View on Google Maps <ExternalIcon size={16} />
+          <GoldButton href={googleMapsUrl()} external variant="outline" size="sm" ariaLabel={t("previews.mapsButtonLabel", { name })}>
+            {t("previews.mapsButton")} <ExternalIcon size={16} />
           </GoldButton>
         </div>
       </div>
@@ -66,11 +71,11 @@ function Venue() {
         href={googleMapsUrl()}
         target="_blank"
         rel="noopener noreferrer"
-        aria-label="Open map"
+        aria-label={t("previews.openMap")}
         className="relative block h-[150px] w-full overflow-hidden rounded-2xl border-[3px] border-white shadow-[0_8px_20px_-6px_color-mix(in_srgb,var(--ea-foreground,#785032)_35%,transparent)] transition-transform hover:-translate-y-0.5 sm:w-[170px]"
       >
         {mapEmbedUrl ? (
-          <iframe src={mapEmbedUrl} title={`Map of ${name}`} loading="lazy" className="pointer-events-none h-full w-full border-0" referrerPolicy="no-referrer-when-downgrade" />
+          <iframe src={mapEmbedUrl} title={t("previews.mapTitle", { name })} loading="lazy" className="pointer-events-none h-full w-full border-0" referrerPolicy="no-referrer-when-downgrade" />
         ) : (
           <MapIllustration />
         )}

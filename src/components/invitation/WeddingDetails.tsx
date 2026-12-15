@@ -1,22 +1,27 @@
+"use client";
+
 import { wedding } from "@/data/wedding";
-import { displayDate, timeOrPending } from "@/lib/date";
+import { useT } from "@/i18n/useLanguage";
+import { formatDate, formatTime } from "@/i18n/format";
 import { CalendarIcon, ClockIcon, GlassesIcon, PinIcon } from "@/components/shared/Icons";
 import { Reveal } from "@/components/shared/Reveal";
 import { SectionHeading } from "./SectionHeading";
 
 /** C. Date, ceremony, reception and venue at a glance. */
 export function WeddingDetails() {
-  const date = displayDate(wedding.event.date);
+  const { t, locale } = useT();
+  const date = formatDate(wedding.event.date, locale);
+  const time = (hhmm: string) => (hhmm ? formatTime(hhmm, locale) : t("details.timeToBeConfirmed"));
   const items = [
-    { Icon: CalendarIcon, title: `${date.weekday},`, sub: date.long, label: "Date" },
-    { Icon: ClockIcon, title: timeOrPending(wedding.event.ceremonyTime), sub: wedding.event.ceremonyLabel, label: "Ceremony" },
-    { Icon: GlassesIcon, title: timeOrPending(wedding.event.receptionTime), sub: wedding.event.receptionLabel, label: "Reception" },
-    { Icon: PinIcon, title: wedding.venue.name, sub: wedding.venue.addressLines.join(", "), label: "Venue" },
+    { Icon: CalendarIcon, title: locale === "en" || locale === "ms" ? `${date.weekday},` : date.weekday, sub: date.long, label: t("details.date") },
+    { Icon: ClockIcon, title: time(wedding.event.ceremonyTime), sub: t("details.ceremonyLabel"), label: t("details.ceremony") },
+    { Icon: GlassesIcon, title: time(wedding.event.receptionTime), sub: t("details.receptionLabel"), label: t("details.reception") },
+    { Icon: PinIcon, title: wedding.venue.name, sub: wedding.venue.addressLines.join(", "), label: t("details.venue") },
   ];
 
   return (
     <section id="details" aria-labelledby="details-heading" className="relative scroll-mt-24 px-4 pt-14">
-      <SectionHeading id="details-heading">Wedding Details</SectionHeading>
+      <SectionHeading id="details-heading">{t("details.heading")}</SectionHeading>
       <dl className="mx-auto mt-8 grid max-w-6xl grid-cols-1 gap-y-5 sm:grid-cols-2 lg:grid-cols-4">
         {items.map(({ Icon, title, sub, label }, i) => (
           <Reveal

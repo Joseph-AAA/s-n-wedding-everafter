@@ -1,5 +1,5 @@
 import type { Metadata, Viewport } from "next";
-import { Cormorant_Garamond, Jost, Pinyon_Script } from "next/font/google";
+import { Cormorant_Garamond, Jost, Noto_Serif_Myanmar, Pinyon_Script } from "next/font/google";
 import "@/styles/globals.css";
 import { coupleShortNames, siteUrl, wedding } from "@/data/wedding";
 import { displayDate } from "@/lib/date";
@@ -11,6 +11,9 @@ import { ThemeProvider } from "@/theme-engine/client";
 import { themePresets } from "@/theme/presets";
 import { allowThemePreference, showFloatingThemeSwitcher, siteTheme } from "@/theme/site";
 import { FloatingThemeSwitcher } from "@/components/theme/FloatingThemeSwitcher";
+import { siteLanguages } from "@/i18n/config";
+import { LanguageHead } from "@/i18n/LanguageHead";
+import { LanguageProvider } from "@/i18n/LanguageProvider";
 
 // Fonts are self-hosted by next/font at build time (no runtime requests to Google).
 const cormorant = Cormorant_Garamond({
@@ -22,6 +25,9 @@ const cormorant = Cormorant_Garamond({
 });
 const pinyon = Pinyon_Script({ subsets: ["latin"], weight: "400", variable: "--font-pinyon", display: "swap" });
 const jost = Jost({ subsets: ["latin"], weight: ["300", "400", "500"], variable: "--font-jost", display: "swap" });
+// Burmese glyphs (the fonts above have none). Not preloaded: its unicode-range
+// means browsers only download it when Burmese text is on the page.
+const myanmar = Noto_Serif_Myanmar({ subsets: ["myanmar"], weight: ["400", "600"], variable: "--font-myanmar", display: "swap", preload: false });
 
 const date = displayDate(wedding.event.date);
 
@@ -65,24 +71,27 @@ export const viewport: Viewport = {
 
 export default function RootLayout({ children }: { children: React.ReactNode }) {
   return (
-    // suppressHydrationWarning: the theme boot script may set CSS variables
-    // on <html> before React hydrates (only <html>'s own attributes).
+    // suppressHydrationWarning: the theme and language boot scripts may set
+    // CSS variables and lang on <html> before React hydrates (only <html>'s own attributes).
     <html
       lang="en"
       data-scroll-behavior="smooth"
       data-ea-theme={siteTheme.themeId}
-      className={`${cormorant.variable} ${pinyon.variable} ${jost.variable}`}
+      className={`${cormorant.variable} ${pinyon.variable} ${jost.variable} ${myanmar.variable}`}
       suppressHydrationWarning
     >
       <head>
         <ThemeHead siteId={siteTheme.siteId} presets={themePresets} published={siteTheme} allowPreference={allowThemePreference} />
+        <LanguageHead config={siteLanguages} />
       </head>
       <body>
         <ThemeProvider siteId={siteTheme.siteId} presets={themePresets} published={siteTheme} allowPreference={allowThemePreference}>
-          <SvgDefs />
-          <MusicProvider>{children}</MusicProvider>
-          <PlaceholderNotice />
-          {showFloatingThemeSwitcher && <FloatingThemeSwitcher />}
+          <LanguageProvider config={siteLanguages}>
+            <SvgDefs />
+            <MusicProvider>{children}</MusicProvider>
+            <PlaceholderNotice />
+            {showFloatingThemeSwitcher && <FloatingThemeSwitcher />}
+          </LanguageProvider>
         </ThemeProvider>
       </body>
     </html>

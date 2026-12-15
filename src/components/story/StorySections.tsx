@@ -1,6 +1,10 @@
+"use client";
+
 import type { ComponentType } from "react";
 import { wedding, type WeddingPhoto } from "@/data/wedding";
-import { displayDate } from "@/lib/date";
+import { useT } from "@/i18n/useLanguage";
+import { formatDate } from "@/i18n/format";
+import { localize } from "@/i18n/translate";
 import { Reveal } from "@/components/shared/Reveal";
 import { PhotoFrame } from "@/components/shared/PhotoFrame";
 import { FloralSpray } from "@/components/shared/Blossoms";
@@ -8,7 +12,8 @@ import { HeartDivider, Laurel } from "@/components/shared/Ornaments";
 import { FamilyIcon, HeartIcon, HomeIcon, RingIcon } from "@/components/shared/Icons";
 
 /*
- * The Our Story page sections. Text comes from `wedding.storyPage`; milestone
+ * The Our Story page sections. Wording is translated (story.*); the couple's
+ * milestone details come from `wedding.storyPage`; milestone
  * details the couple hasn't supplied yet show a soft "to be shared soon" line.
  */
 
@@ -31,14 +36,15 @@ const tornEdge = (() => {
 /* ── Intro message under the hero ───────────────────────────────────────── */
 
 export function StoryIntro() {
+  const { t, tList } = useT();
   return (
-    <section aria-label="Introduction" className="relative z-10 -mt-14 px-4 sm:px-6">
+    <section aria-label={t("story.introLabel")} className="relative z-10 -mt-14 px-4 sm:px-6">
       <Reveal className="mx-auto max-w-3xl drop-shadow-[0_10px_18px_color-mix(in_srgb,var(--ea-foreground,#785032)_18%,transparent)]">
         <div className="paper-texture flex items-center justify-center gap-3 px-5 py-7 sm:gap-6 sm:px-10" style={{ clipPath: tornEdge }}>
           <Laurel size={56} className="hidden shrink-0 -rotate-[60deg] sm:block" />
           <div className="text-center">
             <p className="font-script text-[24px] leading-snug text-cocoa sm:text-[32px]">
-              {sp.intro.map((line) => (
+              {tList("story.intro").map((line) => (
                 <span key={line} className="block">
                   {line}
                 </span>
@@ -56,11 +62,12 @@ export function StoryIntro() {
 /* ── Timeline ───────────────────────────────────────────────────────────── */
 
 export function StoryTimeline() {
-  const weddingDate = displayDate(wedding.event.date).long;
+  const { t, tList, locale } = useT();
+  const weddingDate = formatDate(wedding.event.date, locale).long;
   return (
     <section aria-labelledby="timeline-heading" className="relative px-4 pt-14 sm:px-6">
       <h2 id="timeline-heading" className="sr-only">
-        Our journey
+        {t("story.timelineHeading")}
       </h2>
       <ol className="relative mx-auto max-w-6xl space-y-14 md:space-y-10">
         {/* the central gold line (left-aligned on phones) */}
@@ -71,7 +78,9 @@ export function StoryTimeline() {
         {sp.milestones.map((m, i) => {
           const Icon = icons[m.id] ?? HeartIcon;
           const photoLeft = i % 2 === 0;
-          const date = m.date || (m.id === "next" ? weddingDate : "");
+          const date = localize(m.date, locale) || (m.id === "next" ? weddingDate : "");
+          const own = localize(m.text, locale) ?? [];
+          const text = own.length ? own : m.id === "next" ? tList("story.milestones.next.text") : [];
           return (
             <li key={m.id} className="relative grid grid-cols-[54px_1fr] gap-x-4 md:grid-cols-[1fr_96px_1fr] md:items-center md:gap-x-6">
               <div className="row-span-2 flex justify-center md:col-start-2 md:row-span-1 md:row-start-1">
@@ -82,17 +91,17 @@ export function StoryTimeline() {
                 delay={0.1}
                 className={`col-start-2 pt-1 md:row-start-1 md:pt-0 ${photoLeft ? "md:col-start-3 md:text-left" : "md:col-start-1 md:text-right"}`}
               >
-                <h3 className="font-script text-[36px] leading-tight text-cocoa sm:text-[42px]">{m.title}</h3>
+                <h3 className="font-script text-[36px] leading-tight text-cocoa sm:text-[42px]">{t(`story.milestones.${m.id}.title`)}</h3>
                 {date ? (
                   <p className="font-display text-[19px] text-gold-deep">{date}</p>
                 ) : (
-                  <p className="font-display text-[17px] italic text-cocoa-soft/80">Date to be shared soon</p>
+                  <p className="font-display text-[17px] italic text-cocoa-soft/80">{t("story.dateSoon")}</p>
                 )}
                 <div className={`mt-2 max-w-md space-y-2 font-display text-[18px] leading-relaxed text-cocoa ${photoLeft ? "" : "md:ml-auto"}`}>
-                  {m.text.length ? (
-                    m.text.map((para) => <p key={para}>{para}</p>)
+                  {text.length ? (
+                    text.map((para) => <p key={para}>{para}</p>)
                   ) : (
-                    <p className="italic text-cocoa-soft/90">This part of our story will be shared here soon.</p>
+                    <p className="italic text-cocoa-soft/90">{t("story.textSoon")}</p>
                   )}
                 </div>
               </Reveal>
@@ -151,8 +160,9 @@ function Polaroid({ photo, tilt, flowersLeft }: { photo: WeddingPhoto; tilt: num
 /* ── Closing quote ──────────────────────────────────────────────────────── */
 
 export function StoryClosing() {
+  const { t, tList } = useT();
   return (
-    <section aria-label="Closing message" className="relative mt-20 overflow-hidden px-4 py-10 sm:px-6">
+    <section aria-label={t("common.closingMessageLabel")} className="relative mt-20 overflow-hidden px-4 py-10 sm:px-6">
       <FloralSpray width={240} className="pointer-events-none absolute -left-10 bottom-0 h-auto w-[150px] animate-sway sm:w-[230px]" />
       <FloralSpray width={240} flip className="pointer-events-none absolute -right-10 bottom-0 h-auto w-[150px] animate-sway [animation-delay:-3.5s] sm:w-[230px]" />
       <Reveal className="relative mx-auto max-w-2xl text-center">
@@ -160,7 +170,7 @@ export function StoryClosing() {
         <blockquote className="mt-5 rounded-[40px] border border-line/60 bg-[linear-gradient(160deg,rgba(255,252,247,.9),color-mix(in_srgb,var(--ea-background-200,#fcf0e8)_75%,transparent))] px-6 py-6 shadow-[0_12px_30px_-14px_color-mix(in_srgb,var(--ea-foreground,#785032)_35%,transparent)] sm:rounded-full sm:px-12">
           <p className="font-script text-[26px] leading-snug text-cocoa sm:text-[34px]">
             <span aria-hidden="true" className="mr-1 font-display text-gold-deep">“</span>
-            {sp.closingQuote.map((line, i) => (
+            {tList("story.closingQuote").map((line, i) => (
               <span key={line}>
                 {i > 0 && <br />}
                 {line}

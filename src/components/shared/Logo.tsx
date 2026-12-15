@@ -1,4 +1,7 @@
+"use client";
+
 import { wedding } from "@/data/wedding";
+import { useT } from "@/i18n/useLanguage";
 
 interface LogoProps {
   tone?: "light" | "dark";
@@ -10,6 +13,7 @@ interface LogoProps {
 
 /** EverAfter Studio wordmark with the looping heart flourish. */
 export function Logo({ tone = "light", size = "md", showSubtitle = true, showTagline = false, className = "" }: LogoProps) {
+  const { t } = useT();
   const text = tone === "light" ? "text-gold-gradient" : "text-cocoa-gradient";
   const stroke = tone === "light" ? "var(--ea-border-200,#f3d9a4)" : "var(--ea-primary-600,#b88a4c)";
   const sub = tone === "light" ? "text-white/95 drop-shadow-[0_1px_2px_color-mix(in_srgb,var(--ea-heading-600,#462328)_55%,transparent)]" : "text-cocoa-soft";
@@ -41,11 +45,11 @@ export function Logo({ tone = "light", size = "md", showSubtitle = true, showTag
         </span>
       </div>
       {showSubtitle && (
-        <span className={`mt-1.5 font-display uppercase ${sizes.sub} tracking-[0.35em] ${sub}`}>{wedding.studio.subtitle}</span>
+        <span className={`mt-1.5 font-display uppercase ${sizes.sub} tracking-[0.35em] ${sub}`}>{t("common.studioSubtitle")}</span>
       )}
       {showTagline && (
         <span className={`mt-2.5 font-display uppercase text-[10px] sm:text-[11px] tracking-[0.3em] ${sub}`}>
-          {wedding.studio.tagline}
+          {t("common.studioTagline")}
         </span>
       )}
     </div>

@@ -2,6 +2,7 @@ import type { Metadata } from "next";
 import { notFound } from "next/navigation";
 import { brideFullName, groomFullName, wedding } from "@/data/wedding";
 import { displayDate } from "@/lib/date";
+import { translate } from "@/i18n/translate";
 import { SceneBackdrop } from "@/components/shared/SceneBackdrop";
 import { HeartDivider, Laurel } from "@/components/shared/Ornaments";
 import { Logo } from "@/components/shared/Logo";
@@ -44,10 +45,10 @@ export default function OgImageArtboard() {
 
       <div className="relative z-10 flex h-full flex-col items-center justify-center pb-2 text-center text-white">
         <p className="font-display text-[19px] uppercase tracking-invite drop-shadow-[0_1px_4px_rgba(70,35,40,.6)]">
-          {wedding.copy.cordiallyInvited}
+          {translate("en", "invitation.cordiallyInvited")}
         </p>
         <HeartDivider width={380} color="#fbe6c0" className="mt-2" />
-        <p className="mt-1 font-script text-[64px] leading-tight drop-shadow-[0_2px_10px_rgba(90,45,40,.55)]">{wedding.copy.weddingOf}</p>
+        <p className="mt-1 font-script text-[64px] leading-tight drop-shadow-[0_2px_10px_rgba(90,45,40,.55)]">{translate("en", "invitation.weddingOf")}</p>
 
         <div className="flex items-center gap-8">
           <Laurel size={170} color="#f6dfb1" />

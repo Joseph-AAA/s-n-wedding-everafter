@@ -3,7 +3,8 @@
 import { useCallback, useRef, useState } from "react";
 import { motion, useAnimate, useReducedMotion } from "framer-motion";
 import { brideFullName, groomFullName, wedding } from "@/data/wedding";
-import { displayDate } from "@/lib/date";
+import { useT } from "@/i18n/useLanguage";
+import { formatDate } from "@/i18n/format";
 import { sections, type SectionId } from "@/lib/sections";
 import { Logo } from "@/components/shared/Logo";
 import { SiteHeader } from "@/components/shared/SiteHeader";
@@ -32,7 +33,8 @@ export function LandingPage({ onOpened }: LandingPageProps) {
   const envOpenRef = useRef(false);
   const [busy, setBusy] = useState(false);
   const busyRef = useRef(false);
-  const date = displayDate(wedding.event.date);
+  const { t: tr, locale } = useT();
+  const date = formatDate(wedding.event.date, locale);
 
   const t = useCallback((seconds: number) => (reduce ? 0.01 : seconds), [reduce]);
 
@@ -139,15 +141,15 @@ export function LandingPage({ onOpened }: LandingPageProps) {
         <SiteHeader onLogoClick={() => window.scrollTo({ top: 0, behavior: "smooth" })} />
 
         {/* Title block */}
-        <section data-title className="mt-[84px] flex flex-col items-center text-center text-white sm:mt-[88px]" aria-label="Invitation">
+        <section data-title className="mt-[84px] flex flex-col items-center text-center text-white sm:mt-[88px]" aria-label={tr("invitation.sectionLabel")}>
           <motion.p {...reveal(0)} className="font-display text-[11px] uppercase tracking-invite text-white/95 drop-shadow sm:text-sm">
-            {wedding.copy.cordiallyInvited}
+            {tr("invitation.cordiallyInvited")}
           </motion.p>
           <motion.div {...reveal(0.5)} className="mt-2 w-full">
             <HeartDivider width={360} color="var(--ea-primary-100,#fbe6c0)" className="mx-auto" />
           </motion.div>
           <motion.p {...reveal(1)} className="mt-1 font-script text-[40px] leading-tight text-white drop-shadow-[0_2px_8px_color-mix(in_srgb,var(--ea-foreground-600,#6e3c28)_45%,transparent)] sm:text-[56px]">
-            {wedding.copy.weddingOf}
+            {tr("invitation.weddingOf")}
           </motion.p>
 
           <motion.div {...reveal(2)} className="relative mt-1 flex items-center justify-center gap-2 sm:gap-6">
@@ -161,7 +163,7 @@ export function LandingPage({ onOpened }: LandingPageProps) {
           </motion.div>
 
           <motion.p {...reveal(3)} className="mt-4 font-display text-lg uppercase tracking-[0.42em] text-white drop-shadow sm:text-2xl">
-            {date.day} {date.month} {date.year}
+            {date.long}
           </motion.p>
           <motion.div {...reveal(3.5)} className="mt-2 w-full">
             <HeartDivider width={340} color="var(--ea-primary-100,#fbe6c0)" className="mx-auto" />
@@ -196,7 +198,7 @@ export function LandingPage({ onOpened }: LandingPageProps) {
             >
               <span className="pointer-events-none absolute inset-y-0 left-0 w-1/3 animate-shimmer bg-gradient-to-r from-transparent via-white/25 to-transparent" />
               <EnvelopeIcon size={26} className="relative" />
-              <span className="relative">{wedding.copy.openInvitation}</span>
+              <span className="relative">{tr("invitation.openInvitation")}</span>
               <ArrowRightIcon size={22} className="relative transition-transform duration-300 group-hover:translate-x-1" />
             </motion.button>
           </div>
@@ -204,7 +206,7 @@ export function LandingPage({ onOpened }: LandingPageProps) {
 
         {/* Section previews */}
         <motion.nav
-          aria-label="Invitation sections"
+          aria-label={tr("nav.label")}
           initial={{ opacity: 0 }}
           animate={{ opacity: 1 }}
           transition={{ duration: 1, delay: 1.6 }}
@@ -212,7 +214,7 @@ export function LandingPage({ onOpened }: LandingPageProps) {
         >
           {sections
             .filter((s) => s.inLandingPreview)
-            .map(({ id, previewLabel, Icon }, i) => (
+            .map(({ id, Icon }, i) => (
               <button
                 key={id}
                 type="button"
@@ -223,7 +225,7 @@ export function LandingPage({ onOpened }: LandingPageProps) {
                 }`}
               >
                 <Icon size={30} className="drop-shadow-[0_1px_3px_color-mix(in_srgb,var(--ea-heading-600,#462328)_55%,transparent)] transition-transform duration-300 group-hover:-translate-y-0.5 sm:size-9" />
-                <span className="font-display text-[12px] leading-tight drop-shadow-[0_1px_3px_color-mix(in_srgb,var(--ea-heading-600,#462328)_65%,transparent)] sm:text-[17px]">{previewLabel}</span>
+                <span className="font-display text-[12px] leading-tight drop-shadow-[0_1px_3px_color-mix(in_srgb,var(--ea-heading-600,#462328)_65%,transparent)] sm:text-[17px]">{tr(`nav.preview.${id}`)}</span>
               </button>
             ))}
         </motion.nav>

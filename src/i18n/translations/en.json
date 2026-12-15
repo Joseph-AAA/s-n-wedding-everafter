@@ -1,0 +1,288 @@
+{
+  "common": {
+    "studioSubtitle": "Wedding Invitation",
+    "studioTagline": "Your love. Your story. Forever.",
+    "musicOn": "Music On",
+    "musicOff": "Music Off",
+    "turnMusicOn": "Turn music on",
+    "turnMusicOff": "Turn music off",
+    "language": "Language",
+    "chooseLanguage": "Choose language",
+    "backToTop": "Back to top",
+    "backToInvitation": "Back to the invitation",
+    "close": "Close",
+    "required": "(required)",
+    "optional": "(Optional)",
+    "opensInNewTab": "(opens in a new tab)",
+    "photoComingSoon": "Photo coming soon",
+    "photoComingSoonLabel": "{label} — photo coming soon",
+    "waxSeal": "{first} and {second} wax seal",
+    "closingMessageLabel": "Closing message"
+  },
+  "nav": {
+    "label": "Invitation sections",
+    "full": {
+      "invitation": "Invitation",
+      "details": "Details",
+      "families": "Our Families",
+      "story": "Our Story",
+      "gallery": "Gallery",
+      "rsvp": "RSVP",
+      "venue": "Venue"
+    },
+    "short": {
+      "invitation": "Home",
+      "details": "Details",
+      "families": "Families",
+      "story": "Story",
+      "gallery": "Gallery",
+      "rsvp": "RSVP",
+      "venue": "Venue"
+    },
+    "preview": {
+      "invitation": "Invitation",
+      "details": "Wedding Details",
+      "families": "Our Families",
+      "story": "Our Story",
+      "gallery": "Gallery",
+      "rsvp": "RSVP",
+      "venue": "Venue Map"
+    }
+  },
+  "invitation": {
+    "sectionLabel": "Wedding invitation",
+    "cordiallyInvited": "You are cordially invited to",
+    "weddingOf": "The Wedding Of",
+    "message": [
+      "Together with our families,",
+      "we joyfully invite you to celebrate our wedding",
+      "and the beginning of our new journey together."
+    ],
+    "openInvitation": "Open Invitation",
+    "openEnvelope": "Open the envelope",
+    "closeEnvelope": "Close the envelope"
+  },
+  "countdown": {
+    "heading": "Countdown to our wedding",
+    "complete": "Today we say “I do”",
+    "days": "Days",
+    "hours": "Hours",
+    "minutes": "Minutes",
+    "seconds": "Seconds",
+    "summary": "{days} days, {hours} hours and {minutes} minutes until the wedding."
+  },
+  "details": {
+    "heading": "Wedding Details",
+    "date": "Date",
+    "ceremony": "Ceremony",
+    "reception": "Reception",
+    "venue": "Venue",
+    "ceremonyLabel": "Wedding Ceremony",
+    "receptionLabel": "Wedding Reception",
+    "timeToBeConfirmed": "Time to be confirmed"
+  },
+  "dressCode": {
+    "title": "Wedding Dress Code",
+    "message": "We would love our guests to celebrate with us in these beautiful colours.",
+    "imageAlt": "Wedding dress code colour palette: Warm Sand, Slate Blue, Terracotta and Deep Olive, each shown with example dresses and suits in that colour.",
+    "viewLarger": "View larger",
+    "viewLargerLabel": "View the dress code colours larger",
+    "coloursLabel": "Dress code colours",
+    "colours": {
+      "warmSand": "Warm Sand",
+      "slateBlue": "Slate Blue",
+      "terracotta": "Terracotta",
+      "deepOlive": "Deep Olive"
+    }
+  },
+  "previews": {
+    "familiesHeading": "Our Families",
+    "familiesExcerpt": "With the blessings of our beloved parents and families, we warmly invite you to celebrate this special day with us.",
+    "familiesButton": "Meet Our Families",
+    "storyHeading": "Our Story",
+    "storyExcerpt": "A journey of two hearts, from the first meeting to this beautiful new chapter.",
+    "storyButton": "Read Our Story",
+    "galleryHeading": "Our Gallery",
+    "galleryButton": "View Gallery",
+    "galleryRegion": "Photo gallery preview",
+    "previousPhotos": "Previous photos",
+    "nextPhotos": "Next photos",
+    "rsvpHeading": "RSVP",
+    "rsvpMessage": "Will you be joining us? Please let us know by confirming your attendance.",
+    "rsvpButton": "Confirm Your RSVP",
+    "venueHeading": "Venue Location",
+    "mapsButton": "View on Google Maps",
+    "mapsButtonLabel": "View {name} on Google Maps (opens in a new tab)",
+    "openMap": "Open map",
+    "mapTitle": "Map of {name}"
+  },
+  "families": {
+    "title": "Our Beloved Families",
+    "subtitle": "With the blessings of our beloved parents, we celebrate the love, support and families that brought us together.",
+    "parentsHeading": "With the Blessing of Our Beloved Parents",
+    "groomFamily": "The Groom’s Family",
+    "brideFamily": "The Bride’s Family",
+    "groomParents": "Parents of the Groom",
+    "brideParents": "Parents of the Bride",
+    "groomStoryTitle": "The Groom’s Family Story",
+    "brideStoryTitle": "The Bride’s Family Story",
+    "aboutGroom": "About the Groom",
+    "aboutBride": "About the Bride",
+    "namesSoon": "Names to be shared soon",
+    "storySoon": "This family’s story will be shared here soon.",
+    "introSoon": "A few words will be shared here soon.",
+    "currentlyStaying": "Currently staying in {location}",
+    "storiesLabel": "Family stories",
+    "aboutLabel": "About the couple",
+    "closing": [
+      "Together with our families,",
+      "we look forward to celebrating this beautiful beginning with you."
+    ]
+  },
+  "story": {
+    "title": "Our Story",
+    "journeyOf": "The journey of",
+    "intro": [
+      "A story of friendship, love, and a journey",
+      "that has led us to this beautiful new chapter."
+    ],
+    "introLabel": "Introduction",
+    "timelineHeading": "Our journey",
+    "dateSoon": "Date to be shared soon",
+    "textSoon": "This part of our story will be shared here soon.",
+    "closingQuote": ["From the first hello to a lifetime together,", "this is our love story."],
+    "milestones": {
+      "met": { "title": "How We Met" },
+      "closer": { "title": "Growing Closer" },
+      "proposal": { "title": "The Proposal" },
+      "next": {
+        "title": "Our Next Chapter",
+        "text": [
+          "Now, we are ready to begin a new journey together as husband and wife, and we are so happy to have you be a part of it."
+        ]
+      }
+    }
+  },
+  "gallery": {
+    "title": "Our Gallery",
+    "subtitle": ["A collection of", "our special moments"],
+    "closingQuote": "Every photo tells a part of our story.",
+    "allPhotos": "All Photos",
+    "tabsLabel": "Photo categories",
+    "cardsLabel": "Gallery categories",
+    "photoCount_one": "{count} photo",
+    "photoCount_other": "{count} photos",
+    "noPhotos": "No photos yet",
+    "placeholdersNote": " · placeholders until the couple’s photos are added",
+    "photosComingSoon": "Photos coming soon",
+    "emptyText": "Our {category} photos will be shared here soon.",
+    "cardCount_one": "{count} Photo",
+    "cardCount_other": "{count} Photos",
+    "viewPreview": "View preview",
+    "showCategory": "Show {category} photos",
+    "openPhoto": "Open photo {n} of {total}: {alt}",
+    "photoOf": "Photo {n} of {total}",
+    "previousPhoto": "Previous photo",
+    "nextPhoto": "Next photo",
+    "categories": {
+      "pre-wedding": { "label": "Pre-Wedding", "description": "Our pre-wedding moments before the big day." },
+      "journey": { "label": "Our Journey", "description": "The special moments that brought us closer." },
+      "engagement": { "label": "Engagement", "description": "We will share our engagement moments here soon." },
+      "moments": { "label": "Moments", "description": "Random, fun and meaningful memories of us together." }
+    }
+  },
+  "rsvp": {
+    "title": "R.S.V.P.",
+    "subtitle": "Kindly Respond",
+    "heroMessage": "Your presence would make our celebration even more special.",
+    "formHeading": "Confirm Your Attendance",
+    "householdNote": "Please submit one RSVP per household.",
+    "householdDetail": "One member of your household responds for everyone attending with them.",
+    "guestCountNote": "Please provide the correct number of guests attending.",
+    "requiredBefore": "Fields marked",
+    "requiredAfter": "are required.",
+    "requiredSr": "with an asterisk",
+    "fullName": "Full Name",
+    "fullNamePlaceholder": "Enter your full name",
+    "phone": "Phone Number",
+    "phoneHint": "We’ll only use this if we need to reach you about your RSVP.",
+    "phonePlaceholder": "e.g. +60 12-345 6789",
+    "attendingQuestion": "Will You Be Attending?",
+    "yesTitle": "Yes, I’ll Be There!",
+    "yesText": "I’m excited to join your special day.",
+    "noTitle": "Sorry, I Can’t Attend",
+    "noText": "Unfortunately, I won’t be able to make it.",
+    "guests": "Number of Guests",
+    "guestsHint": "Including yourself.",
+    "guestOptionSelf": "1 Guest (just me)",
+    "guestOption": "{count} Guests",
+    "companionsLegend": "Names of your accompanying guests",
+    "companionsIntro_one": "You’ve included 1 other person. Please enter their full name.",
+    "companionsIntro_other": "You’ve included {count} other people. Please enter each of their full names.",
+    "guestLabel": "Guest {n}",
+    "guestLabelSuffix": "— full name",
+    "guestPlaceholder": "Full name of guest {n}",
+    "message": "A Message for the Couple",
+    "messagePlaceholder": "Share your blessings, wishes or a short message...",
+    "charactersUsed": "Characters used:",
+    "checkFields": "Please check the highlighted fields above.",
+    "submitError": "Sorry, something went wrong while sending your RSVP. Please try again.",
+    "send": "Send RSVP",
+    "sendAnyway": "Send RSVP Anyway",
+    "sending": "Sending…",
+    "sendingSr": "Sending your RSVP…",
+    "duplicateTitle": "We found an existing RSVP with this phone number. Please check your information.",
+    "duplicateText": "If someone in your household has already responded, there’s no need to send another. If you’re a different household sharing this number, you can still send your RSVP.",
+    "errors": {
+      "nameRequired": "Please enter your full name.",
+      "nameInvalid": "Please enter a full name.",
+      "nameTooLong": "Please keep the name under 100 characters.",
+      "phoneRequired": "Please enter your phone number.",
+      "phoneInvalid": "Please enter a valid phone number, including the country code if outside Malaysia.",
+      "attendanceRequired": "Please let us know whether you can attend.",
+      "guestCountRange": "Please choose between 1 and {max} guests.",
+      "guestCountMismatch": "The guest names don’t match the number of guests. Please check them.",
+      "guestNameRequired": "Please enter the name of guest {n}.",
+      "messageTooLong": "Please keep your message within {max} characters."
+    },
+    "success": {
+      "title": "Thank You!",
+      "attending": "Dear {name}, we’re so happy you’ll be celebrating with us.",
+      "declined": "Dear {name}, we’ll miss you, and we’re grateful you let us know.",
+      "attendance": "Attendance",
+      "attendingValue": "Attending",
+      "declinedValue": "Not attending",
+      "guests": "Guests",
+      "with": "With",
+      "phone": "Phone",
+      "mockNote": "Online RSVP saving is still being set up, so this response has not been stored yet.",
+      "another": "Send a response for another household"
+    },
+    "info": {
+      "label": "Wedding information",
+      "detailsTitle": "Wedding Details",
+      "date": "Wedding date",
+      "ceremonyTime": "Ceremony time",
+      "venue": "Venue",
+      "openMaps": "Open in Google Maps",
+      "deadlineTitle": "RSVP Deadline",
+      "deadlineText": "Kindly let us know by this date so we can make the best arrangements for you.",
+      "contactHeading": "Have Questions?",
+      "contactMessage": "Please contact us if you have any questions about your invitation or attendance.",
+      "contactSoon": "Contact details will be shared soon.",
+      "notesTitle": "A Few Notes",
+      "notes": [
+        "Please submit one RSVP per household.",
+        "Please provide the correct number of attendees.",
+        "Contact us if you need assistance."
+      ]
+    },
+    "closingTitle": "Thank You!",
+    "closingMessage": "We look forward to celebrating with you."
+  },
+  "notFound": {
+    "title": "Coming Soon",
+    "message": "This part of our invitation is being lovingly prepared. Please check back soon.",
+    "back": "Back to the invitation"
+  }
+}

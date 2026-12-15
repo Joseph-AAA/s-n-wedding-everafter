@@ -6,24 +6,23 @@ export type SectionId = "invitation" | "details" | "families" | "story" | "galle
 
 export interface SectionLink {
   id: SectionId;
-  label: string;
-  /** Compact label for the mobile bottom bar (defaults to `label`). */
-  shortLabel?: string;
   /** Show on the landing page's preview row. */
   inLandingPreview?: boolean;
-  /** Longer label used on the landing preview row. */
-  previewLabel: string;
   Icon: ComponentType<{ size?: number; className?: string }>;
 }
 
+/**
+ * Labels are translated: nav.full.<id> (desktop), nav.short.<id> (mobile bar)
+ * and nav.preview.<id> (landing preview row) in src/i18n/translations.
+ */
 export const sections: SectionLink[] = [
-  { id: "invitation", label: "Invitation", shortLabel: "Home", previewLabel: "Invitation", Icon: HomeIcon },
-  { id: "details", label: "Details", previewLabel: "Wedding Details", Icon: CalendarIcon, inLandingPreview: true },
-  { id: "families", label: "Our Families", shortLabel: "Families", previewLabel: "Our Families", Icon: FamilyIcon },
-  { id: "story", label: "Our Story", shortLabel: "Story", previewLabel: "Our Story", Icon: HeartIcon, inLandingPreview: true },
-  { id: "gallery", label: "Gallery", previewLabel: "Gallery", Icon: GalleryIcon, inLandingPreview: true },
-  { id: "rsvp", label: "RSVP", previewLabel: "RSVP", Icon: EnvelopeIcon, inLandingPreview: true },
-  { id: "venue", label: "Venue", previewLabel: "Venue Map", Icon: PinIcon, inLandingPreview: true },
+  { id: "invitation", Icon: HomeIcon },
+  { id: "details", Icon: CalendarIcon, inLandingPreview: true },
+  { id: "families", Icon: FamilyIcon },
+  { id: "story", Icon: HeartIcon, inLandingPreview: true },
+  { id: "gallery", Icon: GalleryIcon, inLandingPreview: true },
+  { id: "rsvp", Icon: EnvelopeIcon, inLandingPreview: true },
+  { id: "venue", Icon: PinIcon, inLandingPreview: true },
 ];
 
 /** Scrolls the invitation to a section, below the fixed header. `instant` lands without animating. */

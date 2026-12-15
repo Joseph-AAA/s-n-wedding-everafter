@@ -6,13 +6,16 @@ import { SceneBackdrop } from "@/components/shared/SceneBackdrop";
 import { PhotoFrame } from "@/components/shared/PhotoFrame";
 import { FloralSpray } from "@/components/shared/Blossoms";
 import { CornerFlourish, HeartDivider, Laurel } from "@/components/shared/Ornaments";
+import { useT } from "@/i18n/useLanguage";
 
 const ease = [0.22, 1, 0.36, 1] as const;
 
 /** A. Our Families hero — couple photo beside a paper title card, over the shared garden scene. */
 export function FamiliesHero() {
   const reduce = useReducedMotion();
-  const { title, subtitle } = wedding.familiesPage;
+  const { t } = useT();
+  const title = t("families.title");
+  const subtitle = t("families.subtitle");
 
   const rise = (delay: number, y = 24) => ({
     initial: { opacity: 0, y: reduce ? 0 : y, filter: reduce ? "none" : "blur(5px)" },

@@ -29,10 +29,9 @@ import type { PhotoPlaceholder } from "./wedding";
 
 export type GalleryCategoryId = "pre-wedding" | "journey" | "engagement" | "moments";
 
+/** Labels and descriptions are translated: gallery.categories.<id>.label / .description. */
 export interface GalleryCategory {
   id: GalleryCategoryId;
-  label: string;
-  description: string;
 }
 
 export interface GalleryPhoto {
@@ -53,10 +52,10 @@ export interface GalleryPhoto {
 }
 
 export const galleryCategories: GalleryCategory[] = [
-  { id: "pre-wedding", label: "Pre-Wedding", description: "Our pre-wedding moments before the big day." },
-  { id: "journey", label: "Our Journey", description: "The special moments that brought us closer." },
-  { id: "engagement", label: "Engagement", description: "We will share our engagement moments here soon." },
-  { id: "moments", label: "Moments", description: "Random, fun and meaningful memories of us together." },
+  { id: "pre-wedding" },
+  { id: "journey" },
+  { id: "engagement" },
+  { id: "moments" },
 ];
 
 /** PLACEHOLDER entries — see the note at the top of this file. */

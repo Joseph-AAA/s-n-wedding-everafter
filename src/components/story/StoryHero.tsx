@@ -6,12 +6,14 @@ import { SceneBackdrop } from "@/components/shared/SceneBackdrop";
 import { PhotoFrame } from "@/components/shared/PhotoFrame";
 import { FloralSpray } from "@/components/shared/Blossoms";
 import { CornerFlourish, HeartDivider } from "@/components/shared/Ornaments";
+import { useT } from "@/i18n/useLanguage";
 
 const ease = [0.22, 1, 0.36, 1] as const;
 
 /** A. Our Story hero — couple photo and title card over the shared garden scene. */
 export function StoryHero() {
   const reduce = useReducedMotion();
+  const { t } = useT();
 
   const rise = (delay: number, y = 24) => ({
     initial: { opacity: 0, y: reduce ? 0 : y, filter: reduce ? "none" : "blur(5px)" },
@@ -36,10 +38,10 @@ export function StoryHero() {
               <HeartDivider width={240} className="mx-auto" />
             </motion.div>
             <motion.h1 {...rise(0.6, 12)} id="story-title" className="mt-1 font-script text-[64px] leading-[1.1] text-cocoa-gradient sm:text-[84px]">
-              {wedding.storyPage.title}
+              {t("story.title")}
             </motion.h1>
             <motion.p {...rise(0.75, 12)} className="mt-2 font-display text-[12px] uppercase tracking-[0.18em] text-cocoa sm:text-[15px] sm:tracking-invite">
-              <span className="block">The journey of</span>
+              <span className="block">{t("story.journeyOf")}</span>
               <span className="mt-1 block">{coupleShortNames}</span>
             </motion.p>
             <motion.div {...rise(0.9, 10)}>

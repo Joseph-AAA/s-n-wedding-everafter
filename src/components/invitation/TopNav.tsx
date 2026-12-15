@@ -5,6 +5,7 @@ import { motion } from "framer-motion";
 import { useRouter } from "next/navigation";
 import { navigateToInvitation, peekIncomingSection, sections, scrollToSection, type SectionId } from "@/lib/sections";
 import { SiteHeader } from "@/components/shared/SiteHeader";
+import { useT } from "@/i18n/useLanguage";
 
 /**
  * Tracks which section is in view. A clicked item is highlighted immediately
@@ -72,6 +73,7 @@ function useActiveSection(): [SectionId, (id: SectionId) => void] {
  */
 export function TopNav({ page }: { page?: SectionId } = {}) {
   const router = useRouter();
+  const { t } = useT();
   const [observed, scrollSelect] = useActiveSection();
   const active = page ?? observed;
 
@@ -88,11 +90,11 @@ export function TopNav({ page }: { page?: SectionId } = {}) {
     <>
       <SiteHeader
         onLogoClick={() => (page ? navigateToInvitation(router.push) : select("invitation"))}
-        logoLabel={page ? "Back to the invitation" : undefined}
+        logoLabel={page ? t("common.backToInvitation") : undefined}
       >
         {(light) => (
-            <nav aria-label="Invitation sections" className="hidden items-center gap-0.5 lg:flex">
-              {sections.map(({ id, label, Icon }) => {
+            <nav aria-label={t("nav.label")} className="hidden items-center gap-0.5 lg:flex">
+              {sections.map(({ id, Icon }) => {
                 const isActive = active === id;
                 return (
                   <button
@@ -112,7 +114,7 @@ export function TopNav({ page }: { page?: SectionId } = {}) {
                       />
                     )}
                     <Icon size={id === "invitation" ? 18 : 20} className="relative" />
-                    <span className="relative leading-none">{label}</span>
+                    <span className="relative whitespace-nowrap leading-none">{t(`nav.full.${id}`)}</span>
                   </button>
                 );
               })}
@@ -122,11 +124,11 @@ export function TopNav({ page }: { page?: SectionId } = {}) {
 
       {/* Mobile bottom navigation */}
       <nav
-        aria-label="Invitation sections"
+        aria-label={t("nav.label")}
         className="glass-cream fixed inset-x-3 bottom-3 z-40 flex justify-between rounded-2xl border border-line/30 px-2 py-1.5 shadow-[0_8px_30px_color-mix(in_srgb,var(--ea-foreground,#785032)_22%,transparent)] lg:hidden"
         style={{ paddingBottom: "max(6px, env(safe-area-inset-bottom))" }}
       >
-        {sections.map(({ id, label, shortLabel, Icon }) => {
+        {sections.map(({ id, Icon }) => {
           const isActive = active === id;
           return (
             <button
@@ -140,7 +142,7 @@ export function TopNav({ page }: { page?: SectionId } = {}) {
             >
               {isActive && <motion.span layoutId="mnav-pill" className="absolute inset-0 rounded-xl bg-white/80" />}
               <Icon size={20} className="relative" />
-              <span className="relative whitespace-nowrap">{shortLabel ?? label}</span>
+              <span className="relative whitespace-nowrap">{t(`nav.short.${id}`)}</span>
             </button>
           );
         })}

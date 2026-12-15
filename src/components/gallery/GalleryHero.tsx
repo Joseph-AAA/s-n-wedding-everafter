@@ -6,12 +6,14 @@ import { SceneBackdrop } from "@/components/shared/SceneBackdrop";
 import { PhotoFrame } from "@/components/shared/PhotoFrame";
 import { FloralSpray } from "@/components/shared/Blossoms";
 import { CornerFlourish, HeartDivider } from "@/components/shared/Ornaments";
+import { useT } from "@/i18n/useLanguage";
 
 const ease = [0.22, 1, 0.36, 1] as const;
 
 /** A. Our Gallery hero — couple photo and title card over the shared garden scene. */
 export function GalleryHero() {
   const reduce = useReducedMotion();
+  const { t, tList } = useT();
 
   const rise = (delay: number, y = 24) => ({
     initial: { opacity: 0, y: reduce ? 0 : y, filter: reduce ? "none" : "blur(5px)" },
@@ -36,10 +38,10 @@ export function GalleryHero() {
               <HeartDivider width={240} className="mx-auto" />
             </motion.div>
             <motion.h1 {...rise(0.6, 12)} id="gallery-title" className="mt-1 font-script text-[64px] leading-[1.1] text-cocoa-gradient sm:text-[84px]">
-              {wedding.galleryPage.title}
+              {t("gallery.title")}
             </motion.h1>
             <motion.p {...rise(0.75, 12)} className="mt-2 font-display text-[12px] uppercase tracking-[0.18em] text-cocoa sm:text-[15px] sm:tracking-invite">
-              {wedding.galleryPage.subtitle.map((line, i) => (
+              {tList("gallery.subtitle").map((line, i) => (
                 <span key={line} className={`block ${i ? "mt-1" : ""}`}>
                   {line}
                 </span>

@@ -1,5 +1,6 @@
 import type { Metadata } from "next";
-import { wedding } from "@/data/wedding";
+import { coupleShortNames, wedding } from "@/data/wedding";
+import { translate } from "@/i18n/translate";
 import { TopNav } from "@/components/invitation/TopNav";
 import { Footer } from "@/components/invitation/Footer";
 import { FallingPetals } from "@/components/shared/FallingPetals";
@@ -7,14 +8,15 @@ import { FamiliesHero } from "@/components/families/FamiliesHero";
 import { AboutCouple, FamiliesClosing, FamilyStories, ParentsSection } from "@/components/families/FamilySections";
 
 export const metadata: Metadata = {
-  title: `${wedding.familiesPage.title} · ${wedding.couple.groom.name} & ${wedding.couple.bride.name}`,
-  description: wedding.familiesPage.subtitle,
+  // Metadata is rendered on the server, before the guest's language is known: English.
+  title: `${translate("en", "families.title")} · ${coupleShortNames}`,
+  description: translate("en", "families.subtitle"),
   alternates: { canonical: wedding.routes.families },
 };
 
 /**
  * /families — Our Beloved Families. Shares the invitation's navigation,
- * music, petals and footer. Content lives in `wedding.familiesPage`; details
+ * music, petals and footer. Wording: families.* translations; the couple's details: `wedding.familiesPage`; details
  * the couple hasn't supplied yet show a "to be shared soon" line.
  */
 export default function FamiliesPage() {

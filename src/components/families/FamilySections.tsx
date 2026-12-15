@@ -1,3 +1,5 @@
+"use client";
+
 import type { ComponentType, ReactNode } from "react";
 import { wedding, type WeddingPhoto } from "@/data/wedding";
 import { Reveal } from "@/components/shared/Reveal";
@@ -5,9 +7,12 @@ import { PhotoFrame } from "@/components/shared/PhotoFrame";
 import { Blossom, FloralSpray } from "@/components/shared/Blossoms";
 import { HeartDivider, Laurel } from "@/components/shared/Ornaments";
 import { BookIcon, FamilyIcon, HomeIcon, UserIcon } from "@/components/shared/Icons";
+import { useT } from "@/i18n/useLanguage";
+import { localize } from "@/i18n/translate";
 
 /*
- * The Our Families page sections. All text comes from `wedding.familiesPage`.
+ * The Our Families page sections. Wording is translated (families.*); the
+ * couple's own details come from `wedding.familiesPage`.
  * Details the couple hasn't supplied yet render as a soft "to be shared soon"
  * line — never as invented names or stories.
  */
@@ -35,20 +40,24 @@ function Pending({ children, className = "" }: { children: ReactNode; className?
 /* ── B. Parents ─────────────────────────────────────────────────────────── */
 
 export function ParentsSection() {
-  const families = [fp.groomFamily, fp.brideFamily];
+  const { t, locale } = useT();
+  const families = [
+    { key: "groom", heading: t("families.groomFamily"), caption: t("families.groomParents"), parents: localize(fp.groomFamily.parents, locale) },
+    { key: "bride", heading: t("families.brideFamily"), caption: t("families.brideParents"), parents: localize(fp.brideFamily.parents, locale) },
+  ];
   return (
     <section aria-labelledby="parents-heading" className="relative px-4 pt-6 sm:px-6">
       <Reveal className="flex items-center justify-center gap-2 sm:gap-4">
         <Laurel size={46} className="shrink-0 -rotate-[60deg]" />
         <h2 id="parents-heading" className="text-center font-script text-[30px] leading-tight text-cocoa sm:text-[42px]">
-          {fp.parentsHeading}
+          {t("families.parentsHeading")}
         </h2>
         <Laurel size={46} flip className="shrink-0 rotate-[60deg]" />
       </Reveal>
 
       <div className="mx-auto mt-10 grid max-w-5xl gap-10 md:grid-cols-2 md:gap-8">
         {families.map((f, i) => (
-          <Reveal key={f.heading} delay={i * 0.12} className={`${card} px-6 pb-8 pt-10 text-center`}>
+          <Reveal key={f.key} delay={i * 0.12} className={`${card} px-6 pb-8 pt-10 text-center`}>
             <span className="absolute left-1/2 top-0 -translate-x-1/2 -translate-y-1/2 whitespace-nowrap rounded-full border border-gold-light/70 bg-[linear-gradient(180deg,var(--ea-primary,#c39158)_0%,var(--ea-primary-700,#a5733d)_55%,var(--ea-primary-700,#8d5f2f)_100%)] px-6 py-1.5 font-display text-[18px] font-semibold text-ivory shadow-[0_6px_18px_color-mix(in_srgb,var(--ea-primary-700,#8c5a28)_30%,transparent),inset_0_1px_0_color-mix(in_srgb,var(--ea-background-300,#fff0d2)_55%,transparent)] sm:text-[20px]">
               {f.heading}
             </span>
@@ -58,7 +67,7 @@ export function ParentsSection() {
             {f.parents ? (
               <p className="mt-3 font-display text-[24px] font-semibold leading-tight text-cocoa sm:text-[26px]">{f.parents}</p>
             ) : (
-              <Pending className="mt-3 text-[20px]">Names to be shared soon</Pending>
+              <Pending className="mt-3 text-[20px]">{t("families.namesSoon")}</Pending>
             )}
             <p className="mt-1 font-display text-[17px] text-cocoa-soft">({f.caption})</p>
             <FloralSpray width={120} className="pointer-events-none absolute -bottom-5 -left-5 h-auto w-[96px] animate-sway sm:w-[120px]" />
@@ -73,15 +82,16 @@ export function ParentsSection() {
 /* ── C. Family stories ──────────────────────────────────────────────────── */
 
 export function FamilyStories() {
+  const { t, locale } = useT();
   const stories = [
-    { title: fp.groomFamily.storyTitle, story: fp.groomFamily.story, art: <HillsArt /> },
-    { title: fp.brideFamily.storyTitle, story: fp.brideFamily.story, art: <MeadowArt /> },
+    { title: t("families.groomStoryTitle"), story: localize(fp.groomFamily.story, locale) ?? [], art: <HillsArt /> },
+    { title: t("families.brideStoryTitle"), story: localize(fp.brideFamily.story, locale) ?? [], art: <MeadowArt /> },
   ];
   return (
-    <section aria-label="Family stories" className="relative px-4 pt-14 sm:px-6">
+    <section aria-label={t("families.storiesLabel")} className="relative px-4 pt-14 sm:px-6">
       <div className="mx-auto grid max-w-6xl gap-6 md:grid-cols-2">
         {stories.map(({ title, story, art }, i) => (
-          <Reveal key={title} delay={i * 0.12} className={`${card} flex flex-col overflow-hidden`}>
+          <Reveal key={i} delay={i * 0.12} className={`${card} flex flex-col overflow-hidden`}>
             <div className="flex-1 px-6 pt-7 sm:px-9">
               <h3 className="flex items-center gap-3 font-script text-[30px] leading-tight text-cocoa sm:text-[36px]">
                 <IconBadge Icon={BookIcon} />
@@ -91,7 +101,7 @@ export function FamilyStories() {
                 {story.length ? (
                   story.map((para) => <p key={para}>{para}</p>)
                 ) : (
-                  <Pending className="text-[18px]">This family’s story will be shared here soon.</Pending>
+                  <Pending className="text-[18px]">{t("families.storySoon")}</Pending>
                 )}
               </div>
             </div>
@@ -150,15 +160,16 @@ function MeadowArt() {
 /* ── D. About the couple ────────────────────────────────────────────────── */
 
 export function AboutCouple() {
+  const { t, locale } = useT();
   const people = [
-    { ...fp.aboutGroom, name: `${wedding.couple.groom.title} ${wedding.couple.groom.name}` },
-    { ...fp.aboutBride, name: `${wedding.couple.bride.title} ${wedding.couple.bride.name}` },
+    { key: "groom", heading: t("families.aboutGroom"), photo: fp.aboutGroom.photo, intro: localize(fp.aboutGroom.intro, locale), location: localize(fp.aboutGroom.location, locale), name: `${wedding.couple.groom.title} ${wedding.couple.groom.name}` },
+    { key: "bride", heading: t("families.aboutBride"), photo: fp.aboutBride.photo, intro: localize(fp.aboutBride.intro, locale), location: localize(fp.aboutBride.location, locale), name: `${wedding.couple.bride.title} ${wedding.couple.bride.name}` },
   ];
   return (
-    <section aria-label="About the couple" className="relative px-4 pt-6 sm:px-6">
+    <section aria-label={t("families.aboutLabel")} className="relative px-4 pt-6 sm:px-6">
       <div className="mx-auto grid max-w-6xl gap-6 md:grid-cols-2">
         {people.map((p, i) => (
-          <Reveal key={p.heading} delay={i * 0.12} className={`${card} flex flex-col items-center gap-5 p-6 text-center sm:flex-row sm:items-center sm:text-left sm:p-7`}>
+          <Reveal key={p.key} delay={i * 0.12} className={`${card} flex flex-col items-center gap-5 p-6 text-center sm:flex-row sm:items-center sm:text-left sm:p-7`}>
             <Portrait photo={p.photo} />
             <div className="min-w-0 flex-1">
               <h3 className="flex items-center justify-center gap-2.5 font-script text-[32px] leading-tight text-cocoa sm:justify-start sm:text-[36px]">
@@ -170,12 +181,12 @@ export function AboutCouple() {
               {p.intro ? (
                 <p className="font-display text-[17px] leading-relaxed text-cocoa">{p.intro}</p>
               ) : (
-                <Pending className="text-[17px]">A few words will be shared here soon.</Pending>
+                <Pending className="text-[17px]">{t("families.introSoon")}</Pending>
               )}
               {p.location && (
                 <p className="mt-3 flex items-center justify-center gap-2.5 font-display text-[17px] leading-snug text-cocoa sm:justify-start">
                   <HomeIcon size={22} className="shrink-0 text-gold-deep" />
-                  <span>Currently staying in {p.location}</span>
+                  <span>{t("families.currentlyStaying", { location: p.location })}</span>
                 </p>
               )}
             </div>
@@ -199,8 +210,9 @@ function Portrait({ photo }: { photo: WeddingPhoto }) {
 /* ── E. Closing ─────────────────────────────────────────────────────────── */
 
 export function FamiliesClosing() {
+  const { t, tList } = useT();
   return (
-    <section aria-label="Closing message" className="relative mt-16 overflow-hidden px-4 py-10 sm:px-6">
+    <section aria-label={t("common.closingMessageLabel")} className="relative mt-16 overflow-hidden px-4 py-10 sm:px-6">
       <FloralSpray width={240} className="pointer-events-none absolute -left-10 bottom-0 h-auto w-[150px] animate-sway sm:w-[230px]" />
       <FloralSpray width={240} flip className="pointer-events-none absolute -right-10 bottom-0 h-auto w-[150px] animate-sway [animation-delay:-3.5s] sm:w-[230px]" />
       <Reveal className="relative mx-auto max-w-3xl text-center">
@@ -208,7 +220,7 @@ export function FamiliesClosing() {
         <div className="mt-4 flex items-center justify-center gap-3 sm:gap-6">
           <Laurel size={84} className="hidden shrink-0 sm:block" />
           <p className="font-script text-[30px] leading-snug text-cocoa sm:text-[40px]">
-            {fp.closing.map((line) => (
+            {tList("families.closing").map((line) => (
               <span key={line} className="block">
                 {line}
               </span>

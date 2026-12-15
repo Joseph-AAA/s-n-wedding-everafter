@@ -44,8 +44,27 @@ export interface RsvpFormValues {
   message: string;
 }
 
-/** Field → message. Accompanying guests are keyed `guest-0`, `guest-1`… */
-export type RsvpFormErrors = Partial<Record<"guestName" | "phoneNumber" | "attendance" | "attendeeCount" | "message" | `guest-${number}`, string>>;
+/** Validation problems, as codes: the UI translates them (rsvp.errors.<code>). */
+export type RsvpErrorCode =
+  | "nameRequired"
+  | "nameInvalid"
+  | "nameTooLong"
+  | "phoneRequired"
+  | "phoneInvalid"
+  | "attendanceRequired"
+  | "guestCountRange"
+  | "guestCountMismatch"
+  | "guestNameRequired"
+  | "messageTooLong";
+
+export interface RsvpIssue {
+  code: RsvpErrorCode;
+  /** Values for the message, e.g. { max: 6 } or { n: 3 }. */
+  values?: Record<string, number>;
+}
+
+/** Field → problem. Accompanying guests are keyed `guest-0`, `guest-1`… */
+export type RsvpFormErrors = Partial<Record<"guestName" | "phoneNumber" | "attendance" | "attendeeCount" | "message" | `guest-${number}`, RsvpIssue>>;
 
 /** Result of the (future) duplicate check. Never blocks a response on its own. */
 export interface DuplicateCheckResult {

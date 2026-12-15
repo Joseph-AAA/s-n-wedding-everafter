@@ -8,9 +8,11 @@ import { GoldButton } from "@/components/shared/GoldButton";
 import { ArrowRightIcon, ChevronLeftIcon, ChevronRightIcon } from "@/components/shared/Icons";
 import { Reveal } from "@/components/shared/Reveal";
 import { SectionHeading } from "./SectionHeading";
+import { useT } from "@/i18n/useLanguage";
 
 /** E. Gallery preview — a snap-scrolling strip of photo cards with arrows. */
 export function GalleryPreview() {
+  const { t } = useT();
   const trackRef = useRef<HTMLDivElement>(null);
   const [canPrev, setCanPrev] = useState(false);
   const [canNext, setCanNext] = useState(true);
@@ -46,17 +48,17 @@ export function GalleryPreview() {
 
   return (
     <section id="gallery" aria-labelledby="gallery-heading" className="relative scroll-mt-24 px-2 pt-12 sm:px-4">
-      <SectionHeading id="gallery-heading">{wedding.copy.galleryHeading}</SectionHeading>
+      <SectionHeading id="gallery-heading">{t("previews.galleryHeading")}</SectionHeading>
 
       <Reveal delay={0.1} className="mx-auto mt-7 flex max-w-6xl items-center gap-2 sm:gap-4">
-        <button type="button" className={`${arrow} hidden sm:flex`} onClick={() => page(-1)} disabled={!canPrev} aria-label="Previous photos">
+        <button type="button" className={`${arrow} hidden sm:flex`} onClick={() => page(-1)} disabled={!canPrev} aria-label={t("previews.previousPhotos")}>
           <ChevronLeftIcon size={20} />
         </button>
         <div
           ref={trackRef}
           className="no-scrollbar flex flex-1 snap-x snap-mandatory gap-4 overflow-x-auto scroll-smooth py-3 before:w-[calc(16%-16px)] before:shrink-0 before:content-[''] after:w-[calc(16%-16px)] after:shrink-0 after:content-[''] sm:gap-5 sm:px-2 sm:before:hidden sm:after:hidden"
           role="region"
-          aria-label="Photo gallery preview"
+          aria-label={t("previews.galleryRegion")}
           tabIndex={0}
         >
           {wedding.gallery.map((photo, i) => (
@@ -72,19 +74,19 @@ export function GalleryPreview() {
             </motion.figure>
           ))}
         </div>
-        <button type="button" className={`${arrow} hidden sm:flex`} onClick={() => page(1)} disabled={!canNext} aria-label="Next photos">
+        <button type="button" className={`${arrow} hidden sm:flex`} onClick={() => page(1)} disabled={!canNext} aria-label={t("previews.nextPhotos")}>
           <ChevronRightIcon size={20} />
         </button>
       </Reveal>
 
       <div className="mt-5 flex items-center justify-center gap-3">
-        <button type="button" className={`${arrow} sm:hidden`} onClick={() => page(-1)} disabled={!canPrev} aria-label="Previous photos">
+        <button type="button" className={`${arrow} sm:hidden`} onClick={() => page(-1)} disabled={!canPrev} aria-label={t("previews.previousPhotos")}>
           <ChevronLeftIcon size={18} />
         </button>
         <GoldButton href={wedding.routes.gallery} variant="outline" size="sm">
-          View Gallery <ArrowRightIcon size={16} />
+          {t("previews.galleryButton")} <ArrowRightIcon size={16} />
         </GoldButton>
-        <button type="button" className={`${arrow} sm:hidden`} onClick={() => page(1)} disabled={!canNext} aria-label="Next photos">
+        <button type="button" className={`${arrow} sm:hidden`} onClick={() => page(1)} disabled={!canNext} aria-label={t("previews.nextPhotos")}>
           <ChevronRightIcon size={18} />
         </button>
       </div>

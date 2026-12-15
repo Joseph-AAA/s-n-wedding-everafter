@@ -5,6 +5,7 @@ import { brideFullName, groomFullName, wedding } from "@/data/wedding";
 import { WaxSeal } from "@/components/shared/WaxSeal";
 import { FloralSpray } from "@/components/shared/Blossoms";
 import { HeartDivider } from "@/components/shared/Ornaments";
+import { useT } from "@/i18n/useLanguage";
 
 /**
  * The luxury envelope. All moving parts expose `data-*` hooks so the
@@ -26,6 +27,7 @@ export const Envelope = forwardRef<HTMLDivElement, EnvelopeProps>(function Envel
   { className = "", isOpen = false, onSealClick, sealDisabled = false },
   ref,
 ) {
+  const { t } = useT();
   return (
     <div ref={ref} className={`relative aspect-[1.5/1] w-full ${className}`} style={{ perspective: 1400 }}>
       {/* Back of the envelope */}
@@ -37,8 +39,8 @@ export const Envelope = forwardRef<HTMLDivElement, EnvelopeProps>(function Envel
       <div data-env-letter className="absolute inset-x-[6%] top-[5%] bottom-[8%] z-10 rounded-[4px] paper-texture shadow-[0_2px_10px_color-mix(in_srgb,var(--ea-primary-800,#785028)_20%,transparent)]">
         <div className="absolute inset-[5px] rounded-[2px] border border-line/50" />
         <div className="flex h-full flex-col items-center justify-start pt-[7%] text-center">
-          <p className="font-display text-[clamp(7px,1.6vw,10px)] uppercase tracking-invite text-cocoa-soft">{wedding.copy.cordiallyInvited}</p>
-          <p className="mt-1 font-script text-[clamp(18px,4.4vw,30px)] text-gold-deep">{wedding.copy.weddingOf}</p>
+          <p className="font-display text-[clamp(7px,1.6vw,10px)] uppercase tracking-invite text-cocoa-soft">{t("invitation.cordiallyInvited")}</p>
+          <p className="mt-1 font-script text-[clamp(18px,4.4vw,30px)] text-gold-deep">{t("invitation.weddingOf")}</p>
           <p className="font-display text-[clamp(12px,3vw,20px)] font-semibold italic leading-tight text-cocoa">
             <span className="block">{groomFullName}</span>
             <span className="block font-script text-[0.9em] font-normal not-italic text-gold-deep">&amp;</span>
@@ -134,7 +136,7 @@ export const Envelope = forwardRef<HTMLDivElement, EnvelopeProps>(function Envel
             onClick={onSealClick}
             disabled={sealDisabled}
             aria-expanded={isOpen}
-            aria-label={isOpen ? "Close the envelope" : "Open the envelope"}
+            aria-label={isOpen ? t("invitation.closeEnvelope") : t("invitation.openEnvelope")}
             className="group relative block w-full cursor-pointer rounded-full transition-transform duration-300 hover:scale-105 active:scale-95 disabled:cursor-wait"
           >
             {/* bright golden halo — flickers like candlelight */}

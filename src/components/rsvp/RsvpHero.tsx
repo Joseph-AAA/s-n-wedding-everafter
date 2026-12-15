@@ -7,13 +7,17 @@ import { PhotoFrame } from "@/components/shared/PhotoFrame";
 import { FloralSpray } from "@/components/shared/Blossoms";
 import { CornerFlourish, HeartDivider } from "@/components/shared/Ornaments";
 import { HeartIcon } from "@/components/shared/Icons";
+import { useT } from "@/i18n/useLanguage";
 
 const ease = [0.22, 1, 0.36, 1] as const;
 
 /** RSVP hero — the couple photo beside a paper card with "R.S.V.P. · Kindly Respond". */
 export function RsvpHero() {
   const reduce = useReducedMotion();
-  const { title, subtitle, message } = wedding.rsvp.hero;
+  const { t } = useT();
+  const title = t("rsvp.title");
+  const subtitle = t("rsvp.subtitle");
+  const message = t("rsvp.heroMessage");
 
   const rise = (delay: number, y = 24) => ({
     initial: { opacity: 0, y: reduce ? 0 : y, filter: reduce ? "none" : "blur(5px)" },

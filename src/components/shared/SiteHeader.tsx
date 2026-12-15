@@ -3,6 +3,8 @@
 import { useEffect, useState } from "react";
 import { Logo } from "./Logo";
 import { MusicToggle } from "./MusicToggle";
+import { LanguageSwitcher } from "./LanguageSwitcher";
+import { useT } from "@/i18n/useLanguage";
 
 /** True once the page has scrolled past `threshold` px. */
 export function useScrolled(threshold = 40) {
@@ -28,9 +30,13 @@ interface SiteHeaderProps {
  * Fixed top bar shared by the landing page and the invitation: transparent
  * with white text over the dusk sky, cream glass with cocoa text once scrolled.
  */
-export function SiteHeader({ onLogoClick, logoLabel = "Back to top", children }: SiteHeaderProps) {
+export function SiteHeader({ onLogoClick, logoLabel, children }: SiteHeaderProps) {
+  const { t } = useT();
   const scrolled = useScrolled();
+  // With the section links in the bar, the controls stay compact until there is room.
+  const crowded = Boolean(children);
   const light = !scrolled;
+  const tone = light ? "light" : "dark";
 
   return (
     <header
@@ -39,17 +45,25 @@ export function SiteHeader({ onLogoClick, logoLabel = "Back to top", children }:
       }`}
     >
       <div className="mx-auto flex h-[68px] max-w-6xl items-center justify-between gap-4 px-4 sm:px-6">
-        <button type="button" onClick={onLogoClick} aria-label={logoLabel} className="pt-2">
+        <button type="button" onClick={onLogoClick} aria-label={logoLabel ?? t("common.backToTop")} className="pt-2">
           <Logo tone={light ? "light" : "dark"} size="sm" />
         </button>
 
         {children?.(light)}
 
-        <div className="hidden sm:block">
-          <MusicToggle tone={light ? "light" : "dark"} />
-        </div>
-        <div className="sm:hidden">
-          <MusicToggle tone={light ? "light" : "dark"} compact />
+        <div className="flex items-center gap-2">
+          <div className={crowded ? "hidden sm:block lg:hidden xl:block" : "hidden sm:block"}>
+            <LanguageSwitcher tone={tone} />
+          </div>
+          <div className={crowded ? "sm:hidden lg:block xl:hidden" : "sm:hidden"}>
+            <LanguageSwitcher tone={tone} compact />
+          </div>
+          <div className={crowded ? "hidden sm:block lg:hidden xl:block" : "hidden sm:block"}>
+            <MusicToggle tone={tone} />
+          </div>
+          <div className={crowded ? "sm:hidden lg:block xl:hidden" : "sm:hidden"}>
+            <MusicToggle tone={tone} compact />
+          </div>
         </div>
       </div>
     </header>

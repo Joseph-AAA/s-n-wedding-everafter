@@ -1,6 +1,9 @@
+"use client";
+
 import type { ReactNode } from "react";
 import { googleMapsUrl, wedding } from "@/data/wedding";
-import { displayDate, timeOrPending } from "@/lib/date";
+import { useT } from "@/i18n/useLanguage";
+import { formatDate, formatTime } from "@/i18n/format";
 import { Reveal } from "@/components/shared/Reveal";
 import { BlossomG, FloralSpray, LeafG } from "@/components/shared/Blossoms";
 import { HeartDivider } from "@/components/shared/Ornaments";
@@ -43,23 +46,24 @@ function DetailRow({ Icon, label, children }: { Icon: IconType; label: string; c
 
 /** Confirmed date and venue; the time shows "to be confirmed" until it is set in `wedding.event`. */
 export function WeddingDetailsCard() {
-  const date = displayDate(wedding.event.date);
+  const { t, locale } = useT();
+  const date = formatDate(wedding.event.date, locale);
   const { name, addressLines } = wedding.venue;
   const [floor, ...address] = addressLines;
   return (
-    <InfoCard Icon={HeartIcon} title="Wedding Details" titleId="rsvp-details-title">
+    <InfoCard Icon={HeartIcon} title={t("rsvp.info.detailsTitle")} titleId="rsvp-details-title">
       <dl>
-        <DetailRow Icon={CalendarIcon} label="Wedding date">
+        <DetailRow Icon={CalendarIcon} label={t("rsvp.info.date")}>
           <dd className="text-[19px] font-semibold text-cocoa">{date.long}</dd>
-          <dd className="text-[16.5px] text-cocoa-soft">({date.weekday})</dd>
+          <dd className="text-[16.5px] text-cocoa-soft">{locale === "zh" ? date.weekday : `(${date.weekday})`}</dd>
         </DetailRow>
-        <DetailRow Icon={ClockIcon} label="Ceremony time">
+        <DetailRow Icon={ClockIcon} label={t("rsvp.info.ceremonyTime")}>
           <dd className={`text-[19px] text-cocoa ${wedding.event.ceremonyTime ? "font-semibold" : "italic"}`}>
-            {timeOrPending(wedding.event.ceremonyTime)}
+            {wedding.event.ceremonyTime ? formatTime(wedding.event.ceremonyTime, locale) : t("details.timeToBeConfirmed")}
           </dd>
-          <dd className="text-[16.5px] text-cocoa-soft">{wedding.event.ceremonyLabel}</dd>
+          <dd className="text-[16.5px] text-cocoa-soft">{t("details.ceremonyLabel")}</dd>
         </DetailRow>
-        <DetailRow Icon={PinIcon} label="Venue">
+        <DetailRow Icon={PinIcon} label={t("rsvp.info.venue")}>
           <dd className="text-[19px] font-semibold text-cocoa">
             {name}, {floor}
           </dd>
@@ -73,8 +77,8 @@ export function WeddingDetailsCard() {
               rel="noopener noreferrer"
               className="inline-flex items-center gap-1.5 rounded-full border border-line/60 bg-white/70 px-3.5 py-1 text-[15.5px] font-semibold text-cocoa transition hover:bg-white hover:text-gold-deep"
             >
-              Open in Google Maps <ExternalIcon size={15} />
-              <span className="sr-only">(opens in a new tab)</span>
+              {t("rsvp.info.openMaps")} <ExternalIcon size={15} />
+              <span className="sr-only">{t("common.opensInNewTab")}</span>
             </a>
           </dd>
         </DetailRow>
@@ -85,15 +89,16 @@ export function WeddingDetailsCard() {
 
 /** Shown only once a confirmed deadline is set in `wedding.rsvp.deadline`. */
 export function DeadlineCard() {
+  const { t, locale } = useT();
   if (!wedding.rsvp.deadline) return null;
-  const d = displayDate(wedding.rsvp.deadline);
+  const d = formatDate(wedding.rsvp.deadline, locale);
   return (
-    <InfoCard Icon={CalendarIcon} title="RSVP Deadline" titleId="rsvp-deadline-title" delay={0.05}>
+    <InfoCard Icon={CalendarIcon} title={t("rsvp.info.deadlineTitle")} titleId="rsvp-deadline-title" delay={0.05}>
       <p className="text-center font-display text-[22px] font-semibold text-cocoa">
-        {d.long} <span className="text-[17px] font-normal text-cocoa-soft">({d.weekday})</span>
+        {d.long} <span className="text-[17px] font-normal text-cocoa-soft">{locale === "zh" ? d.weekday : `(${d.weekday})`}</span>
       </p>
       <p className="mt-1 text-center font-display text-[16.5px] leading-snug text-cocoa-soft">
-        Kindly let us know by this date so we can make the best arrangements for you.
+        {t("rsvp.info.deadlineText")}
       </p>
     </InfoCard>
   );
@@ -101,10 +106,11 @@ export function DeadlineCard() {
 
 /** "Have Questions?" — tel: links from `wedding.rsvp.contacts`, or a gentle placeholder while none are confirmed. */
 export function ContactCard() {
-  const { contacts, contactHeading, contactMessage } = wedding.rsvp;
+  const { t } = useT();
+  const { contacts } = wedding.rsvp;
   return (
-    <InfoCard Icon={PhoneIcon} title={contactHeading} titleId="rsvp-contact-title" delay={0.1}>
-      <p className="text-center font-display text-[16.5px] leading-snug text-cocoa-soft">{contactMessage}</p>
+    <InfoCard Icon={PhoneIcon} title={t("rsvp.info.contactHeading")} titleId="rsvp-contact-title" delay={0.1}>
+      <p className="text-center font-display text-[16.5px] leading-snug text-cocoa-soft">{t("rsvp.info.contactMessage")}</p>
       {contacts.length > 0 ? (
         <ul className="mt-3 space-y-2">
           {contacts.map((c) => (
@@ -125,7 +131,7 @@ export function ContactCard() {
       ) : (
         <p className="mt-3 flex items-center justify-center gap-2 rounded-xl border border-dashed border-line/50 bg-white/45 px-4 py-2.5 font-display text-[16.5px] italic text-cocoa-soft">
           <PhoneIcon size={20} className="shrink-0 not-italic text-gold-deep" />
-          Contact details will be shared soon.
+          {t("rsvp.info.contactSoon")}
         </p>
       )}
     </InfoCard>
@@ -133,10 +139,11 @@ export function ContactCard() {
 }
 
 export function NotesCard() {
+  const { t, tList } = useT();
   return (
-    <InfoCard Icon={InfoIcon} title="A Few Notes" titleId="rsvp-notes-title" delay={0.15}>
+    <InfoCard Icon={InfoIcon} title={t("rsvp.info.notesTitle")} titleId="rsvp-notes-title" delay={0.15}>
       <ul className="space-y-2">
-        {wedding.rsvp.notes.map((n) => (
+        {tList("rsvp.info.notes").map((n) => (
           <li key={n} className="flex items-start gap-2.5 font-display text-[16.5px] leading-snug text-cocoa">
             <CheckIcon size={20} className="mt-0.5 shrink-0 text-gold-deep" />
             {n}
@@ -169,17 +176,32 @@ export function RingsOrnament() {
 
 /** "Thank You!" sign-off under the form. */
 export function RsvpClosing() {
+  const { t } = useT();
   return (
-    <section aria-label="Closing message" className="relative mt-14 overflow-hidden px-4 py-10 sm:px-6">
+    <section aria-label={t("common.closingMessageLabel")} className="relative mt-14 overflow-hidden px-4 py-10 sm:px-6">
       <FloralSpray width={240} className="pointer-events-none absolute -left-12 bottom-0 h-auto w-[120px] animate-sway sm:w-[220px]" />
       <FloralSpray width={240} flip className="pointer-events-none absolute -right-12 bottom-0 h-auto w-[120px] animate-sway [animation-delay:-3.5s] sm:w-[220px]" />
       <Reveal className="relative mx-auto max-w-2xl text-center">
         <HeartDivider width={320} className="mx-auto" />
-        <p className="mt-2 font-script text-[52px] leading-tight text-cocoa-gradient sm:text-[68px]">{wedding.rsvp.closingTitle}</p>
+        <p className="mt-2 font-script text-[52px] leading-tight text-cocoa-gradient sm:text-[68px]">{t("rsvp.closingTitle")}</p>
         <p className="flex items-center justify-center gap-2 font-display text-[19px] text-cocoa sm:text-[21px]">
-          {wedding.rsvp.closingMessage} <HeartIcon size={20} className="text-gold-deep" />
+          {t("rsvp.closingMessage")} <HeartIcon size={20} className="text-gold-deep" />
         </p>
       </Reveal>
     </section>
+  );
+}
+
+/** The right-hand column: details, deadline, contact, rings and notes. */
+export function RsvpInfoColumn() {
+  const { t } = useT();
+  return (
+    <aside aria-label={t("rsvp.info.label")} className="space-y-6">
+      <WeddingDetailsCard />
+      <DeadlineCard />
+      <ContactCard />
+      <RingsOrnament />
+      <NotesCard />
+    </aside>
   );
 }

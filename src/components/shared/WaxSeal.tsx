@@ -1,8 +1,12 @@
+"use client";
+
 import { wedding } from "@/data/wedding";
+import { useT } from "@/i18n/useLanguage";
 
 /** Copper wax seal with laurel ring and the couple's monogram. */
 export function WaxSeal({ size = 120, className = "" }: { size?: number; className?: string }) {
   const { first, second } = wedding.couple.monogram;
+  const { t } = useT();
   // irregular, melted wax outline
   const blob = Array.from({ length: 28 }, (_, i) => {
     const a = (i / 28) * Math.PI * 2;
@@ -18,7 +22,7 @@ export function WaxSeal({ size = 120, className = "" }: { size?: number; classNa
   });
 
   return (
-    <svg width={size} height={size} viewBox="0 0 100 100" className={className} role="img" aria-label={`${first} and ${second} wax seal`}>
+    <svg width={size} height={size} viewBox="0 0 100 100" className={className} role="img" aria-label={t("common.waxSeal", { first, second })}>
       <polygon points={blob} fill="url(#wax-copper)" filter="url(#soft-shadow)" />
       <circle cx="50" cy="50" r="38.5" fill="none" strokeOpacity=".45" strokeWidth="2.2" style={{ stroke: "var(--ea-accent-800,#6d3318)" }} />
       <circle cx="50" cy="50" r="37" fill="url(#wax-inner)" />

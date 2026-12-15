@@ -3,15 +3,23 @@
  *  WEDDING CONFIGURATION — the single source of truth for this invitation.
  * ─────────────────────────────────────────────────────────────────────────────
  *
- *  Every piece of wedding-specific content lives here. Components never
- *  hard-code names, dates, venues or copy — to reuse this site for another
- *  EverAfter Studio couple, edit this file (and swap the files in /public).
+ *  Every wedding-specific fact lives here: names, date, venue, photos, music,
+ *  RSVP settings. Guest-facing wording (headings, buttons, messages) is in
+ *  src/i18n/translations/<language>.json so it can be translated. To reuse
+ *  this site for another EverAfter Studio couple, edit this file and those
+ *  dictionaries (and swap the files in /public).
+ *
+ *  Text the couple writes themselves (parents' names, family stories, intros,
+ *  milestones) can be one string for every language, or one per language:
+ *    story: { en: ["…"], my: ["…"], zh: ["…"] }   — missing languages show English.
  *
  *  ⚠️  Values marked  PLACEHOLDER  have NOT been confirmed by the couple.
  *      Replace them, then flip the matching flag in `confirmed` to `true`.
  *      While any flag is `false`, a small reminder badge is shown in
  *      development (never in production builds).
  */
+
+import type { Localizable } from "@/i18n/translate";
 
 export type PhotoPlaceholder = "couple" | "bouquet" | "landscape" | "rings" | "families" | "portrait";
 
@@ -65,8 +73,6 @@ export const wedding = {
      * e.g. "Asia/Yangon", "Asia/Kuala_Lumpur", "Asia/Singapore".
      */
     timeZone: "Asia/Kuala_Lumpur",
-    ceremonyLabel: "Wedding Ceremony",
-    receptionLabel: "Wedding Reception",
   },
 
   venue: {
@@ -87,30 +93,6 @@ export const wedding = {
     mapEmbedUrl: "",
   },
 
-  copy: {
-    cordiallyInvited: "You are cordially invited to",
-    weddingOf: "The Wedding Of",
-    invitationMessage: [
-      "Together with our families,",
-      "we joyfully invite you to celebrate our wedding",
-      "and the beginning of our new journey together.",
-    ],
-    countdownHeading: "Countdown to our wedding",
-    countdownComplete: "Today we say “I do”",
-    familiesHeading: "Our Families",
-    familiesExcerpt:
-      "With the blessings of our beloved parents and families, we warmly invite you to celebrate this special day with us.",
-    familiesButton: "Meet Our Families",
-    storyHeading: "Our Story",
-    storyExcerpt:
-      "A journey of two hearts, from the first meeting to this beautiful new chapter.",
-    galleryHeading: "Our Gallery",
-    rsvpHeading: "RSVP",
-    rsvpMessage: "Will you be joining us? Please let us know by confirming your attendance.",
-    venueHeading: "Venue Location",
-    openInvitation: "Open Invitation",
-  },
-
   /** Families preview image. `null` → illustrated placeholder (no family photos supplied yet). */
   familiesPhoto: {
     src: null,
@@ -127,46 +109,33 @@ export const wedding = {
    *      Never fill these in with guesses — only with text the couple supplies.
    */
   familiesPage: {
-    title: "Our Beloved Families",
-    subtitle:
-      "With the blessings of our beloved parents, we celebrate the love, support and families that brought us together.",
-    parentsHeading: "With the Blessing of Our Beloved Parents",
-    closing: ["Together with our families,", "we look forward to celebrating this beautiful beginning with you."],
     groomFamily: {
-      heading: "The Groom’s Family",
       /** PLACEHOLDER — e.g. "Mr. & Mrs. …" exactly as the couple wants it printed. */
-      parents: "",
-      caption: "Parents of the Groom",
-      storyTitle: "The Groom’s Family Story",
+      parents: "" as Localizable,
       /** PLACEHOLDER — one or more paragraphs written or approved by the couple. */
-      story: [] as string[],
+      story: [] as Localizable<string[]>,
     },
     brideFamily: {
-      heading: "The Bride’s Family",
       /** PLACEHOLDER */
-      parents: "",
-      caption: "Parents of the Bride",
-      storyTitle: "The Bride’s Family Story",
+      parents: "" as Localizable,
       /** PLACEHOLDER */
-      story: [] as string[],
+      story: [] as Localizable<string[]>,
     },
     aboutGroom: {
-      heading: "About the Groom",
       /** PLACEHOLDER — portrait under /public, e.g. "/images/families/groom.jpg". */
       photo: { src: null, alt: "Portrait of Saw Nyi Nyi Htoo", placeholder: "portrait" } satisfies WeddingPhoto as WeddingPhoto,
       /** PLACEHOLDER — a short introduction. */
-      intro: "",
+      intro: "" as Localizable,
       /** PLACEHOLDER — e.g. "Kuala Lumpur, Malaysia". Hidden while empty. */
-      location: "",
+      location: "" as Localizable,
     },
     aboutBride: {
-      heading: "About the Bride",
       /** PLACEHOLDER */
       photo: { src: null, alt: "Portrait of Naw Kelister", placeholder: "portrait" } satisfies WeddingPhoto as WeddingPhoto,
       /** PLACEHOLDER */
-      intro: "",
+      intro: "" as Localizable,
       /** PLACEHOLDER — hidden while empty. */
-      location: "",
+      location: "" as Localizable,
     },
   },
 
@@ -179,55 +148,46 @@ export const wedding = {
    *      wedding date automatically.
    */
   storyPage: {
-    title: "Our Story",
-    intro: ["A story of friendship, love, and a journey", "that has led us to this beautiful new chapter."],
-    closingQuote: ["From the first hello to a lifetime together,", "this is our love story."],
+    /**
+     * Milestone titles live in the translations (story.milestones.<id>.title).
+     * `date` and `text` are the couple's own words; empty → "to be shared soon",
+     * except "next", whose date is the wedding date and whose default text is
+     * the translated story.milestones.next.text.
+     */
     milestones: [
       {
         id: "met",
-        title: "How We Met",
         /** PLACEHOLDER — e.g. "March 2020". */
-        date: "",
+        date: "" as Localizable,
         /** PLACEHOLDER — paragraphs written or approved by the couple. */
-        text: [] as string[],
+        text: [] as Localizable<string[]>,
         photo: { src: null, alt: "How we met", placeholder: "couple" } satisfies WeddingPhoto as WeddingPhoto,
       },
       {
         id: "closer",
-        title: "Growing Closer",
         /** PLACEHOLDER */
-        date: "",
+        date: "" as Localizable,
         /** PLACEHOLDER */
-        text: [] as string[],
+        text: [] as Localizable<string[]>,
         photo: { src: null, alt: "Growing closer", placeholder: "landscape" } satisfies WeddingPhoto as WeddingPhoto,
       },
       {
         id: "proposal",
-        title: "The Proposal",
         /** PLACEHOLDER */
-        date: "",
+        date: "" as Localizable,
         /** PLACEHOLDER */
-        text: [] as string[],
+        text: [] as Localizable<string[]>,
         photo: { src: null, alt: "The proposal", placeholder: "rings" } satisfies WeddingPhoto as WeddingPhoto,
       },
       {
         id: "next",
-        title: "Our Next Chapter",
         /** Empty → the confirmed wedding date is shown. */
-        date: "",
-        text: [
-          "Now, we are ready to begin a new journey together as husband and wife, and we are so happy to have you be a part of it.",
-        ] as string[],
+        date: "" as Localizable,
+        /** Empty → the translated story.milestones.next.text. */
+        text: [] as Localizable<string[]>,
         photo: { src: null, alt: "Our next chapter", placeholder: "couple" } satisfies WeddingPhoto as WeddingPhoto,
       },
     ],
-  },
-
-  /** The Gallery page (/gallery). Photos live in src/data/gallery.ts. */
-  galleryPage: {
-    title: "Our Gallery",
-    subtitle: ["A collection of", "our special moments"],
-    closingQuote: "Every photo tells a part of our story.",
   },
 
   /**
@@ -237,19 +197,17 @@ export const wedding = {
    * from the supplied image so the chips match it.
    */
   dressCode: {
-    title: "Wedding Dress Code",
-    message: "We would love our guests to celebrate with us in these beautiful colours.",
     image: {
       src: "/images/dress-code/dress-code-colours.jpg",
-      alt: "Wedding dress code colour palette: Warm Sand, Slate Blue, Terracotta and Deep Olive, each shown with example dresses and suits in that colour.",
       width: 1178,
       height: 613,
     },
+    /** Names and the image's description are translated (dressCode.colours.<id>, dressCode.imageAlt). */
     colours: [
-      { name: "Warm Sand", swatch: "#d8c4ac" },
-      { name: "Slate Blue", swatch: "#7e8f9b" },
-      { name: "Terracotta", swatch: "#c77a5e" },
-      { name: "Deep Olive", swatch: "#55694d" },
+      { id: "warmSand", swatch: "#d8c4ac" },
+      { id: "slateBlue", swatch: "#7e8f9b" },
+      { id: "terracotta", swatch: "#c77a5e" },
+      { id: "deepOlive", swatch: "#55694d" },
     ],
   },
 
@@ -289,7 +247,8 @@ export const wedding = {
    *
    *  ⚠️  Only fill `deadline` and `contacts` with details the couple has
    *      confirmed. While empty, the deadline card is hidden and the contact
-   *      card says contact details will be shared soon.
+   *      card says contact details will be shared soon. Page wording: rsvp.*
+   *      in src/i18n/translations.
    */
   rsvp: {
     /** Identifies this wedding's responses (future Supabase `wedding_id`). */
@@ -308,23 +267,6 @@ export const wedding = {
      * { label: "Saw Nyi Nyi Htoo", phone: "+60 12-345 6789" }. Empty → "to be shared soon".
      */
     contacts: [] as { label: string; phone: string }[],
-    hero: {
-      title: "R.S.V.P.",
-      subtitle: "Kindly Respond",
-      message: "Your presence would make our celebration even more special.",
-    },
-    formHeading: "Confirm Your Attendance",
-    householdNote: "Please submit one RSVP per household.",
-    guestCountNote: "Please provide the correct number of guests attending.",
-    notes: [
-      "Please submit one RSVP per household.",
-      "Please provide the correct number of attendees.",
-      "Contact us if you need assistance.",
-    ],
-    contactHeading: "Have Questions?",
-    contactMessage: "Please contact us if you have any questions about your invitation or attendance.",
-    closingTitle: "Thank You!",
-    closingMessage: "We look forward to celebrating with you.",
   },
 
   /** Routes for the pages that will be built later. */
@@ -351,10 +293,9 @@ export const wedding = {
     ogImageVersion: 2,
   },
 
+  /** Brand name (not translated). Subtitle and tagline: common.studioSubtitle / common.studioTagline. */
   studio: {
     name: "EverAfter Studio",
-    subtitle: "Wedding Invitation",
-    tagline: "Your love. Your story. Forever.",
   },
 } as const;
 

@@ -1,5 +1,6 @@
 import type { Metadata } from "next";
 import { coupleShortNames, wedding } from "@/data/wedding";
+import { translate } from "@/i18n/translate";
 import { TopNav } from "@/components/invitation/TopNav";
 import { Footer } from "@/components/invitation/Footer";
 import { FallingPetals } from "@/components/shared/FallingPetals";
@@ -7,7 +8,8 @@ import { StoryHero } from "@/components/story/StoryHero";
 import { StoryClosing, StoryIntro, StoryTimeline } from "@/components/story/StorySections";
 
 export const metadata: Metadata = {
-  title: `${wedding.storyPage.title} · ${coupleShortNames}`,
+  // Server-rendered before the guest's language is known: English.
+  title: `${translate("en", "story.title")} · ${coupleShortNames}`,
   description: `The journey of ${coupleShortNames}.`,
   alternates: { canonical: wedding.routes.story },
 };

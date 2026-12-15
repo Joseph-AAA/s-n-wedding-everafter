@@ -1,4 +1,7 @@
+"use client";
+
 import Image from "next/image";
+import { useT } from "@/i18n/useLanguage";
 import type { PhotoPlaceholder, WeddingPhoto } from "@/data/wedding";
 import { BlossomG, LeafG } from "./Blossoms";
 
@@ -40,8 +43,9 @@ const backgrounds: Record<PhotoPlaceholder, string> = {
 };
 
 function PlaceholderArt({ kind, label }: { kind: PhotoPlaceholder; label: string }) {
+  const { t } = useT();
   return (
-    <div className="absolute inset-0" style={{ background: backgrounds[kind] }} role="img" aria-label={`${label} — photo coming soon`}>
+    <div className="absolute inset-0" style={{ background: backgrounds[kind] }} role="img" aria-label={t("common.photoComingSoonLabel", { label })}>
       <svg viewBox="0 0 200 150" className="absolute inset-0 h-full w-full" preserveAspectRatio="xMidYMid slice">
         {kind === "couple" && (
           <g>
@@ -133,7 +137,7 @@ function PlaceholderArt({ kind, label }: { kind: PhotoPlaceholder; label: string
         )}
       </svg>
       <span className={`absolute ${kind === "portrait" ? "bottom-[22%]" : "bottom-2"} left-1/2 -translate-x-1/2 whitespace-nowrap rounded-full bg-white/60 px-2.5 py-0.5 font-display text-[11px] italic text-cocoa-soft backdrop-blur-sm`}>
-        Photo coming soon
+        {t("common.photoComingSoon")}
       </span>
     </div>
   );

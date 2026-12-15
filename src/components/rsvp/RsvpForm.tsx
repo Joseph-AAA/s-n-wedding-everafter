@@ -22,6 +22,7 @@ import {
   UserIcon,
   XCircleIcon,
 } from "@/components/shared/Icons";
+import { useT } from "@/i18n/useLanguage";
 
 const { maxAttendees, messageMaxLength, weddingId } = wedding.rsvp;
 
@@ -49,6 +50,7 @@ type DuplicateState = { phone: string; status: "checking" | "none" | "possible" 
 /** The household RSVP form, with a success view after (mock) submission. */
 export function RsvpForm() {
   const reduce = useReducedMotion();
+  const { t } = useT();
   const uid = useId();
   const id = (name: string) => `${uid}-${name}`;
 
@@ -56,7 +58,7 @@ export function RsvpForm() {
   const [touched, setTouched] = useState<Set<string>>(new Set());
   const [submitAttempted, setSubmitAttempted] = useState(false);
   const [submitting, setSubmitting] = useState(false);
-  const [submitError, setSubmitError] = useState<string | null>(null);
+  const [submitError, setSubmitError] = useState(false);
   const [duplicate, setDuplicate] = useState<DuplicateState>(null);
   const [record, setRecord] = useState<RsvpRecord | null>(null);
   const submittingRef = useRef(false);
@@ -65,7 +67,11 @@ export function RsvpForm() {
   const successHeading = useRef<HTMLHeadingElement>(null);
 
   const errors = useMemo(() => validateRsvp(values, { maxAttendees, messageMaxLength }), [values]);
-  const visibleError = (key: keyof RsvpFormErrors) => (submitAttempted || touched.has(key) ? errors[key] : undefined);
+  // Errors are codes; translating them at render time means switching language re-words them without resetting anything.
+  const visibleError = (key: keyof RsvpFormErrors) => {
+    const issue = submitAttempted || touched.has(key) ? errors[key] : undefined;
+    return issue ? t(`rsvp.errors.${issue.code}`, issue.values) : undefined;
+  };
   const hasErrors = Object.keys(errors).length > 0;
 
   const normalisedPhone = normalisePhone(values.phoneNumber);
@@ -121,7 +127,7 @@ export function RsvpForm() {
     e.preventDefault();
     if (submittingRef.current) return; // guards double clicks before React re-renders
     setSubmitAttempted(true);
-    setSubmitError(null);
+    setSubmitError(false);
     if (hasErrors) {
       focusFirstError(errors);
       return;
@@ -141,7 +147,7 @@ export function RsvpForm() {
       }
       setRecord(await rsvpService.submit(toSubmission(values, weddingId)));
     } catch {
-      setSubmitError("Sorry, something went wrong while sending your RSVP. Please try again.");
+      setSubmitError(true);
     } finally {
       submittingRef.current = false;
       setSubmitting(false);
@@ -152,7 +158,7 @@ export function RsvpForm() {
     setValues(EMPTY);
     setTouched(new Set());
     setSubmitAttempted(false);
-    setSubmitError(null);
+    setSubmitError(false);
     setDuplicate(null);
     warnedFor.current = null;
     setRecord(null);
@@ -184,27 +190,27 @@ export function RsvpForm() {
             <div className="relative mt-5 flex gap-3 rounded-2xl border border-line/45 bg-gold-light/25 px-4 py-3.5">
               <FamilyIcon size={26} className="mt-0.5 shrink-0 text-gold-deep" />
               <div className="font-display leading-snug">
-                <p className="text-[18px] font-semibold text-cocoa">{wedding.rsvp.householdNote}</p>
+                <p className="text-[18px] font-semibold text-cocoa">{t("rsvp.householdNote")}</p>
                 <p className="mt-0.5 text-[16px] text-cocoa-soft">
-                  One member of your household responds for everyone attending with them. {wedding.rsvp.guestCountNote}
+                  {t("rsvp.householdDetail")} {t("rsvp.guestCountNote")}
                 </p>
               </div>
             </div>
 
             <form onSubmit={onSubmit} noValidate className="relative mt-6 space-y-6" aria-describedby={id("required-note")}>
               <p id={id("required-note")} className="font-display text-[15px] text-cocoa-soft">
-                Fields marked <span aria-hidden="true" className="text-gold-deep">*</span>
-                <span className="sr-only">with an asterisk</span> are required.
+                {t("rsvp.requiredBefore")} <span aria-hidden="true" className="text-gold-deep">*</span>
+                <span className="sr-only">{t("rsvp.requiredSr")}</span> {t("rsvp.requiredAfter")}
               </p>
 
-              <Field id={id("guestName")} label="Full Name" required Icon={UserIcon} error={visibleError("guestName")}>
+              <Field id={id("guestName")} label={t("rsvp.fullName")} required Icon={UserIcon} error={visibleError("guestName")}>
                 {(a11y) => (
                   <input
                     {...a11y}
                     type="text"
                     name="guestName"
                     autoComplete="name"
-                    placeholder="Enter your full name"
+                    placeholder={t("rsvp.fullNamePlaceholder")}
                     value={values.guestName}
                     onChange={(e) => set("guestName", e.target.value)}
                     onBlur={() => touch("guestName")}
@@ -215,10 +221,10 @@ export function RsvpForm() {
 
               <Field
                 id={id("phoneNumber")}
-                label="Phone Number"
+                label={t("rsvp.phone")}
                 required
                 Icon={PhoneIcon}
-                hint="We’ll only use this if we need to reach you about your RSVP."
+                hint={t("rsvp.phoneHint")}
                 error={visibleError("phoneNumber")}
                 extraDescribedBy={showDuplicate ? id("duplicate") : undefined}
               >
@@ -229,7 +235,7 @@ export function RsvpForm() {
                     name="phoneNumber"
                     inputMode="tel"
                     autoComplete="tel"
-                    placeholder="e.g. +60 12-345 6789"
+                    placeholder={t("rsvp.phonePlaceholder")}
                     value={values.phoneNumber}
                     onChange={(e) => set("phoneNumber", e.target.value)}
                     onBlur={onPhoneBlur}
@@ -255,11 +261,8 @@ export function RsvpForm() {
                     >
                       <AlertIcon size={22} className="mt-0.5 shrink-0 text-gold-deep" />
                       <div>
-                        <p className="font-semibold">We found an existing RSVP with this phone number. Please check your information.</p>
-                        <p className="mt-1 text-cocoa-soft">
-                          If someone in your household has already responded, there’s no need to send another. If you’re a different
-                          household sharing this number, you can still send your RSVP.
-                        </p>
+                        <p className="font-semibold">{t("rsvp.duplicateTitle")}</p>
+                        <p className="mt-1 text-cocoa-soft">{t("rsvp.duplicateText")}</p>
                       </div>
                     </div>
                   </motion.div>
@@ -270,9 +273,9 @@ export function RsvpForm() {
               <fieldset aria-describedby={visibleError("attendance") ? id("attendance-error") : undefined}>
                 <legend className="flex items-center gap-3 font-display text-[19px] font-semibold text-cocoa">
                   <CalendarIcon size={24} className="text-gold-deep" />
-                  Will You Be Attending?
+                  {t("rsvp.attendingQuestion")}
                   <span aria-hidden="true" className="-ml-2 text-gold-deep">*</span>
-                  <span className="sr-only">(required)</span>
+                  <span className="sr-only">{t("common.required")}</span>
                 </legend>
                 <div className="mt-3 grid gap-3 sm:grid-cols-2">
                   <AttendanceCard
@@ -285,8 +288,8 @@ export function RsvpForm() {
                     }}
                     invalid={!!visibleError("attendance")}
                     Icon={CheckCircleIcon}
-                    title="Yes, I’ll Be There!"
-                    text="I’m excited to join your special day."
+                    title={t("rsvp.yesTitle")}
+                    text={t("rsvp.yesText")}
                   />
                   <AttendanceCard
                     id={id("attendance-declined")}
@@ -298,8 +301,8 @@ export function RsvpForm() {
                     }}
                     invalid={!!visibleError("attendance")}
                     Icon={XCircleIcon}
-                    title="Sorry, I Can’t Attend"
-                    text="Unfortunately, I won’t be able to make it."
+                    title={t("rsvp.noTitle")}
+                    text={t("rsvp.noText")}
                   />
                 </div>
                 <ErrorText id={id("attendance-error")} message={visibleError("attendance")} />
@@ -319,10 +322,10 @@ export function RsvpForm() {
                     <div className="space-y-5 px-0.5 pb-1">
                       <Field
                         id={id("attendeeCount")}
-                        label="Number of Guests"
+                        label={t("rsvp.guests")}
                         required
                         Icon={GuestsIcon}
-                        hint="Including yourself."
+                        hint={t("rsvp.guestsHint")}
                         error={visibleError("attendeeCount")}
                       >
                         {(a11y) => (
@@ -336,7 +339,7 @@ export function RsvpForm() {
                             >
                               {Array.from({ length: maxAttendees }, (_, i) => i + 1).map((n) => (
                                 <option key={n} value={n}>
-                                  {n === 1 ? "1 Guest (just me)" : `${n} Guests`}
+                                  {n === 1 ? t("rsvp.guestOptionSelf") : t("rsvp.guestOption", { count: n })}
                                 </option>
                               ))}
                             </select>
@@ -348,11 +351,10 @@ export function RsvpForm() {
                       {values.accompanyingGuests.length > 0 && (
                         <fieldset className="rounded-2xl border border-line/35 bg-white/45 px-4 pb-4 pt-3">
                           <legend className="px-1 font-display text-[17px] font-semibold text-cocoa">
-                            Names of your accompanying guests
+                            {t("rsvp.companionsLegend")}
                           </legend>
                           <p className="font-display text-[15px] text-cocoa-soft">
-                            You’ve included {values.accompanyingGuests.length === 1 ? "1 other person" : `${values.accompanyingGuests.length} other people`}. Please
-                            enter each of their full names.
+                            {t("rsvp.companionsIntro", { count: values.accompanyingGuests.length })}
                           </p>
                           <div className="mt-3 space-y-3">
                             {values.accompanyingGuests.map((g, i) => {
@@ -361,7 +363,7 @@ export function RsvpForm() {
                               return (
                                 <div key={i}>
                                   <label htmlFor={id(key)} className="font-display text-[16px] text-cocoa">
-                                    Guest {i + 2} <span className="text-cocoa-soft">— full name</span>
+                                    {t("rsvp.guestLabel", { n: i + 2 })} <span className="text-cocoa-soft">{t("rsvp.guestLabelSuffix")}</span>
                                     <span aria-hidden="true" className="text-gold-deep"> *</span>
                                   </label>
                                   <input
@@ -371,7 +373,7 @@ export function RsvpForm() {
                                     required
                                     aria-invalid={err ? true : undefined}
                                     aria-describedby={err ? id(`${key}-error`) : undefined}
-                                    placeholder={`Full name of guest ${i + 2}`}
+                                    placeholder={t("rsvp.guestPlaceholder", { n: i + 2 })}
                                     value={g}
                                     onChange={(e) => setGuestName(i, e.target.value)}
                                     onBlur={() => touch(key)}
@@ -391,7 +393,7 @@ export function RsvpForm() {
 
               <Field
                 id={id("message")}
-                label="A Message for the Couple"
+                label={t("rsvp.message")}
                 optional
                 Icon={MessageIcon}
                 error={visibleError("message")}
@@ -404,7 +406,7 @@ export function RsvpForm() {
                       name="message"
                       rows={4}
                       maxLength={messageMaxLength}
-                      placeholder="Share your blessings, wishes or a short message..."
+                      placeholder={t("rsvp.messagePlaceholder")}
                       value={values.message}
                       onChange={(e) => set("message", e.target.value.slice(0, messageMaxLength))}
                       className={`${inputBase} block resize-y py-3 pb-8 ${visibleError("message") ? ERROR_BORDER : "border-line/50"}`}
@@ -415,7 +417,7 @@ export function RsvpForm() {
                         values.message.length >= messageMaxLength - 20 ? "font-semibold text-gold-deep" : "text-cocoa-soft"
                       }`}
                     >
-                      <span className="sr-only">Characters used: </span>
+                      <span className="sr-only">{t("rsvp.charactersUsed")} </span>
                       {values.message.length} / {messageMaxLength}
                     </span>
                   </div>
@@ -425,28 +427,28 @@ export function RsvpForm() {
               <div className="space-y-3 pt-1">
                 {submitAttempted && hasErrors && (
                   <p role="alert" className={`flex items-center justify-center gap-2 font-display text-[16px] ${ERROR_TEXT}`}>
-                    <AlertIcon size={18} /> Please check the highlighted fields above.
+                    <AlertIcon size={18} /> {t("rsvp.checkFields")}
                   </p>
                 )}
                 {submitError && (
                   <p role="alert" className={`flex items-center justify-center gap-2 font-display text-[16px] ${ERROR_TEXT}`}>
-                    <AlertIcon size={18} /> {submitError}
+                    <AlertIcon size={18} /> {t("rsvp.submitError")}
                   </p>
                 )}
                 <GoldButton type="submit" disabled={submitting} className="h-14 w-full text-[20px]">
                   {submitting ? (
                     <>
                       <span aria-hidden="true" className="h-5 w-5 animate-spin rounded-full border-2 border-current border-r-transparent" />
-                      Sending…
+                      {t("rsvp.sending")}
                     </>
                   ) : (
                     <>
-                      <SendIcon size={22} /> {showDuplicate ? "Send RSVP Anyway" : "Send RSVP"}
+                      <SendIcon size={22} /> {showDuplicate ? t("rsvp.sendAnyway") : t("rsvp.send")}
                     </>
                   )}
                 </GoldButton>
                 <p aria-live="polite" className="sr-only">
-                  {submitting ? "Sending your RSVP…" : ""}
+                  {submitting ? t("rsvp.sendingSr") : ""}
                 </p>
               </div>
             </form>
@@ -460,13 +462,14 @@ export function RsvpForm() {
 /* ── Pieces ──────────────────────────────────────────────────────────────── */
 
 function FormHeading() {
+  const { t } = useT();
   return (
     <div className="relative text-center">
       <EnvelopeIcon size={40} className="mx-auto text-gold" />
       <HeartDivider width={260} className="mx-auto" />
       <div className="mt-1 flex items-center justify-center gap-2 sm:gap-4">
         <Laurel size={58} className="hidden shrink-0 -rotate-12 sm:block" />
-        <h2 className="font-script text-[38px] leading-tight text-cocoa sm:text-[46px]">{wedding.rsvp.formHeading}</h2>
+        <h2 className="font-script text-[38px] leading-tight text-cocoa sm:text-[46px]">{t("rsvp.formHeading")}</h2>
         <Laurel size={58} flip className="hidden shrink-0 rotate-12 sm:block" />
       </div>
     </div>
@@ -501,6 +504,7 @@ function Field({
   extraDescribedBy?: string;
   children: (a11y: A11yProps) => ReactNode;
 }) {
+  const { t } = useT();
   const describedBy = [hint && `${id}-hint`, error && `${id}-error`, extraDescribedBy].filter(Boolean).join(" ") || undefined;
   return (
     <div>
@@ -511,10 +515,10 @@ function Field({
           {required && (
             <>
               <span aria-hidden="true" className="text-gold-deep"> *</span>
-              <span className="sr-only"> (required)</span>
+              <span className="sr-only"> {t("common.required")}</span>
             </>
           )}
-          {optional && <span className="font-normal text-cocoa-soft"> (Optional)</span>}
+          {optional && <span className="font-normal text-cocoa-soft"> {t("common.optional")}</span>}
         </span>
       </label>
       {hint && (
@@ -606,39 +610,40 @@ function RsvpSuccess({
   headingRef: React.RefObject<HTMLHeadingElement | null>;
   onReset: () => void;
 }) {
+  const { t } = useT();
   const attending = record.attendance_status === "attending";
   return (
     <div className="relative py-4 text-center">
       <CheckCircleIcon size={56} className="mx-auto text-gold-deep" />
       <HeartDivider width={260} className="mx-auto mt-2" />
       <h2 ref={headingRef} tabIndex={-1} className="mt-2 font-script text-[42px] leading-tight text-cocoa focus:outline-hidden sm:text-[50px]">
-        Thank You!
+        {t("rsvp.success.title")}
       </h2>
       <p className="mx-auto mt-2 max-w-md font-display text-[19px] leading-relaxed text-cocoa">
         {attending
-          ? `Dear ${record.guest_name}, we’re so happy you’ll be celebrating with us.`
-          : `Dear ${record.guest_name}, we’ll miss you, and we’re grateful you let us know.`}
+          ? t("rsvp.success.attending", { name: record.guest_name })
+          : t("rsvp.success.declined", { name: record.guest_name })}
       </p>
 
       <dl className="mx-auto mt-6 max-w-md space-y-2 rounded-2xl border border-line/40 bg-white/55 px-5 py-4 text-left font-display text-[16.5px]">
         <div className="flex justify-between gap-4">
-          <dt className="text-cocoa-soft">Attendance</dt>
-          <dd className="font-semibold text-cocoa">{attending ? "Attending" : "Not attending"}</dd>
+          <dt className="text-cocoa-soft">{t("rsvp.success.attendance")}</dt>
+          <dd className="font-semibold text-cocoa">{attending ? t("rsvp.success.attendingValue") : t("rsvp.success.declinedValue")}</dd>
         </div>
         {attending && (
           <div className="flex justify-between gap-4">
-            <dt className="text-cocoa-soft">Guests</dt>
+            <dt className="text-cocoa-soft">{t("rsvp.success.guests")}</dt>
             <dd className="font-semibold text-cocoa">{record.attendee_count}</dd>
           </div>
         )}
         {record.accompanying_guests.length > 0 && (
           <div className="flex justify-between gap-4">
-            <dt className="shrink-0 text-cocoa-soft">With</dt>
+            <dt className="shrink-0 text-cocoa-soft">{t("rsvp.success.with")}</dt>
             <dd className="text-right text-cocoa">{record.accompanying_guests.join(", ")}</dd>
           </div>
         )}
         <div className="flex justify-between gap-4">
-          <dt className="text-cocoa-soft">Phone</dt>
+          <dt className="text-cocoa-soft">{t("rsvp.success.phone")}</dt>
           <dd className="text-cocoa">{record.phone_number}</dd>
         </div>
       </dl>
@@ -646,13 +651,13 @@ function RsvpSuccess({
       {rsvpService.isMock && (
         <p className="mx-auto mt-4 flex max-w-md items-start gap-2 rounded-xl bg-gold-light/30 px-4 py-2.5 text-left font-display text-[15px] italic leading-snug text-cocoa-soft">
           <AlertIcon size={18} className="mt-0.5 shrink-0 not-italic text-gold-deep" />
-          Online RSVP saving is still being set up, so this response has not been stored yet.
+          {t("rsvp.success.mockNote")}
         </p>
       )}
 
       <div className="mt-6">
         <GoldButton variant="outline" onClick={onReset}>
-          Send a response for another household
+          {t("rsvp.success.another")}
         </GoldButton>
       </div>
     </div>

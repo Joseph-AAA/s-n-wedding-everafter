@@ -7,7 +7,7 @@ import { BlossomBranch } from "@/components/shared/Blossoms";
 import { Reveal } from "@/components/shared/Reveal";
 import { RsvpHero } from "@/components/rsvp/RsvpHero";
 import { RsvpForm } from "@/components/rsvp/RsvpForm";
-import { ContactCard, DeadlineCard, NotesCard, RingsOrnament, RsvpClosing, WeddingDetailsCard } from "@/components/rsvp/RsvpInfoCards";
+import { RsvpClosing, RsvpInfoColumn } from "@/components/rsvp/RsvpInfoCards";
 
 export const metadata: Metadata = {
   title: `RSVP · ${coupleShortNames}`,
@@ -17,7 +17,7 @@ export const metadata: Metadata = {
 
 /**
  * /rsvp — one household response per form. Shares the invitation's navigation,
- * music, petals and footer. Copy and settings live in `wedding.rsvp`;
+ * music, petals and footer. Wording: rsvp.* translations; settings: `wedding.rsvp`;
  * submission goes through `src/lib/rsvp/service.ts` (a mock for now).
  */
 export default function RsvpPage() {
@@ -43,13 +43,7 @@ export default function RsvpPage() {
             <Reveal>
               <RsvpForm />
             </Reveal>
-            <aside aria-label="Wedding information" className="space-y-6">
-              <WeddingDetailsCard />
-              <DeadlineCard />
-              <ContactCard />
-              <RingsOrnament />
-              <NotesCard />
-            </aside>
+            <RsvpInfoColumn />
           </div>
         </div>
 

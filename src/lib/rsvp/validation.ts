@@ -1,4 +1,4 @@
-import type { RsvpFormErrors, RsvpFormValues, RsvpSubmission } from "@/types/rsvp";
+import type { RsvpFormErrors, RsvpFormValues, RsvpIssue, RsvpSubmission } from "@/types/rsvp";
 
 /** Removes spaces, dashes, dots and brackets; keeps a leading "+". "+60 12-345 6789" → "+60123456789". */
 export function normalisePhone(raw: string): string {
@@ -14,42 +14,40 @@ export function isValidPhone(raw: string): boolean {
   return digits.length >= 8 && digits.length <= 15;
 }
 
-function nameError(value: string, empty: string): string | undefined {
+function nameError(value: string, empty: RsvpIssue): RsvpIssue | undefined {
   const v = value.trim();
   if (!v) return empty;
-  if (v.length < 2 || !/\p{L}/u.test(v)) return "Please enter a full name.";
-  if (v.length > 100) return "Please keep the name under 100 characters.";
+  if (v.length < 2 || !/\p{L}/u.test(v)) return { code: "nameInvalid" };
+  if (v.length > 100) return { code: "nameTooLong" };
   return undefined;
 }
 
-/** Validates the whole form. An empty object means it can be submitted. */
+/** Validates the whole form. An empty object means it can be submitted. Problems are codes, translated by the UI. */
 export function validateRsvp(values: RsvpFormValues, opts: { maxAttendees: number; messageMaxLength: number }): RsvpFormErrors {
   const errors: RsvpFormErrors = {};
 
-  const guestName = nameError(values.guestName, "Please enter your full name.");
+  const guestName = nameError(values.guestName, { code: "nameRequired" });
   if (guestName) errors.guestName = guestName;
 
-  if (!values.phoneNumber.trim()) errors.phoneNumber = "Please enter your phone number.";
-  else if (!isValidPhone(values.phoneNumber))
-    errors.phoneNumber = "Please enter a valid phone number, including the country code if outside Malaysia.";
+  if (!values.phoneNumber.trim()) errors.phoneNumber = { code: "phoneRequired" };
+  else if (!isValidPhone(values.phoneNumber)) errors.phoneNumber = { code: "phoneInvalid" };
 
-  if (!values.attendance) errors.attendance = "Please let us know whether you can attend.";
+  if (!values.attendance) errors.attendance = { code: "attendanceRequired" };
 
   if (values.attendance === "attending") {
     const n = values.attendeeCount;
     if (!Number.isInteger(n) || n < 1 || n > opts.maxAttendees)
-      errors.attendeeCount = `Please choose between 1 and ${opts.maxAttendees} guests.`;
-    else if (values.accompanyingGuests.length !== n - 1)
-      errors.attendeeCount = "The guest names don’t match the number of guests. Please check them.";
+      errors.attendeeCount = { code: "guestCountRange", values: { max: opts.maxAttendees } };
+    else if (values.accompanyingGuests.length !== n - 1) errors.attendeeCount = { code: "guestCountMismatch" };
 
     values.accompanyingGuests.forEach((g, i) => {
-      const e = nameError(g, `Please enter the name of guest ${i + 2}.`);
+      const e = nameError(g, { code: "guestNameRequired", values: { n: i + 2 } });
       if (e) errors[`guest-${i}`] = e;
     });
   }
 
   if (values.message.length > opts.messageMaxLength)
-    errors.message = `Please keep your message within ${opts.messageMaxLength} characters.`;
+    errors.message = { code: "messageTooLong", values: { max: opts.messageMaxLength } };
 
   return errors;
 }

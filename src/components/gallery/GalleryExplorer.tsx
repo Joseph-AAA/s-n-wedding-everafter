@@ -20,6 +20,7 @@ import {
   HeartIcon,
   RingIcon,
 } from "@/components/shared/Icons";
+import { useT } from "@/i18n/useLanguage";
 
 type Selected = GalleryCategoryId | "all";
 type IconType = ComponentType<{ size?: number; className?: string }>;
@@ -37,7 +38,7 @@ const cardIcons: Record<GalleryCategoryId, IconType> = {
   engagement: RingIcon,
   moments: CameraIcon,
 };
-const tabs: { id: Selected; label: string }[] = [{ id: "all", label: "All Photos" }, ...galleryCategories.map(({ id, label }) => ({ id, label }))];
+const tabIds: Selected[] = ["all", ...galleryCategories.map(({ id }) => id)];
 
 /** Masonry proportions for placeholders / photos without known size. */
 const fallbackRatios = [4 / 5, 4 / 3, 1, 3 / 4, 4 / 3];
@@ -50,6 +51,8 @@ const asFrame = (p: GalleryPhoto): WeddingPhoto => ({ src: p.src, alt: p.alt, pl
  * Tabs and cards drive one `selected` state, so they always agree.
  */
 export function GalleryExplorer() {
+  const { t } = useT();
+  const labelOf = (id: Selected) => (id === "all" ? t("gallery.allPhotos") : t(`gallery.categories.${id}.label`));
   const [selected, setSelected] = useState<Selected>("all");
   const [openIndex, setOpenIndex] = useState<number | null>(null);
   const photos = useMemo(() => publishedPhotos(selected), [selected]);
@@ -64,7 +67,7 @@ export function GalleryExplorer() {
     window.scrollTo({ top, behavior: reduce ? "auto" : "smooth" });
   }, []);
 
-  const selectedLabel = tabs.find((t) => t.id === selected)!.label;
+  const selectedLabel = labelOf(selected);
 
   return (
     <>
@@ -72,10 +75,11 @@ export function GalleryExplorer() {
       <div className="relative z-10 -mt-8 px-4 sm:px-6">
         <div
           role="group"
-          aria-label="Photo categories"
+          aria-label={t("gallery.tabsLabel")}
           className="no-scrollbar mx-auto flex max-w-5xl gap-2.5 overflow-x-auto px-1 py-3 sm:flex-wrap sm:justify-center sm:gap-3 sm:overflow-visible"
         >
-          {tabs.map(({ id, label }) => {
+          {tabIds.map((id) => {
+            const label = labelOf(id);
             const Icon = tabIcons[id];
             const active = selected === id;
             return (
@@ -105,7 +109,7 @@ export function GalleryExplorer() {
       </div>
 
       {/* Category cards */}
-      <section aria-label="Gallery categories" className="relative px-4 pt-8 sm:px-6">
+      <section aria-label={t("gallery.cardsLabel")} className="relative px-4 pt-8 sm:px-6">
         <div className="mx-auto grid max-w-5xl gap-6 md:grid-cols-2">
           {galleryCategories.map((c, i) => (
             <Reveal key={c.id} delay={(i % 2) * 0.1}>
@@ -119,8 +123,8 @@ export function GalleryExplorer() {
       <section ref={gridRef} id="gallery-grid" aria-labelledby="gallery-grid-heading" className="relative px-4 pt-16 sm:px-6">
         <SectionHeading id="gallery-grid-heading">{selectedLabel}</SectionHeading>
         <p className="mt-2 text-center font-display text-[16px] text-cocoa-soft" aria-live="polite">
-          {photos.length ? `${photos.length} ${photos.length === 1 ? "photo" : "photos"}` : "No photos yet"}
-          {photos.some((p) => !p.src) && " · placeholders until the couple’s photos are added"}
+          {photos.length ? t("gallery.photoCount", { count: photos.length }) : t("gallery.noPhotos")}
+          {photos.some((p) => !p.src) && t("gallery.placeholdersNote")}
         </p>
 
         <div className="mx-auto mt-8 max-w-6xl">
@@ -133,7 +137,7 @@ export function GalleryExplorer() {
                       <button
                         type="button"
                         onClick={() => setOpenIndex(i)}
-                        aria-label={`Open photo ${i + 1} of ${photos.length}: ${p.alt}`}
+                        aria-label={t("gallery.openPhoto", { n: i + 1, total: photos.length, alt: p.alt })}
                         className="group block w-full overflow-hidden rounded-2xl border-[3px] border-white bg-white text-left shadow-[0_10px_24px_-10px_color-mix(in_srgb,var(--ea-foreground,#785032)_35%,transparent)] transition-all duration-300 hover:-translate-y-1 hover:shadow-[0_16px_32px_-10px_color-mix(in_srgb,var(--ea-foreground,#785032)_45%,transparent)] active:scale-[.98]"
                       >
                         <PhotoFrame
@@ -160,6 +164,8 @@ export function GalleryExplorer() {
 }
 
 function CategoryCard({ category, active, onPick }: { category: (typeof galleryCategories)[number]; active: boolean; onPick: (id: GalleryCategoryId) => void }) {
+  const { t } = useT();
+  const label = t(`gallery.categories.${category.id}.label`);
   const Icon = cardIcons[category.id];
   const photos = publishedPhotos(category.id);
   const cover = photos[0];
@@ -172,7 +178,7 @@ function CategoryCard({ category, active, onPick }: { category: (typeof galleryC
       onClick={() => onPick(category.id)}
       aria-pressed={active}
       aria-controls="gallery-grid"
-      aria-label={`Show ${category.label} photos`}
+      aria-label={t("gallery.showCategory", { category: label })}
       className={`group relative flex h-full w-full flex-col overflow-hidden rounded-[22px] border bg-[linear-gradient(160deg,rgba(255,252,247,.92),color-mix(in_srgb,var(--ea-background-200,#fcf0e8)_78%,transparent))] p-2.5 text-left shadow-[0_14px_36px_-16px_color-mix(in_srgb,var(--ea-foreground,#785032)_35%,transparent)] transition-all duration-300 hover:-translate-y-1 hover:shadow-[0_20px_40px_-16px_color-mix(in_srgb,var(--ea-foreground,#785032)_45%,transparent)] ${
         active ? "border-line ring-2 ring-gold/40" : "border-line/40"
       }`}
@@ -191,12 +197,12 @@ function CategoryCard({ category, active, onPick }: { category: (typeof galleryC
       <div className="flex flex-1 items-start gap-4 px-3 pb-3 pt-4 sm:px-5">
         <Icon size={34} className="mt-1 shrink-0 text-gold-deep" />
         <div className="min-w-0">
-          <h3 className="font-display text-[26px] font-semibold leading-tight text-cocoa">{category.label}</h3>
-          {empty && <p className="font-display text-[19px] text-cocoa">Photos coming soon</p>}
-          <p className="mt-1 font-display text-[17px] leading-snug text-cocoa-soft">{category.description}</p>
+          <h3 className="font-display text-[26px] font-semibold leading-tight text-cocoa">{label}</h3>
+          {empty && <p className="font-display text-[19px] text-cocoa">{t("gallery.photosComingSoon")}</p>}
+          <p className="mt-1 font-display text-[17px] leading-snug text-cocoa-soft">{t(`gallery.categories.${category.id}.description`)}</p>
           {!empty && (
             <span className="mt-3 inline-flex items-center gap-2 rounded-full border border-line/70 bg-white/80 px-4 py-1 font-display text-[16px] font-semibold text-cocoa transition-colors group-hover:bg-white">
-              {count ? `${count} ${count === 1 ? "Photo" : "Photos"}` : "View preview"} <ArrowRightIcon size={15} />
+              {count ? t("gallery.cardCount", { count }) : t("gallery.viewPreview")} <ArrowRightIcon size={15} />
             </span>
           )}
         </div>
@@ -206,13 +212,14 @@ function CategoryCard({ category, active, onPick }: { category: (typeof galleryC
 }
 
 function EmptyState({ label }: { label: string }) {
+  const { t } = useT();
   return (
     <div className="mx-auto max-w-md rounded-[22px] border border-line/40 bg-white/60 px-6 py-10 text-center shadow-[0_14px_36px_-16px_color-mix(in_srgb,var(--ea-foreground,#785032)_30%,transparent)]">
       <span className="mx-auto flex h-14 w-14 items-center justify-center rounded-full border border-line/40 bg-white/80 text-gold-deep">
         <CameraIcon size={28} />
       </span>
-      <p className="mt-4 font-script text-[34px] leading-none text-cocoa">Photos coming soon</p>
-      <p className="mt-2 font-display text-[17px] text-cocoa-soft">Our {label.toLowerCase()} photos will be shared here soon.</p>
+      <p className="mt-4 font-script text-[34px] leading-none text-cocoa">{t("gallery.photosComingSoon")}</p>
+      <p className="mt-2 font-display text-[17px] text-cocoa-soft">{t("gallery.emptyText", { category: label })}</p>
     </div>
   );
 }
@@ -221,6 +228,7 @@ function EmptyState({ label }: { label: string }) {
 
 function Lightbox({ photos, index, onIndex }: { photos: GalleryPhoto[]; index: number | null; onIndex: (i: number | null) => void }) {
   const reduce = useReducedMotion();
+  const { t } = useT();
   const closeRef = useRef<HTMLButtonElement>(null);
   const dialogRef = useRef<HTMLDivElement>(null);
   const returnFocus = useRef<HTMLElement | null>(null);
@@ -288,7 +296,7 @@ function Lightbox({ photos, index, onIndex }: { photos: GalleryPhoto[]; index: n
           ref={dialogRef}
           role="dialog"
           aria-modal="true"
-          aria-label={`Photo ${index! + 1} of ${total}`}
+          aria-label={t("gallery.photoOf", { n: index! + 1, total })}
           initial={{ opacity: 0 }}
           animate={{ opacity: 1 }}
           exit={{ opacity: 0 }}
@@ -303,7 +311,7 @@ function Lightbox({ photos, index, onIndex }: { photos: GalleryPhoto[]; index: n
             if (Math.abs(dx) > 50) go(dx < 0 ? 1 : -1);
           }}
         >
-          <button ref={closeRef} type="button" onClick={close} aria-label="Close" className={`${btn} absolute right-4 top-4`}>
+          <button ref={closeRef} type="button" onClick={close} aria-label={t("common.close")} className={`${btn} absolute right-4 top-4`}>
             <CloseIcon size={22} />
           </button>
 
@@ -335,10 +343,10 @@ function Lightbox({ photos, index, onIndex }: { photos: GalleryPhoto[]; index: n
 
           {total > 1 && (
             <>
-              <button type="button" onClick={() => go(-1)} aria-label="Previous photo" className={`${btn} absolute left-3 top-1/2 -translate-y-1/2 sm:left-6`}>
+              <button type="button" onClick={() => go(-1)} aria-label={t("gallery.previousPhoto")} className={`${btn} absolute left-3 top-1/2 -translate-y-1/2 sm:left-6`}>
                 <ChevronLeftIcon size={22} />
               </button>
-              <button type="button" onClick={() => go(1)} aria-label="Next photo" className={`${btn} absolute right-3 top-1/2 -translate-y-1/2 sm:right-6`}>
+              <button type="button" onClick={() => go(1)} aria-label={t("gallery.nextPhoto")} className={`${btn} absolute right-3 top-1/2 -translate-y-1/2 sm:right-6`}>
                 <ChevronRightIcon size={22} />
               </button>
             </>

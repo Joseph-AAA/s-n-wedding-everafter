@@ -6,6 +6,7 @@ import { wedding } from "@/data/wedding";
 import { countdownTo, zonedTimeToUtc, type CountdownParts } from "@/lib/date";
 import { Laurel } from "@/components/shared/Ornaments";
 import { Reveal } from "@/components/shared/Reveal";
+import { useT } from "@/i18n/useLanguage";
 
 /** B. Live countdown to the ceremony, computed in the venue's time zone. */
 export function Countdown() {
@@ -14,6 +15,7 @@ export function Countdown() {
     () => zonedTimeToUtc(wedding.event.date, wedding.event.ceremonyTime || "00:00", wedding.event.timeZone),
     [],
   );
+  const { t } = useT();
   // Rendered client-side only so server and client markup always match.
   const [parts, setParts] = useState<CountdownParts | null>(null);
 
@@ -25,17 +27,17 @@ export function Countdown() {
   }, [target]);
 
   const units: { key: keyof Omit<CountdownParts, "isComplete">; label: string }[] = [
-    { key: "days", label: "Days" },
-    { key: "hours", label: "Hours" },
-    { key: "minutes", label: "Minutes" },
-    { key: "seconds", label: "Seconds" },
+    { key: "days", label: t("countdown.days") },
+    { key: "hours", label: t("countdown.hours") },
+    { key: "minutes", label: t("countdown.minutes") },
+    { key: "seconds", label: t("countdown.seconds") },
   ];
 
   return (
     <section aria-labelledby="countdown-heading" className="relative px-4 pt-4">
       <Reveal className="text-center">
         <h2 id="countdown-heading" className="font-display text-[13px] uppercase tracking-invite text-cocoa sm:text-[15px]">
-          {parts?.isComplete ? wedding.copy.countdownComplete : wedding.copy.countdownHeading}
+          {parts?.isComplete ? t("countdown.complete") : t("countdown.heading")}
         </h2>
       </Reveal>
       <Reveal delay={0.1} className="mx-auto mt-4 flex max-w-3xl items-center justify-center gap-2 sm:gap-6">
@@ -55,7 +57,7 @@ export function Countdown() {
       </Reveal>
       {parts && (
         <p className="sr-only">
-          {parts.days} days, {parts.hours} hours and {parts.minutes} minutes until the wedding.
+          {t("countdown.summary", { days: parts.days, hours: parts.hours, minutes: parts.minutes })}
         </p>
       )}
     </section>

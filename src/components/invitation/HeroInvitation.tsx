@@ -2,7 +2,8 @@
 
 import { motion, useReducedMotion } from "framer-motion";
 import { brideFullName, groomFullName, wedding } from "@/data/wedding";
-import { displayDate } from "@/lib/date";
+import { useT } from "@/i18n/useLanguage";
+import { formatDate } from "@/i18n/format";
 import { SceneBackdrop } from "@/components/shared/SceneBackdrop";
 import { Lantern } from "@/components/shared/Lantern";
 import { WaxSeal } from "@/components/shared/WaxSeal";
@@ -14,7 +15,8 @@ const ease = [0.22, 1, 0.36, 1] as const;
 /** A. Wedding introduction — the invitation card rising out of its envelope. */
 export function HeroInvitation() {
   const reduce = useReducedMotion();
-  const date = displayDate(wedding.event.date);
+  const { t, tList, locale } = useT();
+  const date = formatDate(wedding.event.date, locale);
 
   const item = (i: number) => ({
     initial: { opacity: 0, y: reduce ? 0 : 14, filter: reduce ? "none" : "blur(5px)" },
@@ -23,7 +25,7 @@ export function HeroInvitation() {
   });
 
   return (
-    <section id="invitation" className="relative isolate overflow-hidden pb-10 pt-24 sm:pt-28" aria-label="Wedding invitation">
+    <section id="invitation" className="relative isolate overflow-hidden pb-10 pt-24 sm:pt-28" aria-label={t("invitation.sectionLabel")}>
       <SceneBackdrop horizon={68} lanterns={false} />
       {/* fade the scene into the cream content below */}
       <div className="pointer-events-none absolute inset-x-0 bottom-0 h-40 bg-gradient-to-b from-transparent to-[var(--ea-background,#f7e6dc)]" />
@@ -62,10 +64,10 @@ export function HeroInvitation() {
           <CornerFlourish size={56} className="absolute right-2 top-2 rotate-90" />
 
           <motion.p {...item(0)} className="font-display text-[11px] uppercase tracking-invite text-cocoa sm:text-[13px]">
-            {wedding.copy.cordiallyInvited}
+            {t("invitation.cordiallyInvited")}
           </motion.p>
           <motion.p {...item(1)} className="mt-1 font-script text-[34px] text-gold-deep sm:text-[44px]">
-            {wedding.copy.weddingOf}
+            {t("invitation.weddingOf")}
           </motion.p>
 
           <motion.div {...item(2)} className="relative flex items-center justify-center">
@@ -83,7 +85,7 @@ export function HeroInvitation() {
           </motion.div>
 
           <motion.div {...item(4)} className="mt-3 space-y-0.5 font-display text-[16px] leading-snug text-cocoa sm:text-[18px]">
-            {wedding.copy.invitationMessage.map((line) => (
+            {tList("invitation.message").map((line) => (
               <p key={line}>{line}</p>
             ))}
           </motion.div>
