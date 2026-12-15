@@ -39,7 +39,9 @@ export const Envelope = forwardRef<HTMLDivElement, EnvelopeProps>(function Envel
       <div data-env-letter className="absolute inset-x-[6%] top-[5%] bottom-[8%] z-10 rounded-[4px] paper-texture shadow-[0_2px_10px_color-mix(in_srgb,var(--ea-primary-800,#785028)_20%,transparent)]">
         <div className="absolute inset-[5px] rounded-[2px] border border-line/50" />
         <div className="flex h-full flex-col items-center justify-start pt-[7%] text-center">
-          <p className="font-display text-[clamp(7px,1.6vw,10px)] uppercase tracking-invite text-cocoa-soft">{t("invitation.cordiallyInvited")}</p>
+          {t("invitation.cordiallyInvited") && (
+            <p className="font-display text-[clamp(7px,1.6vw,10px)] uppercase tracking-invite text-cocoa-soft">{t("invitation.cordiallyInvited")}</p>
+          )}
           <p className="mt-1 font-script text-[clamp(18px,4.4vw,30px)] text-gold-deep">{t("invitation.weddingOf")}</p>
           <p className="font-display text-[clamp(12px,3vw,20px)] font-semibold italic leading-tight text-cocoa">
             <span className="block">{groomFullName}</span>

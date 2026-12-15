@@ -142,12 +142,16 @@ export function LandingPage({ onOpened }: LandingPageProps) {
 
         {/* Title block */}
         <section data-title className="mt-[84px] flex flex-col items-center text-center text-white sm:mt-[88px]" aria-label={tr("invitation.sectionLabel")}>
-          <motion.p {...reveal(0)} className="font-display text-[11px] uppercase tracking-invite text-white/95 drop-shadow sm:text-sm">
-            {tr("invitation.cordiallyInvited")}
-          </motion.p>
-          <motion.div {...reveal(0.5)} className="mt-2 w-full">
-            <HeartDivider width={360} color="var(--ea-primary-100,#fbe6c0)" className="mx-auto" />
-          </motion.div>
+          {tr("invitation.cordiallyInvited") && (
+            <>
+              <motion.p {...reveal(0)} className="font-display text-[11px] uppercase tracking-invite text-white/95 drop-shadow sm:text-sm">
+                {tr("invitation.cordiallyInvited")}
+              </motion.p>
+              <motion.div {...reveal(0.5)} className="mt-2 w-full">
+                <HeartDivider width={360} color="var(--ea-primary-100,#fbe6c0)" className="mx-auto" />
+              </motion.div>
+            </>
+          )}
           <motion.p {...reveal(1)} className="mt-1 font-script text-[40px] leading-tight text-white drop-shadow-[0_2px_8px_color-mix(in_srgb,var(--ea-foreground-600,#6e3c28)_45%,transparent)] sm:text-[56px]">
             {tr("invitation.weddingOf")}
           </motion.p>

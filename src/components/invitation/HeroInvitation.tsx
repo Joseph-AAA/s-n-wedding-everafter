@@ -63,9 +63,11 @@ export function HeroInvitation() {
           <CornerFlourish size={56} className="absolute left-2 top-2" />
           <CornerFlourish size={56} className="absolute right-2 top-2 rotate-90" />
 
-          <motion.p {...item(0)} className="font-display text-[11px] uppercase tracking-invite text-cocoa sm:text-[13px]">
-            {t("invitation.cordiallyInvited")}
-          </motion.p>
+          {t("invitation.cordiallyInvited") && (
+            <motion.p {...item(0)} className="font-display text-[11px] uppercase tracking-invite text-cocoa sm:text-[13px]">
+              {t("invitation.cordiallyInvited")}
+            </motion.p>
+          )}
           <motion.p {...item(1)} className="mt-1 font-script text-[34px] text-gold-deep sm:text-[44px]">
             {t("invitation.weddingOf")}
           </motion.p>
