@@ -10,7 +10,8 @@ import { Reveal } from "@/components/shared/Reveal";
 /** B. Live countdown to the ceremony, computed in the venue's time zone. */
 export function Countdown() {
   const target = useMemo(
-    () => zonedTimeToUtc(wedding.event.date, wedding.event.ceremonyTime, wedding.event.timeZone),
+    // Until the ceremony time is confirmed, count down to the start of the wedding day.
+    () => zonedTimeToUtc(wedding.event.date, wedding.event.ceremonyTime || "00:00", wedding.event.timeZone),
     [],
   );
   // Rendered client-side only so server and client markup always match.

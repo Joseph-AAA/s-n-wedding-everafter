@@ -101,3 +101,8 @@ export function displayTime(time: string): string {
   const h12 = hh % 12 === 0 ? 12 : hh % 12;
   return `${h12}:${String(mm).padStart(2, "0")} ${suffix}`;
 }
+
+/** A configured "HH:mm" time for display, or a gentle placeholder while it is unconfirmed (empty). */
+export function timeOrPending(time: string, pending = "Time to be confirmed"): string {
+  return time ? displayTime(time) : pending;
+}

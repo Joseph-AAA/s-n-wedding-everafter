@@ -36,7 +36,7 @@ try {
   await page.evaluate(async () => {
     await document.fonts.ready;
     // Hide development overlays so they don't appear in the image.
-    document.querySelectorAll("nextjs-portal, [data-placeholder-notice]").forEach((el) => el.remove());
+    document.querySelectorAll("nextjs-portal, [data-placeholder-notice], [data-theme-switcher]").forEach((el) => el.remove());
   });
   await new Promise((r) => setTimeout(r, 1200)); // let the lantern glow settle
   mkdirSync(dirname(out), { recursive: true });

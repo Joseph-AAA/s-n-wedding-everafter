@@ -1,6 +1,6 @@
 # EverAfter Studio — Wedding Invitation (S & N)
 
-Digital invitation for **Mr. Saw Nyi Nyi Htoo & Ms. Naw Calista**.
+Digital invitation for **Mr. Saw Nyi Nyi Htoo & Ms. Naw Kelister**.
 Next.js 16 · React 19 · TypeScript · Tailwind CSS 4 · Framer Motion.
 
 ## Run
@@ -29,6 +29,7 @@ development only.
 | Photos | put files in `public/images/gallery/`, set `src` in `gallery` / `storyPhoto` |
 | Music | put a file in `public/audio/`, set `music.src` |
 | All copy | `copy` |
+| RSVP: deadline, contact numbers, max attendees, page text | `rsvp` (empty deadline/contacts stay hidden or show "shared soon") |
 
 The bundled `public/audio/placeholder-wedding-theme.wav` is a synthesized
 placeholder (`npm run generate:music`); replace it with the couple's song.
@@ -51,5 +52,9 @@ src/
   styles/globals.css   design tokens, keyframes, reduced-motion rules
 ```
 
-Not yet built (by design): Our Story, Gallery and RSVP pages (links show a
-"Coming Soon" page), RSVP backend, admin, auth, database.
+RSVP (`/rsvp`) is frontend-only: submissions go through the mock in
+`src/lib/rsvp/service.ts` (nothing is stored). Replace `rsvpService` with a
+Supabase implementation of the same `RsvpService` interface; the record shape
+is `RsvpRecord` in `src/types/rsvp.ts`.
+
+Not yet built (by design): RSVP backend, admin, auth, database.

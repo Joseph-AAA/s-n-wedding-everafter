@@ -35,11 +35,15 @@ export const wedding = {
     families: false,
     /** Milestone dates, stories and photos on /our-story. */
     story: false,
+    /** RSVP deadline (`rsvp.deadline`). */
+    rsvpDeadline: false,
+    /** Contact number(s) for guest questions (`rsvp.contacts`). */
+    contact: false,
   },
 
   couple: {
     groom: { title: "Mr.", name: "Saw Nyi Nyi Htoo" },
-    bride: { title: "Ms.", name: "Naw Calista" },
+    bride: { title: "Ms.", name: "Naw Kelister" },
     /** Wax-seal monogram. */
     monogram: { first: "S", second: "N" },
   },
@@ -47,10 +51,14 @@ export const wedding = {
   event: {
     /** Wedding date, ISO calendar date (YYYY-MM-DD) at the venue. Confirmed: 16 January 2027. */
     date: "2027-01-16",
-    /** PLACEHOLDER — ceremony start, 24h "HH:mm" local venue time. Drives the countdown. */
-    ceremonyTime: "10:00",
-    /** PLACEHOLDER — reception start, 24h "HH:mm" local venue time. */
-    receptionTime: "12:30",
+    /**
+     * NOT YET CONFIRMED — ceremony start, 24h "HH:mm" local venue time, e.g. "10:00".
+     * While empty, pages show "Time to be confirmed" and the countdown counts
+     * down to the start of the wedding day. Set it, then flip `confirmed.times`.
+     */
+    ceremonyTime: "" as string,
+    /** NOT YET CONFIRMED — reception start, 24h "HH:mm". Empty → "Time to be confirmed". */
+    receptionTime: "" as string,
     /**
      * IANA time zone of the venue (confirmed: Malaysia). The countdown is computed
      * against this zone, so guests anywhere in the world see the correct time.
@@ -154,7 +162,7 @@ export const wedding = {
     aboutBride: {
       heading: "About the Bride",
       /** PLACEHOLDER */
-      photo: { src: null, alt: "Portrait of Naw Calista", placeholder: "portrait" } satisfies WeddingPhoto as WeddingPhoto,
+      photo: { src: null, alt: "Portrait of Naw Kelister", placeholder: "portrait" } satisfies WeddingPhoto as WeddingPhoto,
       /** PLACEHOLDER */
       intro: "",
       /** PLACEHOLDER — hidden while empty. */
@@ -248,7 +256,7 @@ export const wedding = {
   /** The story preview photo. */
   storyPhoto: {
     src: null,
-    alt: "Saw Nyi Nyi Htoo and Naw Calista",
+    alt: "Saw Nyi Nyi Htoo and Naw Kelister",
     placeholder: "couple",
   } satisfies WeddingPhoto as WeddingPhoto,
 
@@ -276,6 +284,49 @@ export const wedding = {
     startOnOpen: true,
   },
 
+  /**
+   * The RSVP page (/rsvp). One response per household.
+   *
+   *  ⚠️  Only fill `deadline` and `contacts` with details the couple has
+   *      confirmed. While empty, the deadline card is hidden and the contact
+   *      card says contact details will be shared soon.
+   */
+  rsvp: {
+    /** Identifies this wedding's responses (future Supabase `wedding_id`). */
+    weddingId: "sn-wedding",
+    /**
+     * Most people one household response may include, the guest included.
+     * TEMPORARY DEFAULT — not a limit set by the couple; adjust when they decide.
+     */
+    maxAttendees: 6,
+    /** Longest "Message for the Couple", in characters. */
+    messageMaxLength: 300,
+    /** NOT YET CONFIRMED — last day to respond, "YYYY-MM-DD". Empty → no deadline card. */
+    deadline: "" as string,
+    /**
+     * NOT YET CONFIRMED — who guests may call with questions, e.g.
+     * { label: "Saw Nyi Nyi Htoo", phone: "+60 12-345 6789" }. Empty → "to be shared soon".
+     */
+    contacts: [] as { label: string; phone: string }[],
+    hero: {
+      title: "R.S.V.P.",
+      subtitle: "Kindly Respond",
+      message: "Your presence would make our celebration even more special.",
+    },
+    formHeading: "Confirm Your Attendance",
+    householdNote: "Please submit one RSVP per household.",
+    guestCountNote: "Please provide the correct number of guests attending.",
+    notes: [
+      "Please submit one RSVP per household.",
+      "Please provide the correct number of attendees.",
+      "Contact us if you need assistance.",
+    ],
+    contactHeading: "Have Questions?",
+    contactMessage: "Please contact us if you have any questions about your invitation or attendance.",
+    closingTitle: "Thank You!",
+    closingMessage: "We look forward to celebrating with you.",
+  },
+
   /** Routes for the pages that will be built later. */
   routes: {
     families: "/families",
@@ -292,12 +343,12 @@ export const wedding = {
      * custom domain, e.g. "https://sn-wedding.com".
      */
     url: "" as string,
-    shareTitle: "The Wedding of Saw Nyi Nyi Htoo & Naw Calista",
-    shareDescription: "You are cordially invited to celebrate the wedding of Saw Nyi Nyi Htoo and Naw Calista.",
+    shareTitle: "The Wedding of Saw Nyi Nyi Htoo & Naw Kelister",
+    shareDescription: "You are cordially invited to celebrate the wedding of Saw Nyi Nyi Htoo and Naw Kelister.",
     /** Regenerate with `npm run generate:og` (see scripts/generate-og-image.mjs). */
     ogImage: "/images/wedding-og.jpg",
     /** Bump after regenerating so WhatsApp / Facebook drop their cached copy. */
-    ogImageVersion: 1,
+    ogImageVersion: 2,
   },
 
   studio: {

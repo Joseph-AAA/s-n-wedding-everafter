@@ -12,7 +12,7 @@ import { ThemeSwitcher } from "@/theme-engine/client";
 export function FloatingThemeSwitcher() {
   const [open, setOpen] = useState(false);
   return (
-    <div className="fixed bottom-24 left-3 z-[60] font-display text-[14px] lg:bottom-20 lg:left-4">
+    <div data-theme-switcher className="fixed bottom-24 left-3 z-[60] font-display text-[14px] lg:bottom-20 lg:left-4">
       {open ? (
         <div className="glass-cream w-[260px] rounded-2xl border border-line/50 p-3 text-cocoa shadow-[0_10px_30px_rgba(60,40,30,.25)]">
           <div className="mb-2 flex items-center justify-between">

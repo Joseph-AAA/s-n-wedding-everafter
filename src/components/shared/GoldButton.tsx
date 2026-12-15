@@ -12,6 +12,9 @@ interface GoldButtonProps {
   children: ReactNode;
   className?: string;
   ariaLabel?: string;
+  /** Button only: "submit" inside a form (default "button"). */
+  type?: "button" | "submit";
+  disabled?: boolean;
 }
 
 const styles: Record<Variant, string> = {
@@ -22,7 +25,7 @@ const styles: Record<Variant, string> = {
 };
 
 /** Premium pill button with a passing light sheen on hover. */
-export function GoldButton({ href, onClick, external, variant = "solid", size = "md", children, className = "", ariaLabel }: GoldButtonProps) {
+export function GoldButton({ href, onClick, external, variant = "solid", size = "md", children, className = "", ariaLabel, type = "button", disabled }: GoldButtonProps) {
   const cls = `group relative inline-flex items-center justify-center gap-2 overflow-hidden rounded-full font-display font-semibold tracking-wide transition-all duration-300 hover:-translate-y-0.5 active:translate-y-0 ${
     size === "sm" ? "h-9 px-5 text-[15px]" : "h-11 px-7 text-[17px]"
   } ${styles[variant]} ${className}`;
@@ -45,7 +48,13 @@ export function GoldButton({ href, onClick, external, variant = "solid", size = 
       </Link>
     );
   return (
-    <button type="button" onClick={onClick} className={cls} aria-label={ariaLabel}>
+    <button
+      type={type}
+      onClick={onClick}
+      disabled={disabled}
+      className={`${cls} disabled:cursor-wait disabled:opacity-80 disabled:hover:translate-y-0`}
+      aria-label={ariaLabel}
+    >
       {inner}
     </button>
   );

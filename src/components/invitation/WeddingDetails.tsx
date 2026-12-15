@@ -1,5 +1,5 @@
 import { wedding } from "@/data/wedding";
-import { displayDate, displayTime } from "@/lib/date";
+import { displayDate, timeOrPending } from "@/lib/date";
 import { CalendarIcon, ClockIcon, GlassesIcon, PinIcon } from "@/components/shared/Icons";
 import { Reveal } from "@/components/shared/Reveal";
 import { SectionHeading } from "./SectionHeading";
@@ -9,8 +9,8 @@ export function WeddingDetails() {
   const date = displayDate(wedding.event.date);
   const items = [
     { Icon: CalendarIcon, title: `${date.weekday},`, sub: date.long, label: "Date" },
-    { Icon: ClockIcon, title: displayTime(wedding.event.ceremonyTime), sub: wedding.event.ceremonyLabel, label: "Ceremony" },
-    { Icon: GlassesIcon, title: displayTime(wedding.event.receptionTime), sub: wedding.event.receptionLabel, label: "Reception" },
+    { Icon: ClockIcon, title: timeOrPending(wedding.event.ceremonyTime), sub: wedding.event.ceremonyLabel, label: "Ceremony" },
+    { Icon: GlassesIcon, title: timeOrPending(wedding.event.receptionTime), sub: wedding.event.receptionLabel, label: "Reception" },
     { Icon: PinIcon, title: wedding.venue.name, sub: wedding.venue.addressLines.join(", "), label: "Venue" },
   ];
 

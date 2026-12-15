@@ -180,3 +180,65 @@ export const WavesIcon = ({ muted, ...p }: IconProps & { muted?: boolean }) => (
     )}
   </Base>
 );
+
+export const PhoneIcon = (p: IconProps) => (
+  <Base {...p}>
+    <path d="M6.6 3.8 9 3.5l1.6 4-1.9 1.3a10.5 10.5 0 0 0 6.5 6.5l1.3-1.9 4 1.6-.3 2.4a2 2 0 0 1-2.1 1.7C10.4 18.6 5.4 13.6 4.9 5.9a2 2 0 0 1 1.7-2.1Z" />
+  </Base>
+);
+
+export const GuestsIcon = (p: IconProps) => (
+  <Base {...p}>
+    <circle cx="9" cy="8" r="3" />
+    <path d="M3.5 19.5v-1.8A4.7 4.7 0 0 1 8.2 13h1.6a4.7 4.7 0 0 1 4.7 4.7v1.8" />
+    <circle cx="16.8" cy="8.8" r="2.3" />
+    <path d="M16.4 13.3h.9a3.7 3.7 0 0 1 3.7 3.7v1.6" />
+  </Base>
+);
+
+export const MessageIcon = (p: IconProps) => (
+  <Base {...p}>
+    <path d="M4 5.5h16a1 1 0 0 1 1 1V16a1 1 0 0 1-1 1h-9l-4.5 3.5V17H4a1 1 0 0 1-1-1V6.5a1 1 0 0 1 1-1Z" />
+    <path d="M8 11.3h.01M12 11.3h.01M16 11.3h.01" strokeWidth={2.2} />
+  </Base>
+);
+
+export const InfoIcon = (p: IconProps) => (
+  <Base {...p}>
+    <circle cx="12" cy="12" r="8.5" />
+    <path d="M12 11v5.2M12 7.8h.01" strokeWidth={1.6} />
+  </Base>
+);
+
+export const CheckIcon = (p: IconProps) => (
+  <Base {...p}>
+    <path d="m5 12.5 4.2 4.2L19 7" />
+  </Base>
+);
+
+export const CheckCircleIcon = (p: IconProps) => (
+  <Base {...p}>
+    <circle cx="12" cy="12" r="8.5" />
+    <path d="m8 12.3 2.8 2.8L16.2 9.6" />
+  </Base>
+);
+
+export const XCircleIcon = (p: IconProps) => (
+  <Base {...p}>
+    <circle cx="12" cy="12" r="8.5" />
+    <path d="m9 9 6 6M15 9l-6 6" />
+  </Base>
+);
+
+export const SendIcon = (p: IconProps) => (
+  <Base {...p}>
+    <path d="M20.5 3.5 3.5 10.6l6.6 2.8 2.8 6.6 7.6-16.5ZM10.1 13.4l4.6-4.6" />
+  </Base>
+);
+
+export const AlertIcon = (p: IconProps) => (
+  <Base {...p}>
+    <path d="M10.4 4.4 2.9 17.6A1.9 1.9 0 0 0 4.5 20.5h15a1.9 1.9 0 0 0 1.6-2.9L13.6 4.4a1.9 1.9 0 0 0-3.2 0Z" />
+    <path d="M12 9.5v4.6M12 17h.01" strokeWidth={1.6} />
+  </Base>
+);
