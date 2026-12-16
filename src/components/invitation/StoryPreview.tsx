@@ -7,9 +7,11 @@ import { Reveal } from "@/components/shared/Reveal";
 import { GoldButton } from "@/components/shared/GoldButton";
 import { ArrowRightIcon } from "@/components/shared/Icons";
 import { FloralSpray } from "@/components/shared/Blossoms";
+import { usePagePhoto } from "@/components/shared/PagePhotos";
 
 /** D. Our story teaser: soft-edged couple photo with a short excerpt. */
 export function StoryPreview() {
+  const couplePhoto = usePagePhoto("couple", wedding.storyPhoto);
   const { t } = useT();
   return (
     <section id="story" aria-labelledby="story-heading" className="relative mt-14 scroll-mt-24 overflow-hidden">
@@ -17,7 +19,7 @@ export function StoryPreview() {
       <div className="relative mx-auto grid max-w-6xl items-center gap-6 px-4 md:grid-cols-[1.1fr_1fr] md:gap-10">
         <Reveal className="relative">
           <PhotoFrame
-            photo={wedding.storyPhoto}
+            photo={couplePhoto}
             sizes="(max-width: 768px) 100vw, 50vw"
             className="aspect-[16/10] w-full"
             style={{

@@ -10,6 +10,8 @@ import { PhotoFrame } from "@/components/shared/PhotoFrame";
 import { FloralSpray } from "@/components/shared/Blossoms";
 import { HeartDivider, Laurel } from "@/components/shared/Ornaments";
 import { FamilyIcon, HeartIcon, HomeIcon, RingIcon } from "@/components/shared/Icons";
+import { usePagePhoto } from "@/components/shared/PagePhotos";
+import type { PageSlotId } from "@/lib/photos/pageSlots";
 
 /*
  * The Our Story page sections. Wording is translated (story.*); the couple's
@@ -110,7 +112,7 @@ export function StoryTimeline() {
                 delay={0.2}
                 className={`col-start-2 mt-6 md:row-start-1 md:mt-0 ${photoLeft ? "md:col-start-1" : "md:col-start-3"}`}
               >
-                <Polaroid photo={m.photo} tilt={photoLeft ? -2.5 : 2.5} flowersLeft={photoLeft} />
+                <Polaroid photo={m.photo} slot={`story-${m.id}` as PageSlotId} tilt={photoLeft ? -2.5 : 2.5} flowersLeft={photoLeft} />
               </Reveal>
             </li>
           );
@@ -134,7 +136,8 @@ function Marker({ Icon, delay }: { Icon: IconType; delay: number }) {
 }
 
 /** Polaroid-style print with washi tape and a blossom spray on one corner. */
-function Polaroid({ photo, tilt, flowersLeft }: { photo: WeddingPhoto; tilt: number; flowersLeft: boolean }) {
+function Polaroid({ photo: placeholder, slot, tilt, flowersLeft }: { photo: WeddingPhoto; slot: PageSlotId; tilt: number; flowersLeft: boolean }) {
+  const photo = usePagePhoto(slot, placeholder);
   return (
     <div className={`relative mx-auto w-full max-w-[400px] md:max-w-[420px] md:px-4 ${flowersLeft ? "md:mr-0" : "md:ml-0"}`}>
       <div

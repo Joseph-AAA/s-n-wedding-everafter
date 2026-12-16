@@ -1,4 +1,6 @@
 import type { DuplicateCheckResult, RsvpRecord, RsvpSubmission } from "@/types/rsvp";
+import { isSupabaseConfigured } from "@/lib/supabase/env";
+import { checkRsvpDuplicate, submitRsvp } from "./actions";
 
 /**
  * Everything the RSVP form needs from a backend. The UI only talks to this
@@ -44,5 +46,14 @@ function createMockRsvpService(): RsvpService {
   };
 }
 
-// Later: export const rsvpService: RsvpService = createSupabaseRsvpService(client);
-export const rsvpService: RsvpService = createMockRsvpService();
+/** Real storage: Server Actions that save to the Supabase `rsvps` table. */
+function createSupabaseRsvpService(): RsvpService {
+  return {
+    isMock: false,
+    checkDuplicate: (weddingId, phoneNumber) => checkRsvpDuplicate(weddingId, phoneNumber),
+    submit: (submission) => submitRsvp(submission),
+  };
+}
+
+/** Supabase once it is configured (see src/lib/supabase/env.ts); the mock until then. */
+export const rsvpService: RsvpService = isSupabaseConfigured ? createSupabaseRsvpService() : createMockRsvpService();

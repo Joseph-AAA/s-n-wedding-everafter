@@ -9,6 +9,7 @@ import { HeartDivider, Laurel } from "@/components/shared/Ornaments";
 import { BookIcon, FamilyIcon, HomeIcon, UserIcon } from "@/components/shared/Icons";
 import { useT } from "@/i18n/useLanguage";
 import { localize } from "@/i18n/translate";
+import { usePagePhoto } from "@/components/shared/PagePhotos";
 
 /*
  * The Our Families page sections. Wording is translated (families.*); the
@@ -161,9 +162,11 @@ function MeadowArt() {
 
 export function AboutCouple() {
   const { t, locale } = useT();
+  const groomPhoto = usePagePhoto("groom-portrait", fp.aboutGroom.photo);
+  const bridePhoto = usePagePhoto("bride-portrait", fp.aboutBride.photo);
   const people = [
-    { key: "groom", heading: t("families.aboutGroom"), photo: fp.aboutGroom.photo, intro: localize(fp.aboutGroom.intro, locale), location: localize(fp.aboutGroom.location, locale), name: `${wedding.couple.groom.title} ${wedding.couple.groom.name}` },
-    { key: "bride", heading: t("families.aboutBride"), photo: fp.aboutBride.photo, intro: localize(fp.aboutBride.intro, locale), location: localize(fp.aboutBride.location, locale), name: `${wedding.couple.bride.title} ${wedding.couple.bride.name}` },
+    { key: "groom", heading: t("families.aboutGroom"), photo: groomPhoto, intro: localize(fp.aboutGroom.intro, locale), location: localize(fp.aboutGroom.location, locale), name: `${wedding.couple.groom.title} ${wedding.couple.groom.name}` },
+    { key: "bride", heading: t("families.aboutBride"), photo: bridePhoto, intro: localize(fp.aboutBride.intro, locale), location: localize(fp.aboutBride.location, locale), name: `${wedding.couple.bride.title} ${wedding.couple.bride.name}` },
   ];
   return (
     <section aria-label={t("families.aboutLabel")} className="relative px-4 pt-6 sm:px-6">

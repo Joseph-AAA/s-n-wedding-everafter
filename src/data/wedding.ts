@@ -29,6 +29,8 @@ export interface WeddingPhoto {
   alt: string;
   /** Illustration shown while `src` is null. */
   placeholder: PhotoPlaceholder;
+  /** Which part stays visible when cropped (CSS object-position), e.g. "50% 30%". Default: centre. */
+  position?: string;
 }
 
 export const wedding = {

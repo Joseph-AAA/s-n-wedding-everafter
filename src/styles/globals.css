@@ -212,3 +212,32 @@ html[data-ea-i18n-pending] body {
     transition-duration: 0.001ms !important;
   }
 }
+
+/* ── Couple dashboard ───────────────────────────────────────────────────── */
+@layer components {
+  .dash-input {
+    @apply block w-full rounded-xl border border-line/35 bg-white px-3.5 py-2.5 text-[15px] text-cocoa outline-none transition focus:border-gold-deep focus:ring-2 focus:ring-gold/30;
+  }
+  /* Native select with room for a custom arrow on the right. */
+  .dash-select {
+    @apply cursor-pointer appearance-none bg-no-repeat pr-10;
+    background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='12' height='8' viewBox='0 0 12 8' fill='none' stroke='%236e4a3a' stroke-width='1.6' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M1 1.5l5 5 5-5'/%3E%3C/svg%3E");
+    background-position: right 0.9rem center;
+    background-size: 12px 8px;
+  }
+  .dash-btn {
+    @apply inline-flex items-center justify-center gap-1.5 rounded-full px-4 py-2 text-sm font-medium transition disabled:cursor-not-allowed disabled:opacity-50;
+  }
+  .dash-btn-primary {
+    @apply bg-cocoa text-ivory hover:bg-cocoa/90;
+  }
+  .dash-btn-ghost {
+    @apply text-cocoa-soft hover:bg-gold-light/40 hover:text-cocoa;
+  }
+  .dash-btn-outline {
+    @apply border border-line/40 bg-white text-cocoa hover:border-gold-deep;
+  }
+  .dash-card {
+    @apply rounded-2xl border border-line/25 bg-ivory/90 shadow-[0_12px_32px_-22px_rgba(74,46,34,.5)];
+  }
+}

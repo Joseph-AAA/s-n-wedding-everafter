@@ -4,6 +4,7 @@ import { useCallback, useEffect, useRef, useState } from "react";
 import { motion } from "framer-motion";
 import { wedding } from "@/data/wedding";
 import { PhotoFrame } from "@/components/shared/PhotoFrame";
+import { useGalleryPhotos } from "@/components/gallery/GalleryPhotos";
 import { GoldButton } from "@/components/shared/GoldButton";
 import { ArrowRightIcon, ChevronLeftIcon, ChevronRightIcon } from "@/components/shared/Icons";
 import { Reveal } from "@/components/shared/Reveal";
@@ -13,6 +14,11 @@ import { useT } from "@/i18n/useLanguage";
 /** E. Gallery preview — a snap-scrolling strip of photo cards with arrows. */
 export function GalleryPreview() {
   const { t } = useT();
+  const uploaded = useGalleryPhotos().filter((p) => p.src && p.published);
+  // The couple's first photos once uploaded; the illustrated placeholders until then.
+  const strip = uploaded.length > 0
+    ? uploaded.slice(0, 8).map((p) => ({ src: p.src, alt: p.alt, placeholder: p.placeholder, position: p.position }))
+    : wedding.gallery;
   const trackRef = useRef<HTMLDivElement>(null);
   const [canPrev, setCanPrev] = useState(false);
   const [canNext, setCanNext] = useState(true);
@@ -61,7 +67,7 @@ export function GalleryPreview() {
           aria-label={t("previews.galleryRegion")}
           tabIndex={0}
         >
-          {wedding.gallery.map((photo, i) => (
+          {strip.map((photo, i) => (
             <motion.figure
               key={i}
               data-card

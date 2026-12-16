@@ -1,6 +1,7 @@
 "use client";
 
 import { createContext, useCallback, useContext, useEffect, useMemo, useRef, useState } from "react";
+import { usePathname } from "next/navigation";
 import { wedding } from "@/data/wedding";
 
 /**
@@ -11,7 +12,10 @@ import { wedding } from "@/data/wedding";
  *   the visitor interacts, so we try to play on load and, if blocked, start
  *   on the first tap / click / key press anywhere on the page.
  * - The guest's on/off choice is remembered for the browser session.
+ * - Silent in the couple's dashboard (/dashboard).
  */
+
+const isDashboard = (path: string | null) => path === "/dashboard" || Boolean(path?.startsWith("/dashboard/"));
 
 const STORAGE_KEY = "everafter:music";
 const GESTURES = ["pointerdown", "touchend", "keydown", "click"] as const;
@@ -104,7 +108,7 @@ export function MusicProvider({ children }: { children: React.ReactNode }) {
     const saved = sessionStorage.getItem(STORAGE_KEY);
     const wantOn = saved ? saved === "on" : wedding.music.defaultOn;
     setIsOn(wantOn);
-    if (!wantOn) return;
+    if (!wantOn || isDashboard(window.location.pathname)) return;
 
     let done = false;
     const cleanup = () => GESTURES.forEach((g) => window.removeEventListener(g, onGesture, true));
@@ -127,6 +131,12 @@ export function MusicProvider({ children }: { children: React.ReactNode }) {
     });
     return cleanup;
   }, [attemptPlay]);
+
+  // Entering the dashboard silences the invitation's music.
+  const pathname = usePathname();
+  useEffect(() => {
+    if (isDashboard(pathname)) audioRef.current?.pause();
+  }, [pathname]);
 
   // Pause when the tab is hidden; resume when visible again if it was playing.
   useEffect(() => {

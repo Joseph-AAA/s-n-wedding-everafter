@@ -6,6 +6,7 @@ import { AnimatePresence, motion, useReducedMotion } from "framer-motion";
 import { galleryCategories, publishedPhotos, realPhotoCount, type GalleryCategoryId, type GalleryPhoto } from "@/data/gallery";
 import type { WeddingPhoto } from "@/data/wedding";
 import { PhotoFrame } from "@/components/shared/PhotoFrame";
+import { useGalleryPhotos } from "./GalleryPhotos";
 import { Reveal } from "@/components/shared/Reveal";
 import { FloralSpray } from "@/components/shared/Blossoms";
 import { SectionHeading } from "@/components/invitation/SectionHeading";
@@ -44,7 +45,7 @@ const tabIds: Selected[] = ["all", ...galleryCategories.map(({ id }) => id)];
 const fallbackRatios = [4 / 5, 4 / 3, 1, 3 / 4, 4 / 3];
 /** Width ÷ height. */
 const ratioOf = (p: GalleryPhoto, i: number) => (p.width && p.height ? p.width / p.height : fallbackRatios[i % fallbackRatios.length]);
-const asFrame = (p: GalleryPhoto): WeddingPhoto => ({ src: p.src, alt: p.alt, placeholder: p.placeholder });
+const asFrame = (p: GalleryPhoto): WeddingPhoto => ({ src: p.src, alt: p.alt, placeholder: p.placeholder, position: p.position });
 
 /**
  * Category tabs, category cards, the filtered masonry grid and the lightbox.
@@ -55,7 +56,8 @@ export function GalleryExplorer() {
   const labelOf = (id: Selected) => (id === "all" ? t("gallery.allPhotos") : t(`gallery.categories.${id}.label`));
   const [selected, setSelected] = useState<Selected>("all");
   const [openIndex, setOpenIndex] = useState<number | null>(null);
-  const photos = useMemo(() => publishedPhotos(selected), [selected]);
+  const allPhotos = useGalleryPhotos();
+  const photos = useMemo(() => publishedPhotos(allPhotos, selected), [allPhotos, selected]);
   const gridRef = useRef<HTMLElement>(null);
 
   const pickFromCard = useCallback((id: GalleryCategoryId) => {
@@ -167,9 +169,10 @@ function CategoryCard({ category, active, onPick }: { category: (typeof galleryC
   const { t } = useT();
   const label = t(`gallery.categories.${category.id}.label`);
   const Icon = cardIcons[category.id];
-  const photos = publishedPhotos(category.id);
+  const allPhotos = useGalleryPhotos();
+  const photos = publishedPhotos(allPhotos, category.id);
   const cover = photos[0];
-  const count = realPhotoCount(category.id);
+  const count = realPhotoCount(allPhotos, category.id);
   const empty = photos.length === 0;
 
   return (
@@ -184,7 +187,7 @@ function CategoryCard({ category, active, onPick }: { category: (typeof galleryC
       }`}
     >
       {cover ? (
-        <PhotoFrame photo={asFrame(cover)} sizes="(max-width: 768px) 100vw, 50vw" className="aspect-[2/1] w-full rounded-[16px]" />
+        <PhotoFrame photo={asFrame(cover)} priority sizes="(max-width: 768px) 100vw, 50vw" className="aspect-[2/1] w-full rounded-[16px]" />
       ) : (
         <div className="relative flex aspect-[2/1] w-full items-center justify-center rounded-[16px] bg-[linear-gradient(160deg,#fbf3ee,var(--ea-background,#f3e3dc))]" aria-hidden="true">
           <span className="flex h-20 w-20 items-center justify-center rounded-full border border-line/40 bg-white/80 text-gold-deep shadow-[0_6px_18px_color-mix(in_srgb,var(--ea-primary-600,#a97c3c)_18%,transparent)]">

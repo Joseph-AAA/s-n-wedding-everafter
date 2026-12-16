@@ -2,7 +2,12 @@ import type { PhotoPlaceholder } from "./wedding";
 
 /**
  * ─────────────────────────────────────────────────────────────────────────────
- *  GALLERY DATA — the single source for the /gallery page.
+ *  GALLERY DATA — placeholder photos and helpers for the /gallery page.
+ *
+ *  Real photos are uploaded by the couple in the dashboard (/dashboard/photos)
+ *  and loaded from Supabase by src/lib/photos/data.ts. The placeholders below
+ *  are shown only until the first photo is uploaded (or while Supabase is not
+ *  configured).
  * ─────────────────────────────────────────────────────────────────────────────
  *
  *  Each photo maps 1:1 onto a future database row, e.g. a Supabase table:
@@ -49,6 +54,8 @@ export interface GalleryPhoto {
   height?: number;
   /** Illustration used while `src` is null. */
   placeholder: PhotoPlaceholder;
+  /** Which part stays visible when cropped (CSS object-position), set in the dashboard. */
+  position?: string;
 }
 
 export const galleryCategories: GalleryCategory[] = [
@@ -73,13 +80,16 @@ export const galleryPhotos: GalleryPhoto[] = [
 ];
 
 /** Published photos in display order, optionally limited to one category. */
-export function publishedPhotos(category?: GalleryCategoryId | "all"): GalleryPhoto[] {
-  return galleryPhotos
+export function publishedPhotos(photos: GalleryPhoto[], category?: GalleryCategoryId | "all"): GalleryPhoto[] {
+  return photos
     .filter((p) => p.published && (!category || category === "all" || p.category === category))
     .sort((a, b) => a.order - b.order);
 }
 
 /** Real (non-placeholder) published photos in a category — used for counts. */
-export function realPhotoCount(category: GalleryCategoryId): number {
-  return publishedPhotos(category).filter((p) => p.src).length;
+export function realPhotoCount(photos: GalleryPhoto[], category: GalleryCategoryId): number {
+  return publishedPhotos(photos, category).filter((p) => p.src).length;
 }
+
+export const galleryCategoryIds = galleryCategories.map((c) => c.id);
+export const isGalleryCategory = (v: unknown): v is GalleryCategoryId => galleryCategoryIds.includes(v as GalleryCategoryId);

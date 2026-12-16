@@ -8,11 +8,13 @@ import { FloralSpray } from "@/components/shared/Blossoms";
 import { CornerFlourish, HeartDivider } from "@/components/shared/Ornaments";
 import { HeartIcon } from "@/components/shared/Icons";
 import { useT } from "@/i18n/useLanguage";
+import { usePagePhoto } from "@/components/shared/PagePhotos";
 
 const ease = [0.22, 1, 0.36, 1] as const;
 
 /** RSVP hero — the couple photo beside a paper card with "R.S.V.P. · Kindly Respond". */
 export function RsvpHero() {
+  const couplePhoto = usePagePhoto("couple", wedding.storyPhoto);
   const reduce = useReducedMotion();
   const { t } = useT();
   const title = t("rsvp.title");
@@ -67,7 +69,7 @@ export function RsvpHero() {
         {/* Couple photo */}
         <motion.div {...rise(0.3, 30)} className="relative md:order-1">
           <div className="relative rounded-[18px] border border-line/60 bg-white/40 p-1.5 shadow-[0_18px_40px_-14px_color-mix(in_srgb,var(--ea-foreground,#6e4628)_45%,transparent)]">
-            <PhotoFrame photo={wedding.storyPhoto} priority sizes="(max-width: 768px) 100vw, 50vw" className="aspect-[4/3] w-full rounded-[13px]" />
+            <PhotoFrame photo={couplePhoto} priority sizes="(max-width: 768px) 100vw, 50vw" className="aspect-[4/3] w-full rounded-[13px]" />
           </div>
           <FloralSpray width={220} className="pointer-events-none absolute -bottom-10 -left-8 h-auto w-[150px] animate-sway [animation-delay:-3s] sm:w-[210px]" />
         </motion.div>

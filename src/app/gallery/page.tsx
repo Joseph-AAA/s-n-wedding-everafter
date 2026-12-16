@@ -7,6 +7,11 @@ import { GalleryHero } from "@/components/gallery/GalleryHero";
 import { GalleryExplorer } from "@/components/gallery/GalleryExplorer";
 import { GalleryClosing } from "@/components/gallery/GalleryClosing";
 import { translate } from "@/i18n/translate";
+import { GalleryPhotosProvider } from "@/components/gallery/GalleryPhotos";
+import { getGalleryPhotos } from "@/lib/photos/data";
+
+// Rebuilt at most hourly, and at once whenever the couple changes photos.
+export const revalidate = 3600;
 
 export const metadata: Metadata = {
   // Server-rendered before the guest's language is known: English.
@@ -17,10 +22,11 @@ export const metadata: Metadata = {
 
 /**
  * /gallery — category cards, tabs, a filtered masonry grid and a lightbox.
- * Photos come from src/data/gallery.ts. Shares the invitation's navigation,
+ * Photos are the couple's uploads (src/lib/photos/data.ts). Shares the invitation's navigation,
  * music, petals and footer.
  */
-export default function GalleryPage() {
+export default async function GalleryPage() {
+  const photos = await getGalleryPhotos(wedding.rsvp.weddingId);
   return (
     <div
       className="relative min-h-screen overflow-x-clip"
@@ -33,7 +39,9 @@ export default function GalleryPage() {
       <TopNav page="gallery" />
       <main>
         <GalleryHero />
-        <GalleryExplorer />
+        <GalleryPhotosProvider photos={photos}>
+          <GalleryExplorer />
+        </GalleryPhotosProvider>
         <GalleryClosing />
       </main>
       <Footer />

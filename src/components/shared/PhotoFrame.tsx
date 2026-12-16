@@ -25,7 +25,7 @@ export function PhotoFrame({
   return (
     <div className={`relative overflow-hidden ${className}`} style={style}>
       {photo.src ? (
-        <Image src={photo.src} alt={photo.alt} fill sizes={sizes} priority={priority} className="object-cover" />
+        <Image src={photo.src} alt={photo.alt} fill sizes={sizes} priority={priority} className="object-cover" style={photo.position ? { objectPosition: photo.position } : undefined} />
       ) : (
         <PlaceholderArt kind={photo.placeholder} label={photo.alt} />
       )}

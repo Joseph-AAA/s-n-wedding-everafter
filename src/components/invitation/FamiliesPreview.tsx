@@ -7,6 +7,7 @@ import { Reveal } from "@/components/shared/Reveal";
 import { GoldButton } from "@/components/shared/GoldButton";
 import { ArrowRightIcon } from "@/components/shared/Icons";
 import { FloralSpray } from "@/components/shared/Blossoms";
+import { usePagePhoto } from "@/components/shared/PagePhotos";
 
 /**
  * Our Families teaser — mirrors the Our Story preview's layout, spacing and
@@ -14,6 +15,7 @@ import { FloralSpray } from "@/components/shared/Blossoms";
  * supplied in `wedding.familiesPhoto`. No family details are shown here.
  */
 export function FamiliesPreview() {
+  const familiesPhoto = usePagePhoto("families", wedding.familiesPhoto);
   const { t } = useT();
   return (
     <section id="families" aria-labelledby="families-heading" className="relative mt-14 scroll-mt-24 overflow-hidden">
@@ -21,7 +23,7 @@ export function FamiliesPreview() {
       <div className="relative mx-auto grid max-w-6xl items-center gap-6 px-4 md:grid-cols-[1.1fr_1fr] md:gap-10">
         <Reveal className="relative">
           <PhotoFrame
-            photo={wedding.familiesPhoto}
+            photo={familiesPhoto}
             sizes="(max-width: 768px) 100vw, 50vw"
             className="aspect-[16/10] w-full"
             style={{

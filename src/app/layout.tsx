@@ -14,6 +14,8 @@ import { FloatingThemeSwitcher } from "@/components/theme/FloatingThemeSwitcher"
 import { siteLanguages } from "@/i18n/config";
 import { LanguageHead } from "@/i18n/LanguageHead";
 import { LanguageProvider } from "@/i18n/LanguageProvider";
+import { PagePhotosProvider } from "@/components/shared/PagePhotos";
+import { getPagePhotos } from "@/lib/photos/data";
 
 // Fonts are self-hosted by next/font at build time (no runtime requests to Google).
 const cormorant = Cormorant_Garamond({
@@ -69,7 +71,9 @@ export const viewport: Viewport = {
   initialScale: 1,
 };
 
-export default function RootLayout({ children }: { children: React.ReactNode }) {
+export default async function RootLayout({ children }: { children: React.ReactNode }) {
+  // The couple's photos for fixed spots (couple photo, portraits, story). Cached; refreshed from the dashboard.
+  const pagePhotos = await getPagePhotos(wedding.rsvp.weddingId);
   return (
     // suppressHydrationWarning: the theme and language boot scripts may set
     // CSS variables and lang on <html> before React hydrates (only <html>'s own attributes).
@@ -88,7 +92,9 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
         <ThemeProvider siteId={siteTheme.siteId} presets={themePresets} published={siteTheme} allowPreference={allowThemePreference}>
           <LanguageProvider config={siteLanguages}>
             <SvgDefs />
-            <MusicProvider>{children}</MusicProvider>
+            <PagePhotosProvider photos={pagePhotos}>
+              <MusicProvider>{children}</MusicProvider>
+            </PagePhotosProvider>
             <PlaceholderNotice />
             {showFloatingThemeSwitcher && <FloatingThemeSwitcher />}
           </LanguageProvider>

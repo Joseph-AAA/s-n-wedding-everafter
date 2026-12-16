@@ -7,11 +7,13 @@ import { PhotoFrame } from "@/components/shared/PhotoFrame";
 import { FloralSpray } from "@/components/shared/Blossoms";
 import { CornerFlourish, HeartDivider } from "@/components/shared/Ornaments";
 import { useT } from "@/i18n/useLanguage";
+import { usePagePhoto } from "@/components/shared/PagePhotos";
 
 const ease = [0.22, 1, 0.36, 1] as const;
 
 /** A. Our Gallery hero — couple photo and title card over the shared garden scene. */
 export function GalleryHero() {
+  const couplePhoto = usePagePhoto("couple", wedding.storyPhoto);
   const reduce = useReducedMotion();
   const { t, tList } = useT();
 
@@ -57,7 +59,7 @@ export function GalleryHero() {
         <motion.div {...rise(0.3, 30)} className="relative md:order-1">
           <div className="relative rounded-[18px] border border-line/60 bg-white/40 p-1.5 shadow-[0_18px_40px_-14px_color-mix(in_srgb,var(--ea-foreground,#6e4628)_45%,transparent)]">
             <PhotoFrame
-              photo={wedding.storyPhoto}
+              photo={couplePhoto}
               priority
               sizes="(max-width: 768px) 100vw, 50vw"
               className="aspect-[4/3] w-full rounded-[13px]"

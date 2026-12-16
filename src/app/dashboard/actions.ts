@@ -1,0 +1,238 @@
+"use server";
+
+import { revalidatePath, revalidateTag } from "next/cache";
+import { redirect } from "next/navigation";
+import { isGalleryCategory, type GalleryCategoryId } from "@/data/gallery";
+import { getMember, requireMember } from "@/lib/dashboard/auth";
+import { photosTag } from "@/lib/photos/data";
+import { isPageSlot, type PageSlotId } from "@/lib/photos/pageSlots";
+import { createAdminClient } from "@/lib/supabase/admin";
+import { PHOTO_BUCKET } from "@/lib/supabase/env";
+import { createSessionClient } from "@/lib/supabase/server";
+
+/*
+ * Dashboard Server Actions. Each one checks the caller with requireMember()
+ * first and only touches rows of the caller's own wedding.
+ */
+
+// ── Login ────────────────────────────────────────────────────────────────────
+
+export interface LoginState {
+  error: string | null;
+}
+
+export async function signIn(_prev: LoginState, formData: FormData): Promise<LoginState> {
+  const email = String(formData.get("email") ?? "").trim().toLowerCase();
+  const password = String(formData.get("password") ?? "");
+  if (!email || !password) return { error: "Please enter your email and password." };
+
+  const supabase = await createSessionClient();
+  const { error } = await supabase.auth.signInWithPassword({ email, password });
+  if (error) return { error: "That email and password don't match. Please try again." };
+
+  if (!(await getMember())) {
+    await supabase.auth.signOut();
+    return { error: "This account doesn't have access to this wedding's dashboard." };
+  }
+  redirect("/dashboard/guests");
+}
+
+export async function signOut() {
+  const supabase = await createSessionClient();
+  await supabase.auth.signOut();
+  redirect("/dashboard/login");
+}
+
+// ── Guests ───────────────────────────────────────────────────────────────────
+
+/** Removes one response (e.g. a test entry or a household that asked to be removed). */
+export async function deleteRsvp(id: string) {
+  const member = await requireMember();
+  const { error } = await createAdminClient().from("rsvps").delete().eq("id", id).eq("wedding_id", member.siteId);
+  if (error) throw new Error("Could not remove the response");
+  revalidatePath("/dashboard/guests");
+}
+
+// ── Photos ───────────────────────────────────────────────────────────────────
+
+const MAX_BATCH = 30;
+const EXTENSIONS: Record<string, string> = { "image/jpeg": "jpg", "image/png": "png", "image/webp": "webp" };
+
+function refreshPhotos(siteId: string) {
+  // Guests see the change on their next visit; the dashboard right away.
+  revalidateTag(photosTag(siteId), { expire: 0 });
+  revalidatePath("/", "layout");
+  revalidatePath("/dashboard/photos");
+}
+
+export interface UploadTicket {
+  path: string;
+  token: string;
+}
+
+/**
+ * Step 1 of an upload: one-time upload links, one per file. The browser
+ * then sends each file straight to Supabase Storage (so large photos never
+ * pass through the website's server), and calls savePhotos.
+ */
+export async function createPhotoUploads(types: string[]): Promise<UploadTicket[]> {
+  const member = await requireMember();
+  if (!Array.isArray(types) || types.length === 0 || types.length > MAX_BATCH) throw new Error("Choose up to 30 photos at a time");
+  const storage = createAdminClient().storage.from(PHOTO_BUCKET);
+  return Promise.all(
+    types.map(async (type) => {
+      const ext = EXTENSIONS[type];
+      if (!ext) throw new Error("Only JPEG, PNG and WebP photos are supported");
+      const path = `${member.siteId}/${crypto.randomUUID()}.${ext}`;
+      const { data, error } = await storage.createSignedUploadUrl(path);
+      if (error || !data) throw new Error("Could not prepare the upload");
+      return { path: data.path, token: data.token };
+    }),
+  );
+}
+
+export interface UploadedPhoto {
+  path: string;
+  category: GalleryCategoryId;
+  width: number;
+  height: number;
+}
+
+/** Step 2 of an upload: records the uploaded files as gallery photos (added at the end). */
+export async function savePhotos(items: UploadedPhoto[]) {
+  const member = await requireMember();
+  if (!Array.isArray(items) || items.length === 0 || items.length > MAX_BATCH) throw new Error("Nothing to save");
+  for (const it of items) {
+    if (typeof it.path !== "string" || !it.path.startsWith(`${member.siteId}/`) || it.path.includes("..")) throw new Error("Invalid photo");
+    if (!isGalleryCategory(it.category)) throw new Error("Invalid category");
+  }
+  const db = createAdminClient();
+  const { data: last } = await db
+    .from("photos")
+    .select("display_order")
+    .eq("site_id", member.siteId)
+    .order("display_order", { ascending: false })
+    .limit(1)
+    .maybeSingle();
+  const start = (last?.display_order ?? 0) + 1;
+  const size = (n: unknown) => (Number.isInteger(n) && (n as number) > 0 && (n as number) < 20000 ? (n as number) : null);
+
+  const { error } = await db.from("photos").insert(
+    items.map((it, i) => ({
+      site_id: member.siteId,
+      storage_path: it.path,
+      category: it.category,
+      display_order: start + i,
+      width: size(it.width),
+      height: size(it.height),
+    })),
+  );
+  if (error) throw new Error("Could not save the photos");
+  refreshPhotos(member.siteId);
+}
+
+export interface PhotoChanges {
+  category?: GalleryCategoryId;
+  published?: boolean;
+  alt?: string;
+  /** Focus point in percent (0–100), see supabase/migrations/0003. */
+  focusX?: number;
+  focusY?: number;
+}
+
+export async function updatePhoto(id: string, changes: PhotoChanges) {
+  const member = await requireMember();
+  const patch: Record<string, unknown> = {};
+  if (changes.category !== undefined) {
+    if (!isGalleryCategory(changes.category)) throw new Error("Invalid category");
+    patch.category = changes.category;
+  }
+  if (changes.published !== undefined) patch.published = Boolean(changes.published);
+  if (changes.alt !== undefined) patch.alt = String(changes.alt).trim().slice(0, 200);
+  for (const [key, column] of [["focusX", "focus_x"], ["focusY", "focus_y"]] as const) {
+    const v = changes[key];
+    if (v === undefined) continue;
+    if (typeof v !== "number" || !Number.isFinite(v) || v < 0 || v > 100) throw new Error("Invalid position");
+    patch[column] = Math.round(v * 10) / 10;
+  }
+  if (Object.keys(patch).length === 0) return;
+
+  const { error } = await createAdminClient().from("photos").update(patch).eq("id", id).eq("site_id", member.siteId);
+  if (error) throw new Error("Could not update the photo");
+  refreshPhotos(member.siteId);
+}
+
+/** Saves a new gallery order: `orderedIds` lists every photo of the wedding, first to last. */
+export async function reorderPhotos(orderedIds: string[]) {
+  const member = await requireMember();
+  if (!Array.isArray(orderedIds) || orderedIds.length > 1000) throw new Error("Invalid order");
+  const db = createAdminClient();
+  const { data, error } = await db.from("photos").select("id").eq("site_id", member.siteId);
+  if (error || !data) throw new Error("Could not reorder the photos");
+  const own = new Set(data.map((r) => r.id as string));
+  if (orderedIds.length !== own.size || !orderedIds.every((id) => own.has(id))) throw new Error("The photo list changed; please reload");
+
+  const results = await Promise.all(
+    orderedIds.map((id, i) => db.from("photos").update({ display_order: i + 1 }).eq("id", id).eq("site_id", member.siteId)),
+  );
+  if (results.some((r) => r.error)) throw new Error("Could not reorder the photos");
+  refreshPhotos(member.siteId);
+}
+
+export async function deletePhoto(id: string) {
+  const member = await requireMember();
+  const db = createAdminClient();
+  const { data: row } = await db.from("photos").select("storage_path").eq("id", id).eq("site_id", member.siteId).maybeSingle();
+  if (!row) return;
+  const { error } = await db.from("photos").delete().eq("id", id).eq("site_id", member.siteId);
+  if (error) throw new Error("Could not delete the photo");
+  await db.storage.from(PHOTO_BUCKET).remove([row.storage_path as string]);
+  refreshPhotos(member.siteId);
+}
+
+// ── Page photos (fixed spots) ────────────────────────────────────────────────
+
+const validFocus = (v: unknown) => typeof v === "number" && Number.isFinite(v) && v >= 0 && v <= 100;
+
+/** Puts an uploaded photo (see createPhotoUploads) into a spot, replacing any previous one. */
+export async function setPagePhoto(slot: PageSlotId, path: string, width: number, height: number) {
+  const member = await requireMember();
+  if (!isPageSlot(slot)) throw new Error("Unknown photo spot");
+  if (typeof path !== "string" || !path.startsWith(`${member.siteId}/`) || path.includes("..")) throw new Error("Invalid photo");
+  const size = (n: unknown) => (Number.isInteger(n) && (n as number) > 0 && (n as number) < 20000 ? (n as number) : null);
+
+  const db = createAdminClient();
+  const { data: old } = await db.from("page_photos").select("storage_path").eq("site_id", member.siteId).eq("slot", slot).maybeSingle();
+  const { error } = await db.from("page_photos").upsert(
+    { site_id: member.siteId, slot, storage_path: path, focus_x: 50, focus_y: 50, width: size(width), height: size(height), updated_at: new Date().toISOString() },
+    { onConflict: "site_id,slot" },
+  );
+  if (error) throw new Error("Could not save the photo");
+  if (old && old.storage_path !== path) await db.storage.from(PHOTO_BUCKET).remove([old.storage_path as string]);
+  refreshPhotos(member.siteId);
+}
+
+export async function setPagePhotoFocus(slot: PageSlotId, x: number, y: number) {
+  const member = await requireMember();
+  if (!isPageSlot(slot) || !validFocus(x) || !validFocus(y)) throw new Error("Invalid position");
+  const { error } = await createAdminClient()
+    .from("page_photos")
+    .update({ focus_x: Math.round(x * 10) / 10, focus_y: Math.round(y * 10) / 10, updated_at: new Date().toISOString() })
+    .eq("site_id", member.siteId)
+    .eq("slot", slot);
+  if (error) throw new Error("Could not save the position");
+  refreshPhotos(member.siteId);
+}
+
+/** Empties a spot: the website shows its placeholder again. */
+export async function removePagePhoto(slot: PageSlotId) {
+  const member = await requireMember();
+  if (!isPageSlot(slot)) throw new Error("Unknown photo spot");
+  const db = createAdminClient();
+  const { data: old } = await db.from("page_photos").select("storage_path").eq("site_id", member.siteId).eq("slot", slot).maybeSingle();
+  if (!old) return;
+  const { error } = await db.from("page_photos").delete().eq("site_id", member.siteId).eq("slot", slot);
+  if (error) throw new Error("Could not remove the photo");
+  await db.storage.from(PHOTO_BUCKET).remove([old.storage_path as string]);
+  refreshPhotos(member.siteId);
+}
