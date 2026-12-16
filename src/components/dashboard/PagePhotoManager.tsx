@@ -7,6 +7,7 @@ import { preparePhoto } from "@/lib/photos/prepare";
 import { browserClient } from "@/lib/supabase/browser";
 import { PHOTO_BUCKET } from "@/lib/supabase/env";
 import { PositionEditor } from "./PositionEditor";
+import { useConfirm } from "./ConfirmDialog";
 
 export interface ManagedPagePhoto {
   slot: PageSlotId;
@@ -24,6 +25,7 @@ export function PagePhotoManager({ photos }: { photos: ManagedPagePhoto[] }) {
   const [busy, setBusy] = useState<PageSlotId | null>(null);
   const [error, setError] = useState<string | null>(null);
   const [adjusting, setAdjusting] = useState<{ slot: PageSlot; photo: ManagedPagePhoto } | null>(null);
+  const [confirm, confirmDialog] = useConfirm();
   const [, startTransition] = useTransition();
 
   const photoOf = (slot: PageSlotId) => items.find((p) => p.slot === slot);
@@ -44,8 +46,8 @@ export function PagePhotoManager({ photos }: { photos: ManagedPagePhoto[] }) {
     }
   }
 
-  function remove(slot: PageSlot) {
-    if (!window.confirm(`Remove the ${slot.label.toLowerCase()}? The website will show its placeholder again.`)) return;
+  async function remove(slot: PageSlot) {
+    if (!(await confirm({ title: `Remove the ${slot.label.toLowerCase()}?`, message: "The website will show its placeholder again." }))) return;
     const before = items;
     setItems(items.filter((p) => p.slot !== slot.id));
     startTransition(async () => {
@@ -118,6 +120,7 @@ export function PagePhotoManager({ photos }: { photos: ManagedPagePhoto[] }) {
           }}
         />
       )}
+      {confirmDialog}
     </div>
   );
 }

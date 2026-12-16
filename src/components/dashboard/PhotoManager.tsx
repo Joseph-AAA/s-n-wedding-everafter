@@ -6,6 +6,7 @@ import { galleryCategoryIds, type GalleryCategoryId } from "@/data/gallery";
 import { browserClient } from "@/lib/supabase/browser";
 import { PHOTO_BUCKET } from "@/lib/supabase/env";
 import { PositionEditor } from "./PositionEditor";
+import { useConfirm } from "./ConfirmDialog";
 import { preparePhoto } from "@/lib/photos/prepare";
 
 export interface ManagedPhoto {
@@ -117,6 +118,7 @@ export function PhotoManager({ photos }: { photos: ManagedPhoto[] }) {
   }
 
   const [adjusting, setAdjusting] = useState<ManagedPhoto | null>(null);
+  const [confirm, confirmDialog] = useConfirm();
 
   function change(id: string, patch: Partial<Pick<ManagedPhoto, "category" | "published" | "focusX" | "focusY">>) {
     const before = items;
@@ -309,8 +311,8 @@ export function PhotoManager({ photos }: { photos: ManagedPhoto[] }) {
     run(() => reorderPhotos(next.map((p) => p.id)), before);
   }
 
-  function remove(photo: ManagedPhoto) {
-    if (!window.confirm("Delete this photo? It will be removed from the website.")) return;
+  async function remove(photo: ManagedPhoto) {
+    if (!(await confirm({ title: "Delete this photo?", message: "It will be removed from the website.", confirmLabel: "Delete" }))) return;
     const before = items;
     setItems(items.filter((p) => p.id !== photo.id));
     run(() => deletePhoto(photo.id), before);
@@ -490,6 +492,7 @@ export function PhotoManager({ photos }: { photos: ManagedPhoto[] }) {
           }}
         />
       )}
+      {confirmDialog}
     </div>
   );
 }

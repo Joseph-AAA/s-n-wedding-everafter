@@ -3,6 +3,7 @@
 import { useMemo, useState, useTransition } from "react";
 import { deleteRsvp } from "@/app/dashboard/actions";
 import type { RsvpRecord } from "@/types/rsvp";
+import { useConfirm } from "./ConfirmDialog";
 
 type Filter = "all" | "attending" | "declined";
 
@@ -41,6 +42,8 @@ export function GuestList({ responses }: { responses: RsvpRecord[] }) {
   const [query, setQuery] = useState("");
   const [pending, startTransition] = useTransition();
   const [removing, setRemoving] = useState<string | null>(null);
+  const [error, setError] = useState<string | null>(null);
+  const [confirm, confirmDialog] = useConfirm();
 
   const stats = useMemo(() => {
     const attending = responses.filter((r) => r.attendance_status === "attending");
@@ -71,14 +74,16 @@ export function GuestList({ responses }: { responses: RsvpRecord[] }) {
     );
   }, [responses, filter, query]);
 
-  function remove(r: RsvpRecord) {
-    if (!window.confirm(`Remove the response from ${r.guest_name}? This can't be undone.`)) return;
+  async function remove(r: RsvpRecord) {
+    const ok = await confirm({ title: `Remove ${r.guest_name}'s response?`, message: "This can't be undone." });
+    if (!ok) return;
+    setError(null);
     setRemoving(r.id);
     startTransition(async () => {
       try {
         await deleteRsvp(r.id);
       } catch {
-        window.alert("Could not remove the response. Please try again.");
+        setError("Could not remove the response. Please try again.");
       } finally {
         setRemoving(null);
       }
@@ -106,11 +111,17 @@ export function GuestList({ responses }: { responses: RsvpRecord[] }) {
         ].map(([label, value, sub]) => (
           <div key={label} className="dash-card p-4">
             <dt className="text-sm text-cocoa-soft">{label}</dt>
-            <dd className="mt-1 font-display text-4xl font-semibold leading-none">{value}</dd>
+            <dd className="mt-1 font-display text-4xl font-semibold leading-none lining-nums tabular-nums">{value}</dd>
             <dd className="mt-1 text-xs text-cocoa-soft">{sub}</dd>
           </div>
         ))}
       </dl>
+
+      {error && (
+        <p role="alert" className="mt-4 rounded-xl bg-red-50 px-3 py-2 text-sm text-red-800">
+          {error}
+        </p>
+      )}
 
       <div className="mt-6 flex flex-wrap items-center gap-2">
         {(["all", "attending", "declined"] as Filter[]).map((f) => (
@@ -186,6 +197,7 @@ export function GuestList({ responses }: { responses: RsvpRecord[] }) {
           })}
         </ul>
       )}
+      {confirmDialog}
     </div>
   );
 }
