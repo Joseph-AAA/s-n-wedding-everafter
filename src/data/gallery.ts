@@ -61,7 +61,7 @@ export interface GalleryPhoto {
 export const galleryCategories: GalleryCategory[] = [
   { id: "pre-wedding" },
   { id: "journey" },
-  { id: "engagement" },
+  { id: "engagement" }, // shown as "Proposal"
   { id: "moments" },
 ];
 
@@ -76,7 +76,7 @@ export const galleryPhotos: GalleryPhoto[] = [
   { id: "mo-1", src: null, category: "moments", alt: "Moments photo (placeholder)", order: 7, published: true, placeholder: "bouquet" },
   { id: "mo-2", src: null, category: "moments", alt: "Moments photo (placeholder)", order: 8, published: true, placeholder: "couple" },
   { id: "mo-3", src: null, category: "moments", alt: "Moments photo (placeholder)", order: 9, published: true, placeholder: "landscape" },
-  // Engagement: none yet — the page shows its "Photos coming soon" state.
+  // Proposal (id "engagement", kept because stored photos use it): none yet — the page shows its "Photos coming soon" state.
 ];
 
 /** Published photos in display order, optionally limited to one category. */

@@ -15,7 +15,8 @@ const ease = [0.22, 1, 0.36, 1] as const;
 export function StoryHero() {
   const couplePhoto = usePagePhoto("couple", wedding.storyPhoto);
   const reduce = useReducedMotion();
-  const { t } = useT();
+  const { t, locale } = useT();
+  const journey = t("story.journeyOf", { names: coupleShortNames });
 
   const rise = (delay: number, y = 24) => ({
     initial: { opacity: 0, y: reduce ? 0 : y, filter: reduce ? "none" : "blur(5px)" },
@@ -39,12 +40,26 @@ export function StoryHero() {
             <motion.div {...rise(0.45, 10)}>
               <HeartDivider width={240} className="mx-auto" />
             </motion.div>
-            <motion.h1 {...rise(0.6, 12)} id="story-title" className="mt-1 font-script text-[64px] leading-[1.1] text-cocoa-gradient sm:text-[84px]">
+            <motion.h1
+              {...rise(0.6, 12)}
+              id="story-title"
+              className={`mt-1 font-script leading-[1.1] text-cocoa-gradient ${
+                // The Burmese title is longer, so it is set smaller to stay balanced.
+                locale === "my" ? "text-[40px] leading-[1.35] sm:text-[52px] md:text-[40px] lg:text-[52px]" : "text-[64px] sm:text-[84px]"
+              }`}
+            >
               {t("story.title")}
             </motion.h1>
             <motion.p {...rise(0.75, 12)} className="mt-2 font-display text-[12px] uppercase tracking-[0.18em] text-cocoa sm:text-[15px] sm:tracking-invite">
-              <span className="block">{t("story.journeyOf")}</span>
-              <span className="mt-1 block">{coupleShortNames}</span>
+              {/* A language may place the names inside the phrase ("{names} …"); otherwise the phrase is a label above them. */}
+              {journey.includes(coupleShortNames) ? (
+                <span className="block">{journey}</span>
+              ) : (
+                <>
+                  <span className="block">{journey}</span>
+                  <span className="mt-1 block">{coupleShortNames}</span>
+                </>
+              )}
             </motion.p>
             <motion.div {...rise(0.9, 10)}>
               <HeartDivider width={200} className="mx-auto mt-4" />

@@ -3,15 +3,12 @@
 import { useCallback, useEffect, useMemo, useRef, useState, type ComponentType } from "react";
 import Image from "next/image";
 import { AnimatePresence, motion, useReducedMotion } from "framer-motion";
-import { galleryCategories, publishedPhotos, realPhotoCount, type GalleryCategoryId, type GalleryPhoto } from "@/data/gallery";
+import { galleryCategories, publishedPhotos, type GalleryCategoryId, type GalleryPhoto } from "@/data/gallery";
 import type { WeddingPhoto } from "@/data/wedding";
 import { PhotoFrame } from "@/components/shared/PhotoFrame";
 import { useGalleryPhotos } from "./GalleryPhotos";
-import { Reveal } from "@/components/shared/Reveal";
-import { FloralSpray } from "@/components/shared/Blossoms";
 import { SectionHeading } from "@/components/invitation/SectionHeading";
 import {
-  ArrowRightIcon,
   CameraIcon,
   ChevronLeftIcon,
   ChevronRightIcon,
@@ -33,12 +30,6 @@ const tabIcons: Record<Selected, IconType> = {
   engagement: RingIcon,
   moments: CameraIcon,
 };
-const cardIcons: Record<GalleryCategoryId, IconType> = {
-  "pre-wedding": GalleryIcon,
-  journey: FamilyIcon,
-  engagement: RingIcon,
-  moments: CameraIcon,
-};
 const tabIds: Selected[] = ["all", ...galleryCategories.map(({ id }) => id)];
 
 /** Masonry proportions for placeholders / photos without known size. */
@@ -48,8 +39,8 @@ const ratioOf = (p: GalleryPhoto, i: number) => (p.width && p.height ? p.width /
 const asFrame = (p: GalleryPhoto): WeddingPhoto => ({ src: p.src, alt: p.alt, placeholder: p.placeholder, position: p.position });
 
 /**
- * Category tabs, category cards, the filtered masonry grid and the lightbox.
- * Tabs and cards drive one `selected` state, so they always agree.
+ * Category tabs (each with its photo count), the filtered masonry grid right
+ * below them, and the lightbox. Opens on All Photos.
  */
 export function GalleryExplorer() {
   const { t } = useT();
@@ -58,16 +49,13 @@ export function GalleryExplorer() {
   const [openIndex, setOpenIndex] = useState<number | null>(null);
   const allPhotos = useGalleryPhotos();
   const photos = useMemo(() => publishedPhotos(allPhotos, selected), [allPhotos, selected]);
-  const gridRef = useRef<HTMLElement>(null);
-
-  const pickFromCard = useCallback((id: GalleryCategoryId) => {
-    setSelected(id);
-    const el = gridRef.current;
-    if (!el) return;
-    const reduce = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
-    const top = el.getBoundingClientRect().top + window.scrollY - 84;
-    window.scrollTo({ top, behavior: reduce ? "auto" : "smooth" });
-  }, []);
+  /** Real (non-placeholder) photos per tab, for the count badges. */
+  const counts = useMemo(() => {
+    const real = publishedPhotos(allPhotos).filter((p) => p.src);
+    const byTab = { all: real.length } as Record<Selected, number>;
+    for (const { id } of galleryCategories) byTab[id] = real.filter((p) => p.category === id).length;
+    return byTab;
+  }, [allPhotos]);
 
   const selectedLabel = labelOf(selected);
 
@@ -90,6 +78,7 @@ export function GalleryExplorer() {
                 type="button"
                 onClick={() => setSelected(id)}
                 aria-pressed={active}
+                aria-label={`${label}, ${t("gallery.photoCount", { count: counts[id] })}`}
                 aria-controls="gallery-grid"
                 className={`relative flex shrink-0 items-center gap-2 rounded-full px-5 py-2.5 font-display text-[16px] font-semibold transition-colors sm:text-[17px] ${
                   active ? "text-ivory" : "border border-line/50 bg-white/75 text-cocoa shadow-[0_3px_12px_color-mix(in_srgb,var(--ea-primary-600,#a97c3c)_14%,transparent)] hover:bg-white"
@@ -104,27 +93,29 @@ export function GalleryExplorer() {
                 )}
                 <Icon size={20} className="relative" />
                 <span className="relative whitespace-nowrap">{label}</span>
+                <span
+                  aria-hidden="true"
+                  className={`relative min-w-[1.6em] rounded-full px-1.5 py-px text-center text-[13px] font-semibold leading-snug ${
+                    active ? "bg-white/25 text-ivory" : "bg-gold/15 text-gold-deep"
+                  }`}
+                >
+                  {counts[id]}
+                </span>
               </button>
             );
           })}
         </div>
       </div>
 
-      {/* Category cards */}
-      <section aria-label={t("gallery.cardsLabel")} className="relative px-4 pt-8 sm:px-6">
-        <div className="mx-auto grid max-w-5xl gap-6 md:grid-cols-2">
-          {galleryCategories.map((c, i) => (
-            <Reveal key={c.id} delay={(i % 2) * 0.1}>
-              <CategoryCard category={c} active={selected === c.id} onPick={pickFromCard} />
-            </Reveal>
-          ))}
-        </div>
-      </section>
-
       {/* Photo grid */}
-      <section ref={gridRef} id="gallery-grid" aria-labelledby="gallery-grid-heading" className="relative px-4 pt-16 sm:px-6">
+      <section id="gallery-grid" aria-labelledby="gallery-grid-heading" className="relative px-4 pt-10 sm:px-6">
         <SectionHeading id="gallery-grid-heading">{selectedLabel}</SectionHeading>
-        <p className="mt-2 text-center font-display text-[16px] text-cocoa-soft" aria-live="polite">
+        {selected !== "all" && (
+          <p className="mx-auto mt-2 max-w-xl text-center font-display text-[17px] leading-snug text-cocoa">
+            {t(`gallery.categories.${selected}.description`)}
+          </p>
+        )}
+        <p className="mt-1 text-center font-display text-[16px] text-cocoa-soft" aria-live="polite">
           {photos.length ? t("gallery.photoCount", { count: photos.length }) : t("gallery.noPhotos")}
           {photos.some((p) => !p.src) && t("gallery.placeholdersNote")}
         </p>
@@ -162,55 +153,6 @@ export function GalleryExplorer() {
 
       <Lightbox photos={photos} index={openIndex} onIndex={setOpenIndex} />
     </>
-  );
-}
-
-function CategoryCard({ category, active, onPick }: { category: (typeof galleryCategories)[number]; active: boolean; onPick: (id: GalleryCategoryId) => void }) {
-  const { t } = useT();
-  const label = t(`gallery.categories.${category.id}.label`);
-  const Icon = cardIcons[category.id];
-  const allPhotos = useGalleryPhotos();
-  const photos = publishedPhotos(allPhotos, category.id);
-  const cover = photos[0];
-  const count = realPhotoCount(allPhotos, category.id);
-  const empty = photos.length === 0;
-
-  return (
-    <button
-      type="button"
-      onClick={() => onPick(category.id)}
-      aria-pressed={active}
-      aria-controls="gallery-grid"
-      aria-label={t("gallery.showCategory", { category: label })}
-      className={`group relative flex h-full w-full flex-col overflow-hidden rounded-[22px] border bg-[linear-gradient(160deg,rgba(255,252,247,.92),color-mix(in_srgb,var(--ea-background-200,#fcf0e8)_78%,transparent))] p-2.5 text-left shadow-[0_14px_36px_-16px_color-mix(in_srgb,var(--ea-foreground,#785032)_35%,transparent)] transition-all duration-300 hover:-translate-y-1 hover:shadow-[0_20px_40px_-16px_color-mix(in_srgb,var(--ea-foreground,#785032)_45%,transparent)] ${
-        active ? "border-line ring-2 ring-gold/40" : "border-line/40"
-      }`}
-    >
-      {cover ? (
-        <PhotoFrame photo={asFrame(cover)} priority sizes="(max-width: 768px) 100vw, 50vw" className="aspect-[2/1] w-full rounded-[16px]" />
-      ) : (
-        <div className="relative flex aspect-[2/1] w-full items-center justify-center rounded-[16px] bg-[linear-gradient(160deg,#fbf3ee,var(--ea-background,#f3e3dc))]" aria-hidden="true">
-          <span className="flex h-20 w-20 items-center justify-center rounded-full border border-line/40 bg-white/80 text-gold-deep shadow-[0_6px_18px_color-mix(in_srgb,var(--ea-primary-600,#a97c3c)_18%,transparent)]">
-            <Icon size={40} />
-          </span>
-          <FloralSpray width={140} className="absolute bottom-2 left-4 h-auto w-[110px] opacity-90" />
-          <FloralSpray width={140} flip className="absolute bottom-2 right-4 h-auto w-[110px] opacity-90" />
-        </div>
-      )}
-      <div className="flex flex-1 items-start gap-4 px-3 pb-3 pt-4 sm:px-5">
-        <Icon size={34} className="mt-1 shrink-0 text-gold-deep" />
-        <div className="min-w-0">
-          <h3 className="font-display text-[26px] font-semibold leading-tight text-cocoa">{label}</h3>
-          {empty && <p className="font-display text-[19px] text-cocoa">{t("gallery.photosComingSoon")}</p>}
-          <p className="mt-1 font-display text-[17px] leading-snug text-cocoa-soft">{t(`gallery.categories.${category.id}.description`)}</p>
-          {!empty && (
-            <span className="mt-3 inline-flex items-center gap-2 rounded-full border border-line/70 bg-white/80 px-4 py-1 font-display text-[16px] font-semibold text-cocoa transition-colors group-hover:bg-white">
-              {count ? t("gallery.cardCount", { count }) : t("gallery.viewPreview")} <ArrowRightIcon size={15} />
-            </span>
-          )}
-        </div>
-      </div>
-    </button>
   );
 }
 

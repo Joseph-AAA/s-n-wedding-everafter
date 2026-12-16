@@ -175,7 +175,7 @@
     "categories": {
       "pre-wedding": { "label": "婚纱照", "description": "大喜之日前，我们的婚前美好时光。" },
       "journey": { "label": "我们的旅程", "description": "让我们更加亲近的特别时刻。" },
-      "engagement": { "label": "订婚", "description": "我们的订婚时刻即将在此分享。" },
+      "engagement": { "label": "求婚", "description": "我们决定携手一生的那一刻。" },
       "moments": { "label": "生活点滴", "description": "我们在一起时随性、有趣又有意义的回忆。" }
     }
   },

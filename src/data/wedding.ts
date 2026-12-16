@@ -167,41 +167,53 @@ export const wedding = {
   storyPage: {
     /**
      * Milestone titles live in the translations (story.milestones.<id>.title).
-     * `date` and `text` are the couple's own words; empty → "to be shared soon",
-     * except "next", whose date is the wedding date and whose default text is
-     * the translated story.milestones.next.text.
+     * `date` and `text` are the couple's own words. An empty date shows nothing
+     * ("next" shows the wedding date); empty text shows "to be shared soon"
+     * ("next" falls back to the translated story.milestones.next.text).
      */
     milestones: [
       {
         id: "met",
         /** PLACEHOLDER — e.g. "March 2020". */
         date: "" as Localizable,
-        /** PLACEHOLDER — paragraphs written or approved by the couple. */
-        text: [] as Localizable<string[]>,
+        /** The couple's own words (2026-12-17). Chinese and Malay show the English until translated. */
+        text: {
+          en: ["By a sweet twist of fate, our story began unexpectedly on Facebook, where simple messages sparked a special connection and a beautiful friendship."],
+          my: ["ကံကြမ္မာရဲ့ မထင်မှတ်ထားတဲ့ ဆုံစည်းမှုလေးအဖြစ် Facebook ကနေ စတင်ခင်မင်ရင်းနှီးခဲ့ကြရင်း နေ့စဉ်စကားလုံးလေးတွေနဲ့ အတူ ပိုမိုရင်းနှီးမှုလေးတွေ စတင်ခဲ့ကြပါတယ်။"],
+        } as Localizable<string[]>,
         photo: { src: null, alt: "How we met", placeholder: "couple" } satisfies WeddingPhoto as WeddingPhoto,
       },
       {
         id: "closer",
         /** PLACEHOLDER */
         date: "" as Localizable,
-        /** PLACEHOLDER */
-        text: [] as Localizable<string[]>,
+        /** The couple's own words (2026-12-17). Chinese and Malay show the English until translated. */
+        text: {
+          en: ["As we grew closer online, every conversation brought our hearts nearer. On the day we marked seven months of knowing each other, we finally met in person for the very first time."],
+          my: ["အွန်လိုင်းပေါ်ကနေ တစ်ယောက်အကြောင်း တစ်ယောက် ပိုမိုသိရှိနားလည်လာခဲ့ကြပြီး ခင်မင်မှု ၇ လပြည့်တဲ့ နေ့လေးမှာတော့ နှလုံးသားချင်း ပိုမိုနီးစပ်စေမယ့် ပထမဆုံးအကြိမ် အပြင်မှာ ဆုံတွေ့ခွင့် ရခဲ့ကြတာပေါ့။"],
+        } as Localizable<string[]>,
         photo: { src: null, alt: "Growing closer", placeholder: "landscape" } satisfies WeddingPhoto as WeddingPhoto,
       },
       {
         id: "proposal",
         /** PLACEHOLDER */
         date: "" as Localizable,
-        /** PLACEHOLDER */
-        text: [] as Localizable<string[]>,
+        /** The couple's own words (2026-12-17). Chinese and Malay show the English until translated. */
+        text: {
+          en: ["From that unforgettable first meeting, our love deepened with every passing day. Over three wonderful years, we built an unbreakable bond and knew we had found our forever—leading us to the joyful decision to spend the rest of our lives together."],
+          my: ["ပထမဆုံးတွေ့ဆုံခဲ့တဲ့ နေ့လေးကစလို့ တစ်ယောက်အပေါ်တစ်ယောက် ပိုမိုနားလည် ချစ်မြတ်နိုးလာခဲ့ကြကာ ၃ နှစ်တာ ကာလအတွင်းမှာ ခိုင်မြဲတဲ့ သံယောဇဉ်နဲ့ ချစ်ခြင်းမေတ္တာတွေ အတူတည်ဆောက်နိုင်ခဲ့ကြပြီး ဘဝတစ်သက်တာ ထာဝရလက်တွဲသွားဖို့ ဆုံးဖြတ်ခဲ့ကြပါပြီ။"],
+        } as Localizable<string[]>,
         photo: { src: null, alt: "The proposal", placeholder: "rings" } satisfies WeddingPhoto as WeddingPhoto,
       },
       {
         id: "next",
         /** Empty → the confirmed wedding date is shown. */
         date: "" as Localizable,
-        /** Empty → the translated story.milestones.next.text. */
-        text: [] as Localizable<string[]>,
+        /** The couple's own words (2026-12-17). Chinese and Malay show the English until translated. */
+        text: {
+          en: ["Now, surrounded by our dearest family and friends, we are ready to open this beautiful new chapter of our lives side by side."],
+          my: ["အခုအချိန်မှာတော့ ချစ်ခင်ရတဲ့ မိဘဆွေမျိုး မိတ်သင်္ဂဟများရဲ့ ရှေ့မှောက်မှာ လှပတဲ့ ဘဝစာမျက်နှာသစ်တစ်ခုကို အတူဖွင့်လှစ်ဖို့ အသင့်ဖြစ်နေပါပြီ။"],
+        } as Localizable<string[]>,
         photo: { src: null, alt: "Our next chapter", placeholder: "couple" } satisfies WeddingPhoto as WeddingPhoto,
       },
     ],

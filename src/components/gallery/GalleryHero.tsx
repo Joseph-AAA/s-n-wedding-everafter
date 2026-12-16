@@ -15,7 +15,7 @@ const ease = [0.22, 1, 0.36, 1] as const;
 export function GalleryHero() {
   const couplePhoto = usePagePhoto("couple", wedding.storyPhoto);
   const reduce = useReducedMotion();
-  const { t, tList } = useT();
+  const { t, tList, locale } = useT();
 
   const rise = (delay: number, y = 24) => ({
     initial: { opacity: 0, y: reduce ? 0 : y, filter: reduce ? "none" : "blur(5px)" },
@@ -39,7 +39,14 @@ export function GalleryHero() {
             <motion.div {...rise(0.45, 10)}>
               <HeartDivider width={240} className="mx-auto" />
             </motion.div>
-            <motion.h1 {...rise(0.6, 12)} id="gallery-title" className="mt-1 font-script text-[64px] leading-[1.1] text-cocoa-gradient sm:text-[84px]">
+            <motion.h1
+              {...rise(0.6, 12)}
+              id="gallery-title"
+              className={`mt-1 font-script text-cocoa-gradient ${
+                // Burmese is wider: smaller from tablet width up, so the title stays on one line beside the photo.
+                locale === "my" ? "text-[64px] leading-[1.25] md:text-[40px] lg:text-[52px]" : "text-[64px] leading-[1.1] sm:text-[84px]"
+              }`}
+            >
               {t("gallery.title")}
             </motion.h1>
             <motion.p {...rise(0.75, 12)} className="mt-2 font-display text-[12px] uppercase tracking-[0.18em] text-cocoa sm:text-[15px] sm:tracking-invite">

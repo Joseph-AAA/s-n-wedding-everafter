@@ -187,7 +187,7 @@
     "categories": {
       "pre-wedding": { "label": "Pre-Wedding", "description": "Our pre-wedding moments before the big day." },
       "journey": { "label": "Our Journey", "description": "The special moments that brought us closer." },
-      "engagement": { "label": "Engagement", "description": "We will share our engagement moments here soon." },
+      "engagement": { "label": "Proposal", "description": "The moment we decided to spend forever together." },
       "moments": { "label": "Moments", "description": "Random, fun and meaningful memories of us together." }
     }
   },

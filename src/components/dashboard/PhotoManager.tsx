@@ -23,7 +23,7 @@ export interface ManagedPhoto {
 const categoryNames: Record<GalleryCategoryId, string> = {
   "pre-wedding": "Pre-Wedding",
   journey: "Our Journey",
-  engagement: "Engagement",
+  engagement: "Proposal",
   moments: "Moments",
 };
 
