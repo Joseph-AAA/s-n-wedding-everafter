@@ -42,22 +42,21 @@ export function HeroInvitation() {
         pocket (so the card's bottom edge never shows inside the V), and 60px is this padding.
       */}
       <div className="relative z-10 mx-auto w-full max-w-[640px] px-3 pb-[60px] sm:px-0">
-        {/* Back of the open envelope */}
+        {/* Back of the open envelope: exactly as tall as the front pocket, with the opened
+            flap's angled corners sitting right on its top edge, so their slanted lines always
+            end at the pocket's corners whatever the screen width. */}
         <motion.div
           initial={{ opacity: 0, y: reduce ? 0 : 30 }}
           animate={{ opacity: 1, y: 0 }}
           transition={{ duration: 0.9, ease }}
-          className="absolute inset-x-3 bottom-0 h-[calc(34%+80px)] sm:inset-x-0"
+          className="absolute inset-x-3 bottom-0 h-[calc(clamp(110px,26vw,170px)+120px)] sm:inset-x-0"
         >
-          {/* The back starts where the flap edges end (12%), so no square corner pokes out past their
-              slant, and it shares the flap edges' colour, so the strip between them and the pocket
-              doesn't show as a white rectangle. */}
           <div
-            className="absolute inset-x-0 bottom-0 top-[12%] rounded-b-md shadow-[0_30px_50px_-20px_color-mix(in_srgb,var(--ea-foreground-700,#5a321e)_55%,transparent)]"
+            className="absolute inset-0 rounded-b-md shadow-[0_30px_50px_-20px_color-mix(in_srgb,var(--ea-foreground-700,#5a321e)_55%,transparent)]"
             style={{ background: "var(--ea-background,#f3e5d1)" }}
           />
-          {/* opened flap edges peeking at the sides */}
-          <svg viewBox="0 0 300 40" preserveAspectRatio="none" className="absolute -top-[10%] inset-x-0 h-[22%] w-full">
+          {/* opened flap corners peeking beside the card (1px overlap so no hairline shows) */}
+          <svg viewBox="0 0 300 40" preserveAspectRatio="none" className="absolute inset-x-0 bottom-[calc(100%-1px)] h-[clamp(40px,8vw,62px)] w-full">
             <path d="M0 40 18 0H282L300 40Z" style={{ fill: "var(--ea-background,#f3e5d1)" }} />
             <path d="M0 40 18 0H282L300 40" fill="none" strokeWidth="1" style={{ stroke: "var(--ea-primary,#c9a063)" }} />
           </svg>

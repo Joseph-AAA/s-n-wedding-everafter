@@ -83,7 +83,6 @@ export const Envelope = forwardRef<HTMLDivElement, EnvelopeProps>(function Envel
       <div
         data-env-flap
         className="absolute inset-x-0 top-0 z-30 h-[66%] origin-top"
-        style={{ transformStyle: "preserve-3d" }}
       >
         {/* Inside of the flap (lining) — shown instead of the outside once the flap folds past 90° */}
         <svg

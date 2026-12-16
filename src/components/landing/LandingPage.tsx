@@ -61,7 +61,9 @@ export function LandingPage({ onOpened }: LandingPageProps) {
       const apply = (angle: number) => {
         const folded = Math.abs(angle) > 90;
         if (flap) {
-          flap.style.transform = `rotateX(${angle}deg)`;
+          // Fully closed: no transform at all, so phones draw the resting flap as a sharp,
+          // flat image (a lingering 3D transform left its embossed leaves blurry until a scroll).
+          flap.style.transform = angle === 0 ? "" : `rotateX(${angle}deg)`;
           flap.style.zIndex = folded ? "5" : "30";
         }
         if (outside) outside.style.opacity = folded ? "0" : "1";
