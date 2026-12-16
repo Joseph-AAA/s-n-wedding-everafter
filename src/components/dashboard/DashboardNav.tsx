@@ -7,6 +7,7 @@ import { usePathname } from "next/navigation";
 const links = [
   { href: "/dashboard/guests", label: "Guests" },
   { href: "/dashboard/photos", label: "Photos" },
+  { href: "/dashboard/theme", label: "Theme" },
 ];
 
 export function DashboardNav() {

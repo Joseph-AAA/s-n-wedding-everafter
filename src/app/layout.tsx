@@ -16,6 +16,7 @@ import { LanguageHead } from "@/i18n/LanguageHead";
 import { LanguageProvider } from "@/i18n/LanguageProvider";
 import { PagePhotosProvider } from "@/components/shared/PagePhotos";
 import { getPagePhotos } from "@/lib/photos/data";
+import { getPublishedTheme } from "@/lib/theme/data";
 
 // Fonts are self-hosted by next/font at build time (no runtime requests to Google).
 const cormorant = Cormorant_Garamond({
@@ -73,23 +74,27 @@ export const viewport: Viewport = {
 
 export default async function RootLayout({ children }: { children: React.ReactNode }) {
   // The couple's photos for fixed spots (couple photo, portraits, story). Cached; refreshed from the dashboard.
-  const pagePhotos = await getPagePhotos(wedding.rsvp.weddingId);
+  const [pagePhotos, publishedTheme] = await Promise.all([
+    getPagePhotos(wedding.rsvp.weddingId),
+    // The couple's published theme (dashboard → Theme), or the default in src/theme/site.ts.
+    getPublishedTheme(siteTheme.siteId),
+  ]);
   return (
     // suppressHydrationWarning: the theme and language boot scripts may set
     // CSS variables and lang on <html> before React hydrates (only <html>'s own attributes).
     <html
       lang="en"
       data-scroll-behavior="smooth"
-      data-ea-theme={siteTheme.themeId}
+      data-ea-theme={publishedTheme.themeId}
       className={`${cormorant.variable} ${pinyon.variable} ${jost.variable} ${myanmar.variable}`}
       suppressHydrationWarning
     >
       <head>
-        <ThemeHead siteId={siteTheme.siteId} presets={themePresets} published={siteTheme} allowPreference={allowThemePreference} />
+        <ThemeHead siteId={siteTheme.siteId} presets={themePresets} published={publishedTheme} allowPreference={allowThemePreference} />
         <LanguageHead config={siteLanguages} />
       </head>
       <body>
-        <ThemeProvider siteId={siteTheme.siteId} presets={themePresets} published={siteTheme} allowPreference={allowThemePreference}>
+        <ThemeProvider siteId={siteTheme.siteId} presets={themePresets} published={publishedTheme} allowPreference={allowThemePreference}>
           <LanguageProvider config={siteLanguages}>
             <SvgDefs />
             <PagePhotosProvider photos={pagePhotos}>

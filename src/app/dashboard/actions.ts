@@ -6,6 +6,8 @@ import { isGalleryCategory, type GalleryCategoryId } from "@/data/gallery";
 import { getMember, requireMember } from "@/lib/dashboard/auth";
 import { photosTag } from "@/lib/photos/data";
 import { isPageSlot, type PageSlotId } from "@/lib/photos/pageSlots";
+import { themeTag, validTheme } from "@/lib/theme/data";
+import { sanitizeColors, type ThemeColors } from "@/theme-engine";
 import { createAdminClient } from "@/lib/supabase/admin";
 import { PHOTO_BUCKET } from "@/lib/supabase/env";
 import { createSessionClient } from "@/lib/supabase/server";
@@ -235,4 +237,20 @@ export async function removePagePhoto(slot: PageSlotId) {
   if (error) throw new Error("Could not remove the photo");
   await db.storage.from(PHOTO_BUCKET).remove([old.storage_path as string]);
   refreshPhotos(member.siteId);
+}
+
+// ── Theme ────────────────────────────────────────────────────────────────────
+
+/** Publishes the wedding's theme (a preset, optionally with custom colours) for every guest. */
+export async function publishTheme(themeId: string, colors?: Partial<ThemeColors>) {
+  const member = await requireMember();
+  const config = validTheme({ version: 1, themeId, colors: sanitizeColors(colors) }, member.siteId);
+  if (!config) throw new Error("Unknown theme");
+  const { error } = await createAdminClient()
+    .from("sites")
+    .update({ theme: { version: 1, themeId: config.themeId, ...(config.colors ? { colors: config.colors } : {}) } })
+    .eq("id", member.siteId);
+  if (error) throw new Error("Could not publish the theme");
+  revalidateTag(themeTag(member.siteId), { expire: 0 });
+  revalidatePath("/", "layout");
 }
