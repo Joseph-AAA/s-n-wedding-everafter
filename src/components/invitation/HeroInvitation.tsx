@@ -36,15 +36,26 @@ export function HeroInvitation() {
         <Lantern height={250} delay={1.1} className="origin-bottom scale-[.42] sm:scale-75 lg:scale-100 -mr-10 sm:mr-0" />
       </div>
 
-      <div className="relative z-10 mx-auto w-full max-w-[640px] px-3 sm:px-0">
+      {/*
+        The envelope reaches 120px below where the card used to end, so it reads as a
+        deep envelope: 60px of that is the card itself, extended out of sight behind the
+        pocket (so the card's bottom edge never shows inside the V), and 60px is this padding.
+      */}
+      <div className="relative z-10 mx-auto w-full max-w-[640px] px-3 pb-[60px] sm:px-0">
         {/* Back of the open envelope */}
         <motion.div
           initial={{ opacity: 0, y: reduce ? 0 : 30 }}
           animate={{ opacity: 1, y: 0 }}
           transition={{ duration: 0.9, ease }}
-          className="absolute inset-x-3 bottom-0 h-[34%] sm:inset-x-0"
+          className="absolute inset-x-3 bottom-0 h-[calc(34%+80px)] sm:inset-x-0"
         >
-          <div className="absolute inset-0 rounded-b-md paper-texture shadow-[0_30px_50px_-20px_color-mix(in_srgb,var(--ea-foreground-700,#5a321e)_55%,transparent)]" />
+          {/* The back starts where the flap edges end (12%), so no square corner pokes out past their
+              slant, and it shares the flap edges' colour, so the strip between them and the pocket
+              doesn't show as a white rectangle. */}
+          <div
+            className="absolute inset-x-0 bottom-0 top-[12%] rounded-b-md shadow-[0_30px_50px_-20px_color-mix(in_srgb,var(--ea-foreground-700,#5a321e)_55%,transparent)]"
+            style={{ background: "var(--ea-background,#f3e5d1)" }}
+          />
           {/* opened flap edges peeking at the sides */}
           <svg viewBox="0 0 300 40" preserveAspectRatio="none" className="absolute -top-[10%] inset-x-0 h-[22%] w-full">
             <path d="M0 40 18 0H282L300 40Z" style={{ fill: "var(--ea-background,#f3e5d1)" }} />
@@ -57,7 +68,7 @@ export function HeroInvitation() {
           initial={{ opacity: 0, y: reduce ? 0 : 140 }}
           animate={{ opacity: 1, y: 0 }}
           transition={{ duration: 1.4, delay: 0.2, ease }}
-          className="relative z-10 mx-[4%] rounded-[10px] paper-texture px-5 pb-[clamp(88px,22vw,140px)] pt-9 text-center shadow-[0_18px_40px_-12px_color-mix(in_srgb,var(--ea-foreground,#6e4628)_45%,transparent)] sm:px-12 sm:pt-11"
+          className="relative z-10 mx-[4%] rounded-[10px] paper-texture px-5 pb-[calc(clamp(88px,22vw,140px)+60px)] pt-9 text-center shadow-[0_18px_40px_-12px_color-mix(in_srgb,var(--ea-foreground,#6e4628)_45%,transparent)] sm:px-12 sm:pt-11"
         >
           <div className="pointer-events-none absolute inset-[8px] rounded-[6px] border border-line/45" />
           <CornerFlourish size={56} className="absolute left-2 top-2" />
@@ -116,7 +127,7 @@ export function HeroInvitation() {
           initial={{ opacity: 0, y: reduce ? 0 : 30 }}
           animate={{ opacity: 1, y: 0 }}
           transition={{ duration: 0.9, ease }}
-          className="absolute inset-x-3 bottom-0 z-20 h-[clamp(110px,26vw,170px)] sm:inset-x-0"
+          className="absolute inset-x-3 bottom-0 z-20 h-[calc(clamp(110px,26vw,170px)+120px)] sm:inset-x-0"
         >
           <svg viewBox="0 0 300 100" preserveAspectRatio="none" className="absolute inset-0 h-full w-full drop-shadow-[0_-3px_6px_color-mix(in_srgb,var(--ea-foreground,#6e4628)_16%,transparent)]">
             <defs>
@@ -145,7 +156,7 @@ export function HeroInvitation() {
               <WaxSeal size={140} className="h-auto w-full" />
             </motion.div>
           </div>
-          <FloralSpray width={240} className="absolute -right-[6%] -top-[38%] h-auto w-[40%] animate-sway" flip />
+          <FloralSpray width={240} className="absolute -right-[6%] -top-[23%] h-auto w-[40%] animate-sway" flip />
         </motion.div>
       </div>
     </section>
