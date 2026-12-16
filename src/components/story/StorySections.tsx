@@ -135,7 +135,7 @@ function Marker({ Icon, delay }: { Icon: IconType; delay: number }) {
   );
 }
 
-/** Polaroid-style print with washi tape and a blossom spray on one corner. */
+/** Polaroid-style print with a blossom spray on one corner. */
 function Polaroid({ photo: placeholder, slot, tilt, flowersLeft }: { photo: WeddingPhoto; slot: PageSlotId; tilt: number; flowersLeft: boolean }) {
   const photo = usePagePhoto(slot, placeholder);
   return (
@@ -145,11 +145,6 @@ function Polaroid({ photo: placeholder, slot, tilt, flowersLeft }: { photo: Wedd
         style={{ transform: `rotate(${tilt}deg)` }}
       >
         <PhotoFrame photo={photo} sizes="(max-width: 768px) 90vw, 40vw" className="aspect-[4/3] w-full" />
-        <span
-          aria-hidden="true"
-          className="absolute -top-3 left-1/2 h-6 w-24 bg-[linear-gradient(180deg,color-mix(in_srgb,var(--ea-primary-200,#f1dcae)_85%,transparent),color-mix(in_srgb,var(--ea-primary-200,#e8cfa0)_75%,transparent))] shadow-[0_1px_3px_color-mix(in_srgb,var(--ea-foreground,#785032)_15%,transparent)]"
-          style={{ transform: `translateX(-50%) rotate(${-tilt}deg)` }}
-        />
       </div>
       <FloralSpray
         width={140}
