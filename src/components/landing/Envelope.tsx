@@ -10,7 +10,9 @@ import { useT } from "@/i18n/useLanguage";
 /**
  * The luxury envelope. All moving parts expose `data-*` hooks so the
  * landing page can choreograph the opening with Framer Motion's `useAnimate`:
- *   [data-env-flap]    – top flap (rotates open on the X axis)
+ *   [data-env-flap]    – top flap (rotates open on the X axis), with
+ *     [data-env-flap-outside] / [data-env-flap-lining] faces and
+ *     [data-env-flap-shade], all driven by the angle (see LandingPage turnFlap)
  *   [data-env-ribbon]  – satin ribbon (slips away when the envelope opens)
  *   [data-env-seal]    – the glowing S&N wax seal button (toggles open / close)
  *   [data-env-letter]  – the letter that slides out
@@ -38,7 +40,7 @@ export const Envelope = forwardRef<HTMLDivElement, EnvelopeProps>(function Envel
       {/* Letter — hidden inside until the flap opens */}
       <div data-env-letter className="absolute inset-x-[6%] top-[5%] bottom-[8%] z-10 rounded-[4px] paper-texture shadow-[0_2px_10px_color-mix(in_srgb,var(--ea-primary-800,#785028)_20%,transparent)]">
         <div className="absolute inset-[5px] rounded-[2px] border border-line/50" />
-        <div className="flex h-full flex-col items-center justify-start pt-[7%] text-center">
+        <div className="flex h-full flex-col items-center justify-start pt-[11%] text-center">
           {t("invitation.cordiallyInvited") && (
             <p className="font-display text-[clamp(7px,1.6vw,10px)] uppercase tracking-invite text-cocoa-soft">{t("invitation.cordiallyInvited")}</p>
           )}
@@ -81,9 +83,32 @@ export const Envelope = forwardRef<HTMLDivElement, EnvelopeProps>(function Envel
       <div
         data-env-flap
         className="absolute inset-x-0 top-0 z-30 h-[66%] origin-top"
-        style={{ transformStyle: "preserve-3d", backfaceVisibility: "visible" }}
+        style={{ transformStyle: "preserve-3d" }}
       >
-        <svg viewBox="0 0 300 132" preserveAspectRatio="none" className="h-full w-full overflow-visible drop-shadow-[0_6px_6px_color-mix(in_srgb,var(--ea-foreground,#6e4628)_22%,transparent)]">
+        {/* Inside of the flap (lining) — shown instead of the outside once the flap folds past 90° */}
+        <svg
+          data-env-flap-lining
+          viewBox="0 0 300 132"
+          preserveAspectRatio="none"
+          aria-hidden="true"
+          className="absolute inset-0 h-full w-full overflow-visible"
+          style={{ opacity: 0 }}
+        >
+          <defs>
+            <linearGradient id="flap-inner" x1="0" x2="0" y1="0" y2="1">
+              <stop offset="0" style={{ stopColor: "color-mix(in srgb, var(--ea-background,#f1e0c6) 82%, var(--ea-foreground,#785032))" }} />
+              <stop offset="1" style={{ stopColor: "color-mix(in srgb, var(--ea-background,#f1e0c6) 92%, var(--ea-foreground,#785032))" }} />
+            </linearGradient>
+          </defs>
+          <path d="M0 0H300L162 126Q150 136 138 126Z" fill="url(#flap-inner)" />
+          <path d="M3 2H297L161 124Q150 133 139 124Z" fill="none" strokeWidth="1" opacity=".6" style={{ stroke: "var(--ea-primary,#c9a063)" }} />
+        </svg>
+        {/* Outside of the flap */}
+        <svg
+          data-env-flap-outside
+          viewBox="0 0 300 132"
+          preserveAspectRatio="none"
+          className="relative h-full w-full overflow-visible drop-shadow-[0_6px_6px_color-mix(in_srgb,var(--ea-foreground,#6e4628)_22%,transparent)]">
           <defs>
             <linearGradient id="flap" x1="0" x2="0" y1="0" y2="1">
               <stop offset="0" style={{ stopColor: "var(--ea-card,#fffaf1)" }} />
@@ -116,6 +141,8 @@ export const Envelope = forwardRef<HTMLDivElement, EnvelopeProps>(function Envel
             {/* little flourish near the tip */}
             <path d="M138 112c-6-6-14-6-18 0M162 112c6-6 14-6 18 0" fill="none" strokeWidth=".6" style={{ stroke: "var(--ea-primary-300,#d6b678)" }} />
           </g>
+          {/* Shadow that deepens as the flap tilts back, so its triangle stays distinct from the letter */}
+          <path data-env-flap-shade d="M0 0H300L162 126Q150 136 138 126Z" opacity="0" style={{ fill: "var(--ea-foreground,#785032)" }} />
         </svg>
       </div>
 
@@ -139,7 +166,7 @@ export const Envelope = forwardRef<HTMLDivElement, EnvelopeProps>(function Envel
             disabled={sealDisabled}
             aria-expanded={isOpen}
             aria-label={isOpen ? t("invitation.closeEnvelope") : t("invitation.openEnvelope")}
-            className="group relative block w-full cursor-pointer rounded-full transition-transform duration-300 hover:scale-105 active:scale-95 disabled:cursor-wait"
+            className="group relative block w-full cursor-pointer rounded-full transition-transform duration-300 hover:scale-105 active:scale-95 disabled:cursor-default"
           >
             {/* bright golden halo — flickers like candlelight */}
             <span

@@ -44,32 +44,57 @@ export function LandingPage({ onOpened }: LandingPageProps) {
     if (wedding.music.startOnOpen && !isPlaying) play();
   }, [isPlaying, play]);
 
+  /**
+   * Turns the flap from one angle to another, deciding everything from the
+   * actual angle on each frame: past 90° the flap slips behind the letter and
+   * shows its lining instead of its outside, and its shadow deepens as it tilts.
+   * (CSS backface-visibility flipped the wrong face while animating in Chrome,
+   * which made the flap vanish at the start of opening.)
+   */
+  const turnFlap = useCallback(
+    (from: number, to: number, duration: number, flapEase: [number, number, number, number]) => {
+      const root = scope.current as HTMLElement;
+      const flap = root.querySelector<HTMLElement>("[data-env-flap]");
+      const outside = root.querySelector<SVGElement>("[data-env-flap-outside]");
+      const lining = root.querySelector<SVGElement>("[data-env-flap-lining]");
+      const shade = root.querySelector<SVGElement>("[data-env-flap-shade]");
+      const apply = (angle: number) => {
+        const folded = Math.abs(angle) > 90;
+        if (flap) {
+          flap.style.transform = `rotateX(${angle}deg)`;
+          flap.style.zIndex = folded ? "5" : "30";
+        }
+        if (outside) outside.style.opacity = folded ? "0" : "1";
+        if (lining) lining.style.opacity = folded ? "1" : "0";
+        if (shade) shade.style.opacity = String(Math.min(1, Math.abs(angle) / 90) * 0.25);
+      };
+      return animate(from, to, { duration, ease: flapEase, onUpdate: apply });
+    },
+    [animate, scope],
+  );
+
   /** Seal pulses, ribbon slips away, flap swings open, letter rises. */
   const openEnvelope = useCallback(async () => {
     animate("[data-title]", { opacity: 0.25, filter: "blur(2px)" }, { duration: t(0.6) });
     animate("[data-env-ribbon]", { opacity: 0, scale: 0.92 }, { duration: t(0.45) });
     await animate("[data-env-seal]", { scale: [1, 1.14, 1] }, { duration: t(0.45), ease: "easeInOut" });
-    // The flap slips behind the letter once it passes vertical
-    await animate(
-      "[data-env-flap]",
-      { rotateX: [0, -180], zIndex: [30, 30, 5] },
-      { duration: t(0.8), ease: [0.45, 0, 0.2, 1], zIndex: { duration: t(0.8), times: [0, 0.5, 0.51] } },
-    );
-    await animate("[data-env-letter]", { y: "-62%", scale: 1.04 }, { duration: t(0.85), ease });
-  }, [animate, t]);
+    // Exactly the closing motion in reverse (0° → −180°): the flap folds back over
+    // the top edge, uncovering the letter from the middle up. A steady ease spreads
+    // that reveal over the whole flip. (+180° was tried: its tip swings straight at
+    // the guest and looks like it vanishes.)
+    await turnFlap(0, -180, t(1.5), [0.37, 0, 0.63, 1]);
+    await animate("[data-env-letter]", { y: "-62%", scale: 1.04 }, { duration: t(1.1), ease });
+  }, [animate, t, turnFlap]);
 
   /** Exactly the reverse: letter slides back in, flap closes, ribbon returns. */
   const closeEnvelope = useCallback(async () => {
-    await animate("[data-env-letter]", { y: 0, scale: 1 }, { duration: t(0.7), ease });
-    await animate(
-      "[data-env-flap]",
-      { rotateX: [-180, 0], zIndex: [5, 5, 30] },
-      { duration: t(0.75), ease: [0.45, 0, 0.2, 1], zIndex: { duration: t(0.75), times: [0, 0.5, 0.51] } },
-    );
+    // Same speed and pace as opening, so closing is its exact mirror.
+    await animate("[data-env-letter]", { y: 0, scale: 1 }, { duration: t(1.1), ease });
+    await turnFlap(-180, 0, t(1.5), [0.37, 0, 0.63, 1]);
     animate("[data-env-ribbon]", { opacity: 1, scale: 1 }, { duration: t(0.45) });
     animate("[data-title]", { opacity: 1, filter: "blur(0px)" }, { duration: t(0.6) });
     await animate("[data-env-seal]", { scale: [1, 1.1, 1] }, { duration: t(0.4), ease: "easeInOut" });
-  }, [animate, t]);
+  }, [animate, t, turnFlap]);
 
   const toggleSeal = useCallback(async () => {
     if (busyRef.current || openingRef.current) return;
