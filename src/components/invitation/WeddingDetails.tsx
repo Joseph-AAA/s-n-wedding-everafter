@@ -15,19 +15,23 @@ export function WeddingDetails() {
   const items = [
     { Icon: CalendarIcon, title: locale === "en" || locale === "ms" ? `${date.weekday},` : date.weekday, sub: date.long, label: t("details.date") },
     { Icon: ClockIcon, title: time(wedding.event.ceremonyTime), sub: t("details.ceremonyLabel"), label: t("details.ceremony") },
-    { Icon: GlassesIcon, title: time(wedding.event.receptionTime), sub: t("details.receptionLabel"), label: t("details.reception") },
+    ...(wedding.show.reception
+      ? [{ Icon: GlassesIcon, title: time(wedding.event.receptionTime), sub: t("details.receptionLabel"), label: t("details.reception") }]
+      : []),
     { Icon: PinIcon, title: wedding.venue.name, sub: wedding.venue.addressLines.join(", "), label: t("details.venue") },
   ];
+  // Odd count: the last item spans both columns on the two-column (sm) layout.
+  const oddLast = (i: number) => items.length % 2 === 1 && i === items.length - 1;
 
   return (
     <section id="details" aria-labelledby="details-heading" className="relative scroll-mt-24 px-4 pt-14">
       <SectionHeading id="details-heading">{t("details.heading")}</SectionHeading>
-      <dl className="mx-auto mt-8 grid max-w-6xl grid-cols-1 gap-y-5 sm:grid-cols-2 lg:grid-cols-4">
+      <dl className={`mx-auto mt-8 grid max-w-6xl grid-cols-1 gap-y-5 sm:grid-cols-2 ${items.length === 4 ? "lg:grid-cols-4" : "lg:grid-cols-3"}`}>
         {items.map(({ Icon, title, sub, label }, i) => (
           <Reveal
             key={label}
             delay={i * 0.08}
-            className={`flex items-center gap-4 px-5 lg:justify-center ${i > 0 ? "lg:border-l lg:border-line/40" : ""} ${i % 2 === 1 ? "sm:border-l sm:border-line/40 lg:border-l" : ""}`}
+            className={`flex items-center gap-4 px-5 lg:justify-center ${i > 0 ? "lg:border-l lg:border-line/40" : ""} ${i % 2 === 1 ? "sm:border-l sm:border-line/40 lg:border-l" : ""} ${oddLast(i) ? "sm:col-span-2 sm:justify-center lg:col-span-1" : ""}`}
           >
             <span className="flex h-12 w-12 shrink-0 items-center justify-center rounded-full border border-line/40 bg-white/60 text-gold-deep shadow-[0_3px_10px_color-mix(in_srgb,var(--ea-primary-600,#a97c3c)_12%,transparent)]">
               <Icon size={26} />

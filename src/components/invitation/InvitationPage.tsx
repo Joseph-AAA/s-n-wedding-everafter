@@ -11,6 +11,7 @@ import { StoryPreview } from "./StoryPreview";
 import { GalleryPreview } from "./GalleryPreview";
 import { RsvpVenue } from "./RsvpVenue";
 import { Footer } from "./Footer";
+import { wedding } from "@/data/wedding";
 
 /** The full invitation experience revealed after the envelope opens. */
 export function InvitationPage() {
@@ -32,7 +33,7 @@ export function InvitationPage() {
         <Countdown />
         <WeddingDetails />
         <DressCode />
-        <FamiliesPreview />
+        {wedding.show.families && <FamiliesPreview />}
         <StoryPreview />
         <GalleryPreview />
         <RsvpVenue />

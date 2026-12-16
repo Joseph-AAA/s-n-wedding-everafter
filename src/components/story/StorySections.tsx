@@ -94,11 +94,8 @@ export function StoryTimeline() {
                 className={`col-start-2 pt-1 md:row-start-1 md:pt-0 ${photoLeft ? "md:col-start-3 md:text-left" : "md:col-start-1 md:text-right"}`}
               >
                 <h3 className="font-script text-[36px] leading-tight text-cocoa sm:text-[42px]">{t(`story.milestones.${m.id}.title`)}</h3>
-                {date ? (
-                  <p className="font-display text-[19px] text-gold-deep">{date}</p>
-                ) : (
-                  <p className="font-display text-[17px] italic text-cocoa-soft/80">{t("story.dateSoon")}</p>
-                )}
+                {/* No date given → nothing shown (story.dateSoon is kept in the translations, unused). */}
+                {date && <p className="font-display text-[19px] text-gold-deep">{date}</p>}
                 <div className={`mt-2 max-w-md space-y-2 font-display text-[18px] leading-relaxed text-cocoa ${photoLeft ? "" : "md:ml-auto"}`}>
                   {text.length ? (
                     text.map((para) => <p key={para}>{para}</p>)

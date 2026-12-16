@@ -1,4 +1,5 @@
 import type { Metadata } from "next";
+import { notFound } from "next/navigation";
 import { coupleShortNames, wedding } from "@/data/wedding";
 import { translate } from "@/i18n/translate";
 import { TopNav } from "@/components/invitation/TopNav";
@@ -20,6 +21,8 @@ export const metadata: Metadata = {
  * the couple hasn't supplied yet show a "to be shared soon" line.
  */
 export default function FamiliesPage() {
+  // Switched off in `wedding.show.families`: the page is kept but not served.
+  if (!wedding.show.families) notFound();
   return (
     <div
       className="relative min-h-screen overflow-x-clip"

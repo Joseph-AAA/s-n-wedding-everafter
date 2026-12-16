@@ -1,5 +1,6 @@
 "use server";
 
+import { headers } from "next/headers";
 import { wedding } from "@/data/wedding";
 import { createAdminClient } from "@/lib/supabase/admin";
 import type { DuplicateCheckResult, RsvpRecord, RsvpSubmission } from "@/types/rsvp";
@@ -17,6 +18,41 @@ const RECORD_COLUMNS =
 /** Only this site's wedding is accepted (one deployment = one wedding for now). */
 function assertWedding(weddingId: string) {
   if (weddingId !== wedding.rsvp.weddingId) throw new Error("Unknown wedding");
+}
+
+/*
+ * Flood protection for the public RSVP form, in two layers:
+ *  1. Per visitor (by IP): at most PER_IP_LIMIT submissions per window. Kept in
+ *     memory, so it is per server instance — a best-effort brake on one person.
+ *  2. Site-wide, from the database: at most SITE_LIMIT new responses per window
+ *     for this wedding, so a script spread over many IPs or instances still
+ *     cannot fill the guest list. Far above what real guests send at once.
+ * A blocked submission throws, and the form shows its usual "could not send" message.
+ */
+const WINDOW_MS = 10 * 60 * 1000;
+const PER_IP_LIMIT = 5;
+const SITE_LIMIT = 50;
+const recentByIp = new Map<string, number[]>();
+
+async function assertNotFlooding() {
+  const now = Date.now();
+  const h = await headers();
+  const ip = h.get("x-forwarded-for")?.split(",")[0]?.trim() || h.get("x-real-ip") || "unknown";
+  const times = (recentByIp.get(ip) ?? []).filter((t) => now - t < WINDOW_MS);
+  if (times.length >= PER_IP_LIMIT) throw new Error("Too many responses, please try again later");
+  // Forget idle visitors so the map cannot grow without bound.
+  if (recentByIp.size > 5000) for (const [k, v] of recentByIp) if (v.every((t) => now - t >= WINDOW_MS)) recentByIp.delete(k);
+
+  const { count, error } = await createAdminClient()
+    .from("rsvps")
+    .select("id", { count: "exact", head: true })
+    .eq("wedding_id", wedding.rsvp.weddingId)
+    .gte("created_at", new Date(now - WINDOW_MS).toISOString());
+  if (error) throw new Error("Could not save the response");
+  if ((count ?? 0) >= SITE_LIMIT) throw new Error("Too many responses, please try again later");
+
+  times.push(now);
+  recentByIp.set(ip, times);
 }
 
 export async function checkRsvpDuplicate(weddingId: string, phoneNumber: string): Promise<DuplicateCheckResult> {
@@ -47,6 +83,7 @@ export async function submitRsvp(submission: RsvpSubmission): Promise<RsvpRecord
   };
   const errors = validateRsvp(values, { maxAttendees: wedding.rsvp.maxAttendees, messageMaxLength: wedding.rsvp.messageMaxLength });
   if (Object.keys(errors).length > 0) throw new Error("Invalid response");
+  await assertNotFlooding();
 
   const { data, error } = await createAdminClient()
     .from("rsvps")

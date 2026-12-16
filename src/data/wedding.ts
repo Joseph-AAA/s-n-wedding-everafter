@@ -37,8 +37,8 @@ export const wedding = {
   /** Confirmation status — keep `false` until the couple signs off. */
   confirmed: {
     date: true,
-    /** Ceremony 3:00 PM is confirmed; the reception start time is not yet. */
-    times: false,
+    /** Ceremony 3:00 PM confirmed; the reception item is hidden (`show.reception`). */
+    times: true,
     venue: true,
     photos: false,
     music: false,
@@ -50,6 +50,18 @@ export const wedding = {
     rsvpDeadline: false,
     /** Contact number(s) for guest questions (`rsvp.contacts`). Confirmed 2026-12-16. */
     contact: true,
+  },
+
+  /**
+   * Optional parts of the invitation. `false` hides the part everywhere (navbar
+   * button, invitation section, its page returns 404) without deleting it —
+   * flip back to `true` to bring it back.
+   */
+  show: {
+    /** "Our Families" section, its navbar button and the /families page. Hidden at the couple's request (2026-12-16). */
+    families: false,
+    /** "Reception" item in Wedding Details (`event.receptionTime`). Hidden at the couple's request (2026-12-16). */
+    reception: false,
   },
 
   couple: {
@@ -70,7 +82,7 @@ export const wedding = {
     ceremonyTime: "15:00" as string,
     /** When the wedding ends (confirmed: 8:00 PM). Not shown yet; kept for calendars and planning. */
     endTime: "20:00" as string,
-    /** NOT YET CONFIRMED — reception start, 24h "HH:mm". Empty → "Time to be confirmed". */
+    /** Reception start, 24h "HH:mm". Only shown when `show.reception` is true; empty → "Time to be confirmed". */
     receptionTime: "" as string,
     /**
      * IANA time zone of the venue (confirmed: Malaysia). The countdown is computed

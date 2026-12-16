@@ -1,4 +1,5 @@
 import type { ComponentType } from "react";
+import { wedding } from "@/data/wedding";
 import { CalendarIcon, EnvelopeIcon, FamilyIcon, GalleryIcon, HeartIcon, HomeIcon, PinIcon } from "@/components/shared/Icons";
 
 /** Section anchors on the invitation page — shared by every navigation. */
@@ -15,7 +16,7 @@ export interface SectionLink {
  * Labels are translated: nav.full.<id> (desktop), nav.short.<id> (mobile bar)
  * and nav.preview.<id> (landing preview row) in src/i18n/translations.
  */
-export const sections: SectionLink[] = [
+const allSections: SectionLink[] = [
   { id: "invitation", Icon: HomeIcon },
   { id: "details", Icon: CalendarIcon, inLandingPreview: true },
   { id: "families", Icon: FamilyIcon },
@@ -24,6 +25,9 @@ export const sections: SectionLink[] = [
   { id: "rsvp", Icon: EnvelopeIcon, inLandingPreview: true },
   { id: "venue", Icon: PinIcon, inLandingPreview: true },
 ];
+
+/** The sections in use — optional ones switched off in `wedding.show` are left out. */
+export const sections: SectionLink[] = allSections.filter((s) => s.id !== "families" || wedding.show.families);
 
 /** Scrolls the invitation to a section, below the fixed header. `instant` lands without animating. */
 export function scrollToSection(id: SectionId, instant = false) {
