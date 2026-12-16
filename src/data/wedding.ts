@@ -105,7 +105,7 @@ export const wedding = {
     mapsQuery: "Kuala Lumpur Baptist Church, 70 Changkat Bukit Bintang, 50200 Kuala Lumpur, Malaysia",
     /**
      * Optional: a Google Maps embed URL ("Share → Embed a map" → src).
-     * When empty, an illustrated map preview is shown instead.
+     * When empty, a keyless Google Maps embed of `mapsQuery` is used.
      */
     mapEmbedUrl: "",
   },
@@ -335,6 +335,16 @@ export function siteUrl(): string {
   const vercel = process.env.VERCEL_PROJECT_PRODUCTION_URL || process.env.VERCEL_URL;
   if (vercel) return `https://${vercel}`;
   return "http://localhost:3000";
+}
+
+/** Google Maps language code for each site language (map labels follow the guest's choice). */
+const mapLanguages: Record<string, string> = { en: "en", my: "my", zh: "zh-CN", ms: "ms" };
+
+/** Interactive road map of the venue for an <iframe>; no API key needed. */
+export function googleMapsEmbedUrl(locale = "en"): string {
+  if (wedding.venue.mapEmbedUrl) return wedding.venue.mapEmbedUrl;
+  const q = wedding.venue.mapsQuery || [wedding.venue.name, ...wedding.venue.addressLines].join(", ");
+  return `https://maps.google.com/maps?q=${encodeURIComponent(q)}&z=16&hl=${mapLanguages[locale] ?? "en"}&output=embed`;
 }
 
 export function googleMapsUrl(): string {
