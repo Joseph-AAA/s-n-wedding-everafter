@@ -71,12 +71,18 @@ export const Envelope = forwardRef<HTMLDivElement, EnvelopeProps>(function Envel
         <path d="M0 200 150 104 300 200Z" fill="url(#pocket)" />
         <path d="M0 200 150 104 300 200" fill="none" strokeWidth=".9" style={{ stroke: "var(--ea-primary,#c9a063)" }} />
         <path d="M2 198 2 6M298 198 298 6M2 198H298" fill="none" strokeWidth="1.4" opacity=".8" style={{ stroke: "var(--ea-primary,#c9a063)" }} />
-        {/* embossed sprigs on the pocket */}
-        <g filter="url(#emboss)" strokeWidth=".5" style={{ fill: "var(--ea-background-300,#f9efdc)", stroke: "var(--ea-primary-300,#d8bb85)" }}>
-          {[0, 1, 2, 3, 4].map((i) => (
-            <ellipse key={i} cx={248 + i * 7} cy={186 - i * 9} rx="5" ry="2" transform={`rotate(${-40 - i * 5} ${248 + i * 7} ${186 - i * 9})`} />
-          ))}
-        </g>
+        {/* embossed sprigs on the pocket (shadow copy underneath, see EMBOSS_SHADOW) */}
+        {[true, false].map((shadow) => (
+          <g
+            key={String(shadow)}
+            strokeWidth=".5"
+            {...(shadow ? EMBOSS_SHADOW : { style: { fill: "var(--ea-background-300,#f9efdc)", stroke: "var(--ea-primary-300,#d8bb85)" } })}
+          >
+            {[0, 1, 2, 3, 4].map((i) => (
+              <ellipse key={i} cx={248 + i * 7} cy={186 - i * 9} rx="5" ry="2" transform={`rotate(${-40 - i * 5} ${248 + i * 7} ${186 - i * 9})`} />
+            ))}
+          </g>
+        ))}
       </svg>
 
       {/* Top flap */}
@@ -117,29 +123,9 @@ export const Envelope = forwardRef<HTMLDivElement, EnvelopeProps>(function Envel
           </defs>
           <path d="M0 0H300L162 126Q150 136 138 126Z" fill="url(#flap)" />
           <path d="M3 2H297L161 124Q150 133 139 124Z" fill="none" stroke="url(#gold-metal-h)" strokeWidth="1.8" />
-          {/* embossed gold leaf vines along both flap edges */}
-          {/* embossed sprigs: a fine vine with small alternating leaves */}
-          <g filter="url(#emboss)">
-            <path d="M22 14Q58 44 118 104M278 14Q242 44 182 104" fill="none" strokeWidth=".6" style={{ stroke: "var(--ea-primary-300,#d6b678)" }} />
-            {Array.from({ length: 14 }, (_, i) => {
-              const t = i / 13;
-              const lx = +(22 + t * 96).toFixed(2);
-              const ly = +(14 + t * 90 - Math.sin(t * Math.PI) * 6).toFixed(2);
-              const up = i % 2 === 0;
-              const ang = up ? -78 : 12;
-              const ox = up ? 2 : 5;
-              const oy = up ? -4 : 1;
-              const size = 3.4 - t * 1.2;
-              return (
-                <g key={i} strokeWidth=".35" style={{ fill: "var(--ea-primary-100,#f1dfb6)", stroke: "var(--ea-primary,#c9a063)" }}>
-                  <ellipse cx={lx + ox} cy={ly + oy} rx={size} ry={size * 0.38} transform={`rotate(${ang} ${lx + ox} ${ly + oy})`} />
-                  <ellipse cx={300 - lx - ox} cy={ly + oy} rx={size} ry={size * 0.38} transform={`rotate(${-ang} ${300 - lx - ox} ${ly + oy})`} />
-                </g>
-              );
-            })}
-            {/* little flourish near the tip */}
-            <path d="M138 112c-6-6-14-6-18 0M162 112c6-6 14-6 18 0" fill="none" strokeWidth=".6" style={{ stroke: "var(--ea-primary-300,#d6b678)" }} />
-          </g>
+          {/* embossed gold leaf vines along both flap edges: a shadow copy, then the vines */}
+          <FlapVines shadow />
+          <FlapVines />
           {/* Shadow that deepens as the flap tilts back, so its triangle stays distinct from the letter */}
           <path data-env-flap-shade d="M0 0H300L162 126Q150 136 138 126Z" opacity="0" style={{ fill: "var(--ea-foreground,#785032)" }} />
         </svg>
@@ -193,3 +179,42 @@ export const Envelope = forwardRef<HTMLDivElement, EnvelopeProps>(function Envel
     </div>
   );
 });
+
+/*
+ * The "embossed" look is a hand-drawn shadow: a copy of the shapes nudged 0.6 units
+ * down in deep gold at about half opacity, drawn underneath. (An SVG feDropShadow
+ * filter did this before, but phones smeared filtered shapes into vertical streaks
+ * while the envelope floats, until the page was scrolled.)
+ */
+const EMBOSS_SHADOW = {
+  transform: "translate(0 .6)",
+  opacity: 0.5,
+  style: { fill: "var(--ea-primary-700,#8a6430)", stroke: "var(--ea-primary-700,#8a6430)" },
+} as const;
+
+/** Small alternating leaves along both flap edges, computed once. */
+const FLAP_LEAVES = Array.from({ length: 14 }, (_, i) => {
+  const t = i / 13;
+  const lx = +(22 + t * 96).toFixed(2);
+  const ly = +(14 + t * 90 - Math.sin(t * Math.PI) * 6).toFixed(2);
+  const up = i % 2 === 0;
+  return { lx, ly, ang: up ? -78 : 12, ox: up ? 2 : 5, oy: up ? -4 : 1, size: 3.4 - t * 1.2 };
+});
+
+/** The flap's fine vines with leaves and the flourish near its tip; `shadow` draws the emboss shadow copy. */
+function FlapVines({ shadow = false }: { shadow?: boolean }) {
+  const line = shadow ? undefined : { stroke: "var(--ea-primary-300,#d6b678)" };
+  const leaf = shadow ? undefined : { fill: "var(--ea-primary-100,#f1dfb6)", stroke: "var(--ea-primary,#c9a063)" };
+  return (
+    <g {...(shadow ? EMBOSS_SHADOW : {})}>
+      <path d="M22 14Q58 44 118 104M278 14Q242 44 182 104" fill="none" strokeWidth=".6" style={line} />
+      {FLAP_LEAVES.map(({ lx, ly, ang, ox, oy, size }, i) => (
+        <g key={i} strokeWidth=".35" style={leaf}>
+          <ellipse cx={lx + ox} cy={ly + oy} rx={size} ry={size * 0.38} transform={`rotate(${ang} ${lx + ox} ${ly + oy})`} />
+          <ellipse cx={300 - lx - ox} cy={ly + oy} rx={size} ry={size * 0.38} transform={`rotate(${-ang} ${300 - lx - ox} ${ly + oy})`} />
+        </g>
+      ))}
+      <path d="M138 112c-6-6-14-6-18 0M162 112c6-6 14-6 18 0" fill="none" strokeWidth=".6" style={line} />
+    </g>
+  );
+}
