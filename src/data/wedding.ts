@@ -37,6 +37,7 @@ export const wedding = {
   /** Confirmation status — keep `false` until the couple signs off. */
   confirmed: {
     date: true,
+    /** Ceremony 3:00 PM is confirmed; the reception start time is not yet. */
     times: false,
     venue: true,
     photos: false,
@@ -62,11 +63,13 @@ export const wedding = {
     /** Wedding date, ISO calendar date (YYYY-MM-DD) at the venue. Confirmed: 16 January 2027. */
     date: "2027-01-16",
     /**
-     * NOT YET CONFIRMED — ceremony start, 24h "HH:mm" local venue time, e.g. "10:00".
-     * While empty, pages show "Time to be confirmed" and the countdown counts
-     * down to the start of the wedding day. Set it, then flip `confirmed.times`.
+     * Ceremony start, 24h "HH:mm" local venue time. Confirmed by the user
+     * (2026-12-16): the wedding runs 3:00 PM – 8:00 PM. The countdown counts
+     * down to this time.
      */
-    ceremonyTime: "" as string,
+    ceremonyTime: "15:00" as string,
+    /** When the wedding ends (confirmed: 8:00 PM). Not shown yet; kept for calendars and planning. */
+    endTime: "20:00" as string,
     /** NOT YET CONFIRMED — reception start, 24h "HH:mm". Empty → "Time to be confirmed". */
     receptionTime: "" as string,
     /**

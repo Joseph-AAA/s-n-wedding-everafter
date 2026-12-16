@@ -42,7 +42,8 @@ export function formatDate(date: string, locale: LocaleCode): LocalDate {
 /** "10:00" → "10:00 AM" / "上午10:00" / "10:00 PG" … */
 export function formatTime(time: string, locale: LocaleCode): string {
   const [hh, mm] = time.split(":").map(Number);
-  return new Intl.DateTimeFormat(intlTag(locale), { hour: "numeric", minute: "2-digit", hour12: true, timeZone: "UTC" }).format(
+  // English: "3:00 PM" (en-GB would give "3:00 pm"; dates keep en-GB's day-month order).
+  return new Intl.DateTimeFormat(locale === "en" ? "en-US" : intlTag(locale), { hour: "numeric", minute: "2-digit", hour12: true, timeZone: "UTC" }).format(
     new Date(Date.UTC(2000, 0, 1, hh, mm)),
   );
 }

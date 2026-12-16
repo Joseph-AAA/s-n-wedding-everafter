@@ -23,9 +23,10 @@ export async function proxy(request: NextRequest) {
     },
   });
 
-  const { data } = await supabase.auth.getUser();
+  // Verifies the token locally (public signing key) and refreshes it when it has expired.
+  const { data } = await supabase.auth.getClaims();
   const onLogin = request.nextUrl.pathname === "/dashboard/login";
-  if (!data.user && !onLogin) {
+  if (!data?.claims && !onLogin) {
     const url = request.nextUrl.clone();
     url.pathname = "/dashboard/login";
     url.search = "";
