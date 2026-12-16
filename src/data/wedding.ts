@@ -272,12 +272,12 @@ export const wedding = {
     weddingId: "sn-wedding",
     /**
      * Most people one household response may include, the guest included.
-     * TEMPORARY DEFAULT — not a limit set by the couple; adjust when they decide.
+     * Confirmed by the user (2026-12-16): 6.
      */
     maxAttendees: 6,
     /** Longest "Message for the Couple", in characters. */
     messageMaxLength: 300,
-    /** NOT YET CONFIRMED — last day to respond, "YYYY-MM-DD". Empty → no deadline card. */
+    /** Last day to respond, "YYYY-MM-DD". Left empty on purpose (2026-12-16: no deadline wanted) → no deadline card. */
     deadline: "" as string,
     /**
      * Who guests may call with questions (confirmed 2026-12-16). Phone in
