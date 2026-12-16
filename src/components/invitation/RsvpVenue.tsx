@@ -7,13 +7,13 @@ import { ArrowRightIcon, EnvelopeIcon, ExternalIcon, PinIcon } from "@/component
 import { Reveal } from "@/components/shared/Reveal";
 import { BlossomBranch } from "@/components/shared/Blossoms";
 
-/** F + G. RSVP call-to-action and venue location, side by side on desktop. */
+/** F + G. RSVP call-to-action and venue location, side by side from lg (stacked below, so the address never gets squeezed). */
 export function RsvpVenue() {
   return (
     <div className="relative mx-auto mt-14 max-w-6xl px-4">
       <BlossomBranch width={220} flip className="pointer-events-none absolute -left-24 -bottom-6 hidden h-auto w-[220px] rotate-[200deg] lg:block" />
       <BlossomBranch width={220} className="pointer-events-none absolute -right-24 -bottom-6 hidden h-auto w-[220px] -rotate-[200deg] lg:block" />
-      <Reveal className="relative grid overflow-hidden rounded-3xl border border-white/80 bg-gradient-to-br from-white/80 to-[var(--ea-background-200,#fdf2ec)]/80 shadow-[0_18px_40px_-16px_color-mix(in_srgb,var(--ea-foreground,#785032)_35%,transparent)] backdrop-blur-sm md:grid-cols-2">
+      <Reveal className="relative grid overflow-hidden rounded-3xl border border-white/80 bg-gradient-to-br from-white/80 to-[var(--ea-background-200,#fdf2ec)]/80 shadow-[0_18px_40px_-16px_color-mix(in_srgb,var(--ea-foreground,#785032)_35%,transparent)] backdrop-blur-sm lg:grid-cols-2">
         <Rsvp />
         <Venue />
       </Reveal>
@@ -24,7 +24,7 @@ export function RsvpVenue() {
 function Rsvp() {
   const { t } = useT();
   return (
-    <section id="rsvp" aria-labelledby="rsvp-heading" className="scroll-mt-24 p-7 sm:p-9 md:border-r md:border-line/30">
+    <section id="rsvp" aria-labelledby="rsvp-heading" className="scroll-mt-24 p-7 sm:p-9 lg:border-r lg:border-line/30">
       <div className="flex items-center gap-3">
         <EnvelopeIcon size={34} className="text-cocoa" />
         <h2 id="rsvp-heading" className="font-display text-[32px] font-medium text-cocoa">
@@ -45,7 +45,7 @@ function Venue() {
   const { name, addressLines, mapEmbedUrl } = wedding.venue;
   const { t } = useT();
   return (
-    <section id="venue" aria-labelledby="venue-heading" className="grid scroll-mt-24 items-center gap-5 border-t border-line/30 p-7 sm:grid-cols-[1fr_auto] sm:p-9 md:border-t-0">
+    <section id="venue" aria-labelledby="venue-heading" className="grid scroll-mt-24 items-center gap-5 border-t border-line/30 p-7 sm:grid-cols-[1fr_auto] sm:p-9 lg:border-t-0">
       <div>
         <div className="flex items-center gap-3">
           <PinIcon size={30} className="text-cocoa" />

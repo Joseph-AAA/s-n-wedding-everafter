@@ -122,7 +122,7 @@ export function ContactCard() {
                 <PhoneIcon size={22} className="shrink-0 text-gold-deep" />
                 <span className="min-w-0">
                   {c.label && <span className="block text-[15.5px] text-cocoa-soft">{c.label}</span>}
-                  <span className="block text-[18px] font-semibold text-cocoa">{c.phone}</span>
+                  <span className="block text-[18px] font-semibold text-cocoa lining-nums">{c.phone}</span>
                 </span>
               </a>
             </li>

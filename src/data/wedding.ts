@@ -48,8 +48,8 @@ export const wedding = {
     story: false,
     /** RSVP deadline (`rsvp.deadline`). */
     rsvpDeadline: false,
-    /** Contact number(s) for guest questions (`rsvp.contacts`). */
-    contact: false,
+    /** Contact number(s) for guest questions (`rsvp.contacts`). Confirmed 2026-12-16. */
+    contact: true,
   },
 
   couple: {
@@ -203,8 +203,8 @@ export const wedding = {
    */
   dressCode: {
     image: {
-      src: "/images/dress-code/dress-code-colours.jpg",
-      width: 1178,
+      src: "/images/dress-code/dress-code-palette.jpg",
+      width: 993,
       height: 613,
     },
     /** Names and the image's description are translated (dressCode.colours.<id>, dressCode.imageAlt). */
@@ -268,10 +268,11 @@ export const wedding = {
     /** NOT YET CONFIRMED — last day to respond, "YYYY-MM-DD". Empty → no deadline card. */
     deadline: "" as string,
     /**
-     * NOT YET CONFIRMED — who guests may call with questions, e.g.
-     * { label: "Saw Nyi Nyi Htoo", phone: "+60 12-345 6789" }. Empty → "to be shared soon".
+     * Who guests may call with questions (confirmed 2026-12-16). Phone in
+     * international form so the tap-to-call link works from abroad. `label`
+     * (e.g. a name) is optional; empty → only the number is shown.
      */
-    contacts: [] as { label: string; phone: string }[],
+    contacts: [{ label: "", phone: "+60 17-312 1310" }] as { label: string; phone: string }[],
   },
 
   /** Routes for the pages that will be built later. */
