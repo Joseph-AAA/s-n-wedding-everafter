@@ -322,7 +322,7 @@ export const wedding = {
      * the production domain is detected automatically. Set it if you add a
      * custom domain, e.g. "https://sn-wedding.com".
      */
-    url: "https://sn.crownandsealstudio.com" as string,
+    url: "https://saw-naw-wedding.crownandsealstudio.com" as string,
     shareTitle: "The Wedding of Saw Nyi Nyi Htoo & Naw Kelister",
     shareDescription: "You are cordially invited to celebrate the wedding of Saw Nyi Nyi Htoo and Naw Kelister.",
     /** Regenerate with `npm run generate:og` (see scripts/generate-og-image.mjs). */
