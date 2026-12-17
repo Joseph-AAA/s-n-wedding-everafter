@@ -11,12 +11,13 @@ import { ThemeProvider } from "@/theme-engine/client";
 import { themePresets } from "@/theme/presets";
 import { allowThemePreference, showFloatingThemeSwitcher, siteTheme } from "@/theme/site";
 import { FloatingThemeSwitcher } from "@/components/theme/FloatingThemeSwitcher";
-import { siteLanguages } from "@/i18n/config";
+import { languageCatalog } from "@/i18n/config";
 import { LanguageHead } from "@/i18n/LanguageHead";
 import { LanguageProvider } from "@/i18n/LanguageProvider";
 import { PagePhotosProvider } from "@/components/shared/PagePhotos";
 import { getPagePhotos } from "@/lib/photos/data";
 import { getPublishedTheme } from "@/lib/theme/data";
+import { getSiteLanguages } from "@/lib/languages/data";
 
 // Fonts are self-hosted by next/font at build time (no runtime requests to Google).
 const cormorant = Cormorant_Garamond({
@@ -74,16 +75,18 @@ export const viewport: Viewport = {
 
 export default async function RootLayout({ children }: { children: React.ReactNode }) {
   // The couple's photos for fixed spots (couple photo, portraits, story). Cached; refreshed from the dashboard.
-  const [pagePhotos, publishedTheme] = await Promise.all([
+  const [pagePhotos, publishedTheme, languages] = await Promise.all([
     getPagePhotos(wedding.rsvp.weddingId),
     // The couple's published theme (dashboard → Theme), or the default in src/theme/site.ts.
     getPublishedTheme(siteTheme.siteId),
+    // The couple's default language (dashboard → Language), or the one in src/i18n/config.ts.
+    getSiteLanguages(wedding.rsvp.weddingId),
   ]);
   return (
     // suppressHydrationWarning: the theme and language boot scripts may set
     // CSS variables and lang on <html> before React hydrates (only <html>'s own attributes).
     <html
-      lang="en"
+      lang={languageCatalog[languages.defaultLocale].htmlLang}
       data-scroll-behavior="smooth"
       data-ea-theme={publishedTheme.themeId}
       className={`${cormorant.variable} ${pinyon.variable} ${jost.variable} ${myanmar.variable}`}
@@ -91,11 +94,11 @@ export default async function RootLayout({ children }: { children: React.ReactNo
     >
       <head>
         <ThemeHead siteId={siteTheme.siteId} presets={themePresets} published={publishedTheme} allowPreference={allowThemePreference} />
-        <LanguageHead config={siteLanguages} />
+        <LanguageHead config={languages} />
       </head>
       <body>
         <ThemeProvider siteId={siteTheme.siteId} presets={themePresets} published={publishedTheme} allowPreference={allowThemePreference}>
-          <LanguageProvider config={siteLanguages}>
+          <LanguageProvider config={languages}>
             <SvgDefs />
             <PagePhotosProvider photos={pagePhotos}>
               <MusicProvider>{children}</MusicProvider>

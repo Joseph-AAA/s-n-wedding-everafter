@@ -13,7 +13,7 @@ export function LanguageHead({ config }: { config: SiteLanguageConfig }) {
 var detect=${detectLocale.toString()};
 var saved=null;try{saved=localStorage.getItem(${JSON.stringify(preferenceKey(config.siteId))})}catch(e){}
 var nav=navigator.languages&&navigator.languages.length?navigator.languages:[navigator.language];
-var l=detect(${JSON.stringify(config.enabled)},${JSON.stringify(config.defaultLocale)},${JSON.stringify(matchTable)},saved,nav);
+var l=detect(${JSON.stringify(config.enabled)},${JSON.stringify(config.defaultLocale)},${JSON.stringify(matchTable)},saved,nav,${config.followBrowser !== false});
 var h=document.documentElement,tags=${JSON.stringify(langTags)};
 h.lang=tags[l]||l;h.setAttribute("data-ea-lang",l);
 if(l!==${JSON.stringify(config.defaultLocale)}){h.setAttribute("data-ea-i18n-pending",l);setTimeout(function(){h.removeAttribute("data-ea-i18n-pending")},1500)}

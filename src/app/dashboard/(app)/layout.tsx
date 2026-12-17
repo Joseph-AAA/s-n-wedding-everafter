@@ -1,6 +1,8 @@
 import { requireMember } from "@/lib/dashboard/auth";
 import { coupleShortNames, wedding } from "@/data/wedding";
 import { DashboardNav } from "@/components/dashboard/DashboardNav";
+import { T } from "@/components/dashboard/T";
+import { LanguageSwitcher } from "@/components/shared/LanguageSwitcher";
 import { signOut } from "../actions";
 
 /** Signed-in area: everything below checks access before rendering. */
@@ -16,12 +18,13 @@ export default async function DashboardLayout({ children }: { children: React.Re
           </div>
           <DashboardNav />
           <div className="ml-auto flex items-center gap-2 text-sm">
+            <LanguageSwitcher tone="dark" compact />
             <a href="/" target="_blank" rel="noopener" className="dash-btn dash-btn-ghost">
-              View site ↗
+              <T k="dashboard.viewSite" />
             </a>
             <form action={signOut}>
               <button type="submit" className="dash-btn dash-btn-ghost" title={member.email}>
-                Sign out
+                <T k="dashboard.signOut" />
               </button>
             </form>
           </div>

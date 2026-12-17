@@ -7,6 +7,7 @@ import { getMember, requireMember } from "@/lib/dashboard/auth";
 import { photosTag } from "@/lib/photos/data";
 import { isPageSlot, type PageSlotId } from "@/lib/photos/pageSlots";
 import { themeTag, validTheme } from "@/lib/theme/data";
+import { languagesTag, validLanguages } from "@/lib/languages/data";
 import { sanitizeColors, type ThemeColors } from "@/theme-engine";
 import { createAdminClient } from "@/lib/supabase/admin";
 import { PHOTO_BUCKET } from "@/lib/supabase/env";
@@ -20,21 +21,22 @@ import { createSessionClient } from "@/lib/supabase/server";
 // ── Login ────────────────────────────────────────────────────────────────────
 
 export interface LoginState {
-  error: string | null;
+  /** Shown in the couple's language by the login form (dashboard.login.errors.*). */
+  error: "missing" | "wrong" | "noAccess" | null;
 }
 
 export async function signIn(_prev: LoginState, formData: FormData): Promise<LoginState> {
   const email = String(formData.get("email") ?? "").trim().toLowerCase();
   const password = String(formData.get("password") ?? "");
-  if (!email || !password) return { error: "Please enter your email and password." };
+  if (!email || !password) return { error: "missing" };
 
   const supabase = await createSessionClient();
   const { error } = await supabase.auth.signInWithPassword({ email, password });
-  if (error) return { error: "That email and password don't match. Please try again." };
+  if (error) return { error: "wrong" };
 
   if (!(await getMember())) {
     await supabase.auth.signOut();
-    return { error: "This account doesn't have access to this wedding's dashboard." };
+    return { error: "noAccess" };
   }
   redirect("/dashboard/guests");
 }
@@ -252,5 +254,18 @@ export async function publishTheme(themeId: string, colors?: Partial<ThemeColors
     .eq("id", member.siteId);
   if (error) throw new Error("Could not publish the theme");
   revalidateTag(themeTag(member.siteId), { expire: 0 });
+  revalidatePath("/", "layout");
+}
+
+// ── Languages ────────────────────────────────────────────────────────────────
+
+/** Saves the language first-time guests see, and whether their phone's language comes first. */
+export async function saveLanguages(defaultLocale: string, followBrowser: boolean) {
+  const member = await requireMember();
+  const settings = validLanguages({ defaultLocale, followBrowser: Boolean(followBrowser) });
+  if (!settings) throw new Error("Unknown language");
+  const { error } = await createAdminClient().from("sites").update({ languages: settings }).eq("id", member.siteId);
+  if (error) throw new Error("Could not save the language settings");
+  revalidateTag(languagesTag(member.siteId), { expire: 0 });
   revalidatePath("/", "layout");
 }

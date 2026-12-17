@@ -34,7 +34,7 @@ function currentLocale(config: SiteLanguageConfig): LocaleCode {
   const hit = cache.get(config.siteId);
   if (hit && isLocale(hit, config.enabled)) return hit;
   const nav = navigator.languages?.length ? navigator.languages : [navigator.language];
-  const picked = detectLocale(config.enabled, config.defaultLocale, matchTable, readSaved(config.siteId), nav);
+  const picked = detectLocale(config.enabled, config.defaultLocale, matchTable, readSaved(config.siteId), nav, config.followBrowser !== false);
   const locale = isLocale(picked, config.enabled) ? picked : config.defaultLocale;
   cache.set(config.siteId, locale);
   return locale;

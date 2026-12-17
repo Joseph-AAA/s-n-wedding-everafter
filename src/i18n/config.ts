@@ -49,9 +49,14 @@ export interface SiteLanguageConfig {
   enabled: LocaleCode[];
   /** Used when neither a saved choice nor the browser matches. Must be enabled. */
   defaultLocale: LocaleCode;
+  /**
+   * Whether a first-time guest gets their phone's language when the site has it.
+   * Off: everyone starts in `defaultLocale` until they pick another. Default on.
+   */
+  followBrowser?: boolean;
 }
 
-/** This wedding's languages. */
+/** This wedding's languages. The couple's dashboard choice (sites.languages) overrides defaultLocale and followBrowser. */
 export const siteLanguages: SiteLanguageConfig = {
   siteId: "sn-wedding",
   enabled: ["en", "my", "zh", "ms"],
@@ -65,8 +70,8 @@ export const preferenceKey = (siteId: string) => `everafter:language:${siteId}`;
 
 /**
  * Picks the language to show. Order: the guest's saved choice (if still
- * enabled) → the first browser language that matches an enabled one → the
- * wedding's default.
+ * enabled) → the first browser language that matches an enabled one (unless
+ * the couple turned that off) → the wedding's default.
  *
  * Self-contained on purpose (no outer references): its source is also
  * inlined into the <head> boot script, so the choice is made before paint.
@@ -77,9 +82,10 @@ export function detectLocale(
   matchTable: Record<string, string[]>,
   saved: string | null,
   browserLanguages: readonly string[],
+  followBrowser: boolean,
 ): string {
   if (saved && enabled.indexOf(saved) !== -1) return saved;
-  for (let i = 0; i < browserLanguages.length; i++) {
+  for (let i = 0; followBrowser && i < browserLanguages.length; i++) {
     const tag = String(browserLanguages[i] || "").toLowerCase();
     for (let j = 0; j < enabled.length; j++) {
       const prefixes = matchTable[enabled[j]] || [enabled[j]];

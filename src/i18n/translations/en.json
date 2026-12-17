@@ -284,5 +284,191 @@
     "title": "Coming Soon",
     "message": "This part of our invitation is being lovingly prepared. Please check back soon.",
     "back": "Back to the invitation"
+  },
+  "dashboard": {
+    "title": "Couple Dashboard",
+    "nav": {
+      "label": "Dashboard",
+      "guests": "Guests",
+      "photos": "Photos",
+      "theme": "Theme",
+      "language": "Language"
+    },
+    "viewSite": "View site ↗",
+    "signOut": "Sign out",
+    "loading": "Loading",
+    "cancel": "Cancel",
+    "remove": "Remove",
+    "delete": "Delete",
+    "adjust": "Adjust",
+    "all": "All",
+    "saveError": "That change couldn't be saved. Please try again.",
+    "login": {
+      "email": "Email",
+      "password": "Password",
+      "signIn": "Sign in",
+      "signingIn": "Signing in…",
+      "errors": {
+        "missing": "Please enter your email and password.",
+        "wrong": "That email and password don't match. Please try again.",
+        "noAccess": "This account doesn't have access to this wedding's dashboard."
+      }
+    },
+    "guests": {
+      "title": "Guest list",
+      "intro": "Every RSVP your guests send appears here. One response per household.",
+      "download": "Download for Excel (.csv)",
+      "attendingPeople": "Guests attending",
+      "attendingPeopleSub": "people in total",
+      "attendingHouseholds": "Households attending",
+      "responsesSub": "responses",
+      "declined": "Can't attend",
+      "responses": "Responses",
+      "respondedSub": "households replied",
+      "filterAttending": "Attending",
+      "search": "Search name or phone",
+      "searchLabel": "Search guests",
+      "empty": "No responses yet. When guests RSVP on the website, they'll appear here.",
+      "noMatch": "No responses match.",
+      "samePhone": "Same phone as another response",
+      "samePhoneTitle": "Another response used the same phone number",
+      "attending_one": "Attending · {count} person",
+      "attending_other": "Attending · {count} people",
+      "with": "With:",
+      "received": "Received {date}",
+      "removeTitle": "Remove {name}'s response?",
+      "cantUndo": "This can't be undone.",
+      "removeError": "Could not remove the response. Please try again.",
+      "loadError": "Could not load the guest list. Please refresh the page."
+    },
+    "photos": {
+      "title": "Photos",
+      "tabsLabel": "Photo sections",
+      "tabGallery": "Gallery",
+      "tabPages": "Story & Families",
+      "loadError": "Could not load your photos. Please refresh the page.",
+      "intro": "Photos appear in the website's Gallery, and the first few in the invitation's photo strip. Drag photos to change their order (on a phone: press and hold, then drag). Changes show on the website straight away.",
+      "addTo": "Add to",
+      "choose": "Choose photos",
+      "dropHint": "or drag them here. Large photos are resized automatically.",
+      "uploading": "Uploading…",
+      "progress": "{done} of {total}",
+      "added_one": "{count} photo added to {category}.",
+      "added_other": "{count} photos added to {category}.",
+      "partial": "{saved} added. {failed} couldn't be uploaded ({names}). Please try those again as JPEG or PNG.",
+      "empty": "No photos yet. Until you add some, guests see the illustrated “Photo coming soon” placeholders.",
+      "emptyCategory": "No photos in {category} yet.",
+      "dragTitle": "Drag to reorder",
+      "hidden": "Hidden",
+      "category": "Category",
+      "moveEarlier": "Move earlier",
+      "moveLater": "Move later",
+      "hide": "Hide",
+      "show": "Show",
+      "deleteTitle": "Delete this photo?",
+      "deleteMessage": "It will be removed from the website.",
+      "photoAlt": "{category} photo"
+    },
+    "pagePhotos": {
+      "intro": "One photo for each spot on the website. Empty spots show a soft illustrated placeholder until you add a photo.",
+      "groups": {
+        "main": "Main",
+        "families": "Our Families",
+        "story": "Our Story"
+      },
+      "noPhoto": "No photo yet",
+      "replace": "Replace",
+      "add": "Add photo",
+      "uploadError": "Couldn't upload {name}. Please try again with a JPEG or PNG photo.",
+      "removeTitle": "Remove this photo ({label})?",
+      "removeMessage": "The website will show its placeholder again.",
+      "slots": {
+        "couple": {
+          "label": "Main couple photo",
+          "where": "Invitation's “Our Story” card and the top of the Our Story, Families, Gallery and RSVP pages"
+        },
+        "families": {
+          "label": "Families photo",
+          "where": "Invitation's “Our Families” card"
+        },
+        "groom-portrait": {
+          "label": "Groom's portrait",
+          "where": "Families page, “About the groom”"
+        },
+        "bride-portrait": {
+          "label": "Bride's portrait",
+          "where": "Families page, “About the bride”"
+        },
+        "story-met": {
+          "label": "How We Met",
+          "where": "Our Story page, first milestone"
+        },
+        "story-closer": {
+          "label": "Growing Closer",
+          "where": "Our Story page, second milestone"
+        },
+        "story-proposal": {
+          "label": "The Proposal",
+          "where": "Our Story page, third milestone"
+        },
+        "story-next": {
+          "label": "Our Next Chapter",
+          "where": "Our Story page, last milestone"
+        }
+      }
+    },
+    "position": {
+      "title": "Adjust photo position",
+      "intro": "Drag the photo to choose what stays in view — for example, keep faces inside the frame.",
+      "sliderLabel": "Photo position (use arrow keys)",
+      "valueText": "{x}% across, {y}% down",
+      "dragHint": "✥ Drag to move",
+      "reset": "Reset to centre",
+      "save": "Save position",
+      "shapes": {
+        "photoStrip": "Invitation photo strip",
+        "galleryCover": "Gallery category cover",
+        "pageTops": "Page tops",
+        "invitationCard": "Invitation card",
+        "roundPortrait": "Round portrait",
+        "storyPhoto": "Story photo"
+      }
+    },
+    "theme": {
+      "title": "Theme",
+      "intro": "Choose your website's colours. Trying a theme only changes it for you, in this browser, until you publish it.",
+      "guestsSee": "Guests see:",
+      "previewing": "You're previewing:",
+      "onlyYou": "(only you can see this)",
+      "pickHint": "Pick a theme below to preview it.",
+      "seeOnSite": "See it on the website ↗",
+      "discard": "Discard",
+      "publish": "Publish for all guests",
+      "publishing": "Publishing…",
+      "published": "Published! Every guest now sees this theme.",
+      "publishError": "The theme couldn't be published. Please try again.",
+      "designs": "Designs",
+      "designsIntro": "Five ready-made colour themes, each matched to the invitation's artwork.",
+      "designsLabel": "Theme designs",
+      "custom": "Custom colours",
+      "customIntro": "Start from a design and change any colour. “Apply” previews it for you; then publish it above.",
+      "apply": "Apply (preview)"
+    },
+    "language": {
+      "title": "Language",
+      "intro": "Choose the language guests see first when they open the website.",
+      "defaultHeading": "Default language",
+      "defaultHint": "The website opens in this language for a guest who hasn't chosen one yet.",
+      "followBrowser": "Use the guest's phone language if the website has it",
+      "followHint": "For example, a guest whose phone is set to Chinese sees Chinese. Turn this off so everyone starts in the default language.",
+      "note": "Guests can switch language at any time with the globe button, and their choice is remembered on their phone.",
+      "save": "Save",
+      "saving": "Saving…",
+      "saved": "Saved! Guests now start in {language}.",
+      "savedFollow": "Saved! Guests see their phone's language if the website has it, otherwise {language}.",
+      "saveError": "Couldn't save. Please try again.",
+      "dashboardHeading": "This dashboard",
+      "dashboardHint": "Use the globe button at the top to change the language of this dashboard. It also changes the website's language on this device."
+    }
   }
 }

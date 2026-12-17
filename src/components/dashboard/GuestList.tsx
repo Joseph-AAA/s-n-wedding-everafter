@@ -4,10 +4,14 @@ import { useMemo, useState, useTransition } from "react";
 import { deleteRsvp } from "@/app/dashboard/actions";
 import type { RsvpRecord } from "@/types/rsvp";
 import { useConfirm } from "./ConfirmDialog";
+import { languageCatalog } from "@/i18n/config";
+import { useLanguage } from "@/i18n/useLanguage";
 
 type Filter = "all" | "attending" | "declined";
 
-const dateTime = new Intl.DateTimeFormat("en-GB", { day: "numeric", month: "short", hour: "2-digit", minute: "2-digit", timeZone: "Asia/Kuala_Lumpur" });
+const DATE_OPTIONS: Intl.DateTimeFormatOptions = { day: "numeric", month: "short", hour: "2-digit", minute: "2-digit", timeZone: "Asia/Kuala_Lumpur" };
+/** The spreadsheet stays in English, so it reads the same whoever downloads it. */
+const csvDateTime = new Intl.DateTimeFormat("en-GB", DATE_OPTIONS);
 
 /** CSV field: quoted, with quotes doubled; formula-like starts neutralised for Excel. */
 function csvField(v: string | number) {
@@ -26,7 +30,7 @@ function downloadCsv(rows: RsvpRecord[]) {
       r.attendee_count,
       r.accompanying_guests.join(", "),
       r.additional_message ?? "",
-      dateTime.format(new Date(r.created_at)),
+      csvDateTime.format(new Date(r.created_at)),
     ].map(csvField).join(","),
   );
   // BOM so Excel reads Burmese and Chinese names correctly.
@@ -44,6 +48,8 @@ export function GuestList({ responses }: { responses: RsvpRecord[] }) {
   const [removing, setRemoving] = useState<string | null>(null);
   const [error, setError] = useState<string | null>(null);
   const [confirm, confirmDialog] = useConfirm();
+  const { t, locale } = useLanguage();
+  const dateTime = useMemo(() => new Intl.DateTimeFormat(languageCatalog[locale].htmlLang, DATE_OPTIONS), [locale]);
 
   const stats = useMemo(() => {
     const attending = responses.filter((r) => r.attendance_status === "attending");
@@ -75,7 +81,7 @@ export function GuestList({ responses }: { responses: RsvpRecord[] }) {
   }, [responses, filter, query]);
 
   async function remove(r: RsvpRecord) {
-    const ok = await confirm({ title: `Remove ${r.guest_name}'s response?`, message: "This can't be undone." });
+    const ok = await confirm({ title: t("dashboard.guests.removeTitle", { name: r.guest_name }), message: t("dashboard.guests.cantUndo") });
     if (!ok) return;
     setError(null);
     setRemoving(r.id);
@@ -83,7 +89,7 @@ export function GuestList({ responses }: { responses: RsvpRecord[] }) {
       try {
         await deleteRsvp(r.id);
       } catch {
-        setError("Could not remove the response. Please try again.");
+        setError(t("dashboard.guests.removeError"));
       } finally {
         setRemoving(null);
       }
@@ -94,20 +100,20 @@ export function GuestList({ responses }: { responses: RsvpRecord[] }) {
     <div>
       <div className="flex flex-wrap items-end justify-between gap-3">
         <div>
-          <h1 className="font-display text-3xl font-semibold">Guest list</h1>
-          <p className="text-sm text-cocoa-soft">Every RSVP your guests send appears here. One response per household.</p>
+          <h1 className="font-display text-3xl font-semibold">{t("dashboard.guests.title")}</h1>
+          <p className="text-sm text-cocoa-soft">{t("dashboard.guests.intro")}</p>
         </div>
         <button type="button" onClick={() => downloadCsv(shown)} disabled={shown.length === 0} className="dash-btn dash-btn-outline">
-          Download for Excel (.csv)
+          {t("dashboard.guests.download")}
         </button>
       </div>
 
       <dl className="mt-6 grid grid-cols-2 gap-3 lg:grid-cols-4">
         {[
-          ["Guests attending", stats.people, "people in total"],
-          ["Households attending", stats.attendingHouseholds, "responses"],
-          ["Can't attend", stats.declined, "responses"],
-          ["Responses", stats.households, "households replied"],
+          [t("dashboard.guests.attendingPeople"), stats.people, t("dashboard.guests.attendingPeopleSub")],
+          [t("dashboard.guests.attendingHouseholds"), stats.attendingHouseholds, t("dashboard.guests.responsesSub")],
+          [t("dashboard.guests.declined"), stats.declined, t("dashboard.guests.responsesSub")],
+          [t("dashboard.guests.responses"), stats.households, t("dashboard.guests.respondedSub")],
         ].map(([label, value, sub]) => (
           <div key={label} className="dash-card p-4">
             <dt className="text-sm text-cocoa-soft">{label}</dt>
@@ -132,25 +138,25 @@ export function GuestList({ responses }: { responses: RsvpRecord[] }) {
             aria-pressed={filter === f}
             className={`dash-btn ${filter === f ? "dash-btn-primary" : "dash-btn-outline"}`}
           >
-            {f === "all" ? "All" : f === "attending" ? "Attending" : "Can't attend"}
+            {f === "all" ? t("dashboard.all") : f === "attending" ? t("dashboard.guests.filterAttending") : t("dashboard.guests.declined")}
           </button>
         ))}
         <input
           type="search"
           value={query}
           onChange={(e) => setQuery(e.target.value)}
-          placeholder="Search name or phone"
-          aria-label="Search guests"
+          placeholder={t("dashboard.guests.search")}
+          aria-label={t("dashboard.guests.searchLabel")}
           className="dash-input ml-auto w-full sm:w-64"
         />
       </div>
 
       {responses.length === 0 ? (
         <div className="dash-card mt-4 p-10 text-center text-cocoa-soft">
-          No responses yet. When guests RSVP on the website, they&apos;ll appear here.
+          {t("dashboard.guests.empty")}
         </div>
       ) : shown.length === 0 ? (
-        <div className="dash-card mt-4 p-8 text-center text-cocoa-soft">No responses match.</div>
+        <div className="dash-card mt-4 p-8 text-center text-cocoa-soft">{t("dashboard.guests.noMatch")}</div>
       ) : (
         <ul className="mt-4 space-y-3">
           {shown.map((r) => {
@@ -165,19 +171,19 @@ export function GuestList({ responses }: { responses: RsvpRecord[] }) {
                         {r.phone_number}
                       </a>
                       {sharedPhones.has(r.phone_number) && (
-                        <span className="ml-2 rounded-full bg-amber-100 px-2 py-0.5 text-xs text-amber-900" title="Another response used the same phone number">
-                          Same phone as another response
+                        <span className="ml-2 rounded-full bg-amber-100 px-2 py-0.5 text-xs text-amber-900" title={t("dashboard.guests.samePhoneTitle")}>
+                          {t("dashboard.guests.samePhone")}
                         </span>
                       )}
                     </p>
                   </div>
                   <span className={`rounded-full px-3 py-1 text-sm font-medium ${attending ? "bg-emerald-50 text-emerald-800" : "bg-stone-100 text-stone-700"}`}>
-                    {attending ? `Attending · ${r.attendee_count} ${r.attendee_count === 1 ? "person" : "people"}` : "Can't attend"}
+                    {attending ? t("dashboard.guests.attending", { count: r.attendee_count }) : t("dashboard.guests.declined")}
                   </span>
                 </div>
                 {r.accompanying_guests.length > 0 && (
                   <p className="mt-3 text-sm">
-                    <span className="text-cocoa-soft">With: </span>
+                    <span className="text-cocoa-soft">{t("dashboard.guests.with")} </span>
                     {r.accompanying_guests.join(", ")}
                   </p>
                 )}
@@ -187,9 +193,9 @@ export function GuestList({ responses }: { responses: RsvpRecord[] }) {
                   </blockquote>
                 )}
                 <div className="mt-3 flex items-center justify-between text-xs text-cocoa-soft">
-                  <span>Received {dateTime.format(new Date(r.created_at))}</span>
+                  <span>{t("dashboard.guests.received", { date: dateTime.format(new Date(r.created_at)) })}</span>
                   <button type="button" onClick={() => remove(r)} disabled={pending} className="rounded-full px-2 py-1 hover:bg-red-50 hover:text-red-800">
-                    Remove
+                    {t("dashboard.remove")}
                   </button>
                 </div>
               </li>

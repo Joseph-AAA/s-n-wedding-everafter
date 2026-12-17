@@ -8,6 +8,7 @@ import { browserClient } from "@/lib/supabase/browser";
 import { PHOTO_BUCKET } from "@/lib/supabase/env";
 import { PositionEditor } from "./PositionEditor";
 import { useConfirm } from "./ConfirmDialog";
+import { useLanguage } from "@/i18n/useLanguage";
 
 export interface ManagedPagePhoto {
   slot: PageSlotId;
@@ -16,7 +17,7 @@ export interface ManagedPagePhoto {
   focusY: number;
 }
 
-const groups = ["Main", "Our Families", "Our Story"] as const;
+const groups = ["main", "families", "story"] as const;
 
 /** One card per fixed photo spot: upload / replace, adjust position, remove. */
 export function PagePhotoManager({ photos }: { photos: ManagedPagePhoto[] }) {
@@ -27,6 +28,8 @@ export function PagePhotoManager({ photos }: { photos: ManagedPagePhoto[] }) {
   const [adjusting, setAdjusting] = useState<{ slot: PageSlot; photo: ManagedPagePhoto } | null>(null);
   const [confirm, confirmDialog] = useConfirm();
   const [, startTransition] = useTransition();
+  const { t } = useLanguage();
+  const slotLabel = (slot: PageSlot) => t(`dashboard.pagePhotos.slots.${slot.id}.label`);
 
   const photoOf = (slot: PageSlotId) => items.find((p) => p.slot === slot);
 
@@ -40,14 +43,14 @@ export function PagePhotoManager({ photos }: { photos: ManagedPagePhoto[] }) {
       if (uploadError) throw uploadError;
       await setPagePhoto(slot, ticket.path, width, height);
     } catch {
-      setError(`Couldn't upload ${file.name}. Please try again with a JPEG or PNG photo.`);
+      setError(t("dashboard.pagePhotos.uploadError", { name: file.name }));
     } finally {
       setBusy(null);
     }
   }
 
   async function remove(slot: PageSlot) {
-    if (!(await confirm({ title: `Remove the ${slot.label.toLowerCase()}?`, message: "The website will show its placeholder again." }))) return;
+    if (!(await confirm({ title: t("dashboard.pagePhotos.removeTitle", { label: slotLabel(slot) }), message: t("dashboard.pagePhotos.removeMessage") }))) return;
     const before = items;
     setItems(items.filter((p) => p.slot !== slot.id));
     startTransition(async () => {
@@ -55,7 +58,7 @@ export function PagePhotoManager({ photos }: { photos: ManagedPagePhoto[] }) {
         await removePagePhoto(slot.id);
       } catch {
         setItems(before);
-        setError("That change couldn't be saved. Please try again.");
+        setError(t("dashboard.saveError"));
       }
     });
   }
@@ -68,16 +71,14 @@ export function PagePhotoManager({ photos }: { photos: ManagedPagePhoto[] }) {
         await setPagePhotoFocus(slot, x, y);
       } catch {
         setItems(before);
-        setError("That change couldn't be saved. Please try again.");
+        setError(t("dashboard.saveError"));
       }
     });
   }
 
   return (
     <div>
-      <p className="text-sm text-cocoa-soft">
-        One photo for each spot on the website. Empty spots show a soft illustrated placeholder until you add a photo.
-      </p>
+      <p className="text-sm text-cocoa-soft">{t("dashboard.pagePhotos.intro")}</p>
       {error && (
         <p role="alert" className="mt-4 rounded-xl bg-red-50 px-3 py-2 text-sm text-red-800">
           {error}
@@ -86,7 +87,7 @@ export function PagePhotoManager({ photos }: { photos: ManagedPagePhoto[] }) {
 
       {groups.map((group) => (
         <section key={group} className="mt-6">
-          <h2 className="font-display text-xl font-semibold">{group}</h2>
+          <h2 className="font-display text-xl font-semibold">{t(`dashboard.pagePhotos.groups.${group}`)}</h2>
           <ul className="mt-3 grid gap-3 sm:grid-cols-2 lg:grid-cols-4">
             {pageSlots
               .filter((s) => s.group === group)
@@ -109,7 +110,7 @@ export function PagePhotoManager({ photos }: { photos: ManagedPagePhoto[] }) {
       {adjusting && (
         <PositionEditor
           url={adjusting.photo.url}
-          alt={adjusting.slot.label}
+          alt={slotLabel(adjusting.slot)}
           initial={{ x: adjusting.photo.focusX, y: adjusting.photo.focusY }}
           frameRatio={adjusting.slot.shapes[0].ratio}
           previews={adjusting.slot.shapes}
@@ -143,6 +144,8 @@ function SlotCard({
   onRemove: () => void;
 }) {
   const inputRef = useRef<HTMLInputElement>(null);
+  const { t } = useLanguage();
+  const label = t(`dashboard.pagePhotos.slots.${slot.id}.label`);
   const round = slot.shapes[0].round;
   const ratio = slot.shapes[0].ratio;
 
@@ -151,16 +154,16 @@ function SlotCard({
       <div className={`relative bg-cream ${round ? "flex justify-center p-3" : ""}`}>
         <div className={`relative overflow-hidden bg-cream ${round ? "w-32 rounded-full ring-2 ring-gold/40" : "w-full"}`} style={{ aspectRatio: ratio }}>
           {photo ? (
-            <img src={photo.url} alt={slot.label} className="h-full w-full object-cover" style={{ objectPosition: `${photo.focusX}% ${photo.focusY}%` }} />
+            <img src={photo.url} alt={label} className="h-full w-full object-cover" style={{ objectPosition: `${photo.focusX}% ${photo.focusY}%` }} />
           ) : (
-            <div className="flex h-full w-full items-center justify-center p-3 text-center text-xs text-cocoa-soft">No photo yet</div>
+            <div className="flex h-full w-full items-center justify-center p-3 text-center text-xs text-cocoa-soft">{t("dashboard.pagePhotos.noPhoto")}</div>
           )}
-          {busy && <div className="absolute inset-0 flex items-center justify-center bg-ivory/80 text-sm font-medium">Uploading…</div>}
+          {busy && <div className="absolute inset-0 flex items-center justify-center bg-ivory/80 text-sm font-medium">{t("dashboard.photos.uploading")}</div>}
         </div>
       </div>
       <div className="flex flex-1 flex-col p-3">
-        <p className="font-display text-lg font-semibold leading-tight">{slot.label}</p>
-        <p className="mt-0.5 flex-1 text-xs leading-snug text-cocoa-soft">{slot.where}</p>
+        <p className="font-display text-lg font-semibold leading-tight">{label}</p>
+        <p className="mt-0.5 flex-1 text-xs leading-snug text-cocoa-soft">{t(`dashboard.pagePhotos.slots.${slot.id}.where`)}</p>
         <input
           ref={inputRef}
           type="file"
@@ -175,15 +178,15 @@ function SlotCard({
         />
         <div className="mt-3 flex flex-wrap gap-1.5">
           <button type="button" disabled={disabled} onClick={() => inputRef.current?.click()} className={`dash-btn ${photo ? "dash-btn-outline" : "dash-btn-primary"} px-3 py-1.5 text-xs`}>
-            {photo ? "Replace" : "Add photo"}
+            {photo ? t("dashboard.pagePhotos.replace") : t("dashboard.pagePhotos.add")}
           </button>
           {photo && (
             <>
               <button type="button" disabled={disabled} onClick={() => onAdjust(photo)} className="dash-btn dash-btn-ghost px-3 py-1.5 text-xs">
-                Adjust
+                {t("dashboard.adjust")}
               </button>
               <button type="button" disabled={disabled} onClick={onRemove} className="dash-btn px-3 py-1.5 text-xs text-red-800 hover:bg-red-50">
-                Remove
+                {t("dashboard.remove")}
               </button>
             </>
           )}

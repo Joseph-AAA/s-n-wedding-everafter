@@ -18,46 +18,40 @@ export type PageSlotId = (typeof pageSlotIds)[number];
 
 export const isPageSlot = (v: unknown): v is PageSlotId => pageSlotIds.includes(v as PageSlotId);
 
+/** Names of the frame shapes (translations: dashboard.position.shapes.*). */
+export type SlotShapeName = "photoStrip" | "galleryCover" | "pageTops" | "invitationCard" | "roundPortrait" | "storyPhoto";
+
 /** The frame shapes a spot is shown in, for the position previews. */
 export interface SlotShape {
-  label: string;
+  label: SlotShapeName;
   /** Width ÷ height. */
   ratio: number;
   round?: boolean;
 }
 
+/** Label and description of each spot are translated: dashboard.pagePhotos.slots.<id>. */
 export interface PageSlot {
   id: PageSlotId;
-  group: "Main" | "Our Families" | "Our Story";
-  label: string;
-  where: string;
+  group: "main" | "families" | "story";
   shapes: SlotShape[];
 }
 
 export const pageSlots: PageSlot[] = [
   {
     id: "couple",
-    group: "Main",
-    label: "Main couple photo",
-    where: "Invitation's “Our Story” card and the top of the Our Story, Families, Gallery and RSVP pages",
+    group: "main",
     shapes: [
-      { label: "Page tops", ratio: 4 / 3 },
-      { label: "Invitation card", ratio: 16 / 10 },
+      { label: "pageTops", ratio: 4 / 3 },
+      { label: "invitationCard", ratio: 16 / 10 },
     ],
   },
-  {
-    id: "families",
-    group: "Our Families",
-    label: "Families photo",
-    where: "Invitation's “Our Families” card",
-    shapes: [{ label: "Invitation card", ratio: 16 / 10 }],
-  },
-  { id: "groom-portrait", group: "Our Families", label: "Groom's portrait", where: "Families page, “About the groom”", shapes: [{ label: "Round portrait", ratio: 1, round: true }] },
-  { id: "bride-portrait", group: "Our Families", label: "Bride's portrait", where: "Families page, “About the bride”", shapes: [{ label: "Round portrait", ratio: 1, round: true }] },
-  { id: "story-met", group: "Our Story", label: "How We Met", where: "Our Story page, first milestone", shapes: [{ label: "Story photo", ratio: 4 / 3 }] },
-  { id: "story-closer", group: "Our Story", label: "Growing Closer", where: "Our Story page, second milestone", shapes: [{ label: "Story photo", ratio: 4 / 3 }] },
-  { id: "story-proposal", group: "Our Story", label: "The Proposal", where: "Our Story page, third milestone", shapes: [{ label: "Story photo", ratio: 4 / 3 }] },
-  { id: "story-next", group: "Our Story", label: "Our Next Chapter", where: "Our Story page, last milestone", shapes: [{ label: "Story photo", ratio: 4 / 3 }] },
+  { id: "families", group: "families", shapes: [{ label: "invitationCard", ratio: 16 / 10 }] },
+  { id: "groom-portrait", group: "families", shapes: [{ label: "roundPortrait", ratio: 1, round: true }] },
+  { id: "bride-portrait", group: "families", shapes: [{ label: "roundPortrait", ratio: 1, round: true }] },
+  { id: "story-met", group: "story", shapes: [{ label: "storyPhoto", ratio: 4 / 3 }] },
+  { id: "story-closer", group: "story", shapes: [{ label: "storyPhoto", ratio: 4 / 3 }] },
+  { id: "story-proposal", group: "story", shapes: [{ label: "storyPhoto", ratio: 4 / 3 }] },
+  { id: "story-next", group: "story", shapes: [{ label: "storyPhoto", ratio: 4 / 3 }] },
 ];
 
 /** A filled spot, as the website uses it. */

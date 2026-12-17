@@ -2,10 +2,11 @@
 
 import { useEffect, useRef, useState } from "react";
 import type { SlotShape } from "@/lib/photos/pageSlots";
+import { useLanguage } from "@/i18n/useLanguage";
 
 const GALLERY_PREVIEWS: SlotShape[] = [
-  { label: "Invitation photo strip", ratio: 4 / 3 },
-  { label: "Gallery category cover", ratio: 2 },
+  { label: "photoStrip", ratio: 4 / 3 },
+  { label: "galleryCover", ratio: 2 },
 ];
 
 /**
@@ -34,6 +35,7 @@ export function PositionEditor({
   onSave: (focus: { x: number; y: number }) => void;
 }) {
   const [focus, setFocus] = useState(initial);
+  const { t } = useLanguage();
   const [natural, setNatural] = useState<{ w: number; h: number } | null>(null);
   const frameRef = useRef<HTMLDivElement>(null);
   const dialogRef = useRef<HTMLDivElement>(null);
@@ -104,9 +106,9 @@ export function PositionEditor({
         className="max-h-full w-full max-w-2xl overflow-y-auto rounded-3xl bg-ivory p-4 shadow-2xl outline-none sm:p-6"
       >
         <h2 id="position-title" className="font-display text-2xl font-semibold">
-          Adjust photo position
+          {t("dashboard.position.title")}
         </h2>
-        <p className="mt-1 text-sm text-cocoa-soft">Drag the photo to choose what stays in view — for example, keep faces inside the frame.</p>
+        <p className="mt-1 text-sm text-cocoa-soft">{t("dashboard.position.intro")}</p>
 
         <div
           ref={frameRef}
@@ -114,8 +116,8 @@ export function PositionEditor({
           onKeyDown={onKeyDown}
           tabIndex={0}
           role="slider"
-          aria-label="Photo position (use arrow keys)"
-          aria-valuetext={`${Math.round(focus.x)}% across, ${Math.round(focus.y)}% down`}
+          aria-label={t("dashboard.position.sliderLabel")}
+          aria-valuetext={t("dashboard.position.valueText", { x: Math.round(focus.x), y: Math.round(focus.y) })}
           style={{ width: `min(100%, calc(44vh * ${frameRatio}))`, aspectRatio: frameRatio }}
           className="relative mx-auto mt-4 cursor-grab touch-none select-none overflow-hidden rounded-2xl bg-cream outline-none ring-gold-deep focus-visible:ring-2 active:cursor-grabbing"
         >
@@ -128,7 +130,7 @@ export function PositionEditor({
             style={{ objectPosition: position }}
           />
           <span className="pointer-events-none absolute bottom-2 left-1/2 -translate-x-1/2 rounded-full bg-cocoa/70 px-3 py-1 text-xs text-ivory">
-            ✥ Drag to move
+            {t("dashboard.position.dragHint")}
           </span>
         </div>
 
@@ -138,21 +140,21 @@ export function PositionEditor({
               <div className={`overflow-hidden bg-cream ${round ? "mx-auto w-28 rounded-full" : "rounded-xl"}`} style={{ aspectRatio: ratio }}>
                 <img src={url} alt="" draggable={false} className="h-full w-full object-cover" style={{ objectPosition: position }} />
               </div>
-              <figcaption className={`mt-1 text-xs text-cocoa-soft ${round ? "text-center" : ""}`}>{label}</figcaption>
+              <figcaption className={`mt-1 text-xs text-cocoa-soft ${round ? "text-center" : ""}`}>{t(`dashboard.position.shapes.${label}`)}</figcaption>
             </figure>
           ))}
         </div>
 
         <div className="mt-5 flex flex-wrap items-center gap-2">
           <button type="button" onClick={() => setFocus({ x: 50, y: 50 })} className="dash-btn dash-btn-ghost">
-            Reset to centre
+            {t("dashboard.position.reset")}
           </button>
           <div className="ml-auto flex gap-2">
             <button type="button" onClick={onCancel} className="dash-btn dash-btn-outline">
-              Cancel
+              {t("dashboard.cancel")}
             </button>
             <button type="button" onClick={() => onSave(focus)} className="dash-btn dash-btn-primary">
-              Save position
+              {t("dashboard.position.save")}
             </button>
           </div>
         </div>

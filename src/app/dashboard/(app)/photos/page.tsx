@@ -6,6 +6,7 @@ import { isPageSlot } from "@/lib/photos/pageSlots";
 import { PhotoManager, type ManagedPhoto } from "@/components/dashboard/PhotoManager";
 import { PagePhotoManager, type ManagedPagePhoto } from "@/components/dashboard/PagePhotoManager";
 import { PhotosTabs } from "@/components/dashboard/PhotosTabs";
+import { T } from "@/components/dashboard/T";
 import { isGalleryCategory } from "@/data/gallery";
 
 export default async function PhotosPage() {
@@ -17,7 +18,9 @@ export default async function PhotosPage() {
   ]);
 
   if (gallery.error || pages.error) {
-    return <p className="dash-card p-6 text-red-800">Could not load your photos. Please refresh the page.</p>;
+    return <p className="dash-card p-6 text-red-800">
+        <T k="dashboard.photos.loadError" />
+      </p>;
   }
   const photos: ManagedPhoto[] = (gallery.data as PhotoRow[])
     .filter((r) => isGalleryCategory(r.category))

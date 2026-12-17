@@ -1,6 +1,7 @@
 "use client";
 
 import { useEffect, useRef, useState, type ReactNode } from "react";
+import { useLanguage } from "@/i18n/useLanguage";
 
 interface ConfirmOptions {
   title: string;
@@ -32,7 +33,8 @@ export function useConfirm() {
   return [confirm, dialog] as const;
 }
 
-function ConfirmDialog({ title, message, confirmLabel = "Remove", onClose }: ConfirmOptions & { onClose: (ok: boolean) => void }) {
+function ConfirmDialog({ title, message, confirmLabel, onClose }: ConfirmOptions & { onClose: (ok: boolean) => void }) {
+  const { t } = useLanguage();
   const cancelRef = useRef<HTMLButtonElement>(null);
   const closeRef = useRef(onClose);
   closeRef.current = onClose;
@@ -70,10 +72,10 @@ function ConfirmDialog({ title, message, confirmLabel = "Remove", onClose }: Con
         )}
         <div className="mt-5 flex justify-end gap-2">
           <button ref={cancelRef} type="button" onClick={() => onClose(false)} className="dash-btn dash-btn-outline">
-            Cancel
+            {t("dashboard.cancel")}
           </button>
           <button type="button" onClick={() => onClose(true)} className="dash-btn bg-red-700 text-white hover:bg-red-800">
-            {confirmLabel}
+            {confirmLabel ?? t("dashboard.remove")}
           </button>
         </div>
       </div>

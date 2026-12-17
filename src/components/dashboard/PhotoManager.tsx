@@ -8,6 +8,7 @@ import { PHOTO_BUCKET } from "@/lib/supabase/env";
 import { PositionEditor } from "./PositionEditor";
 import { useConfirm } from "./ConfirmDialog";
 import { preparePhoto } from "@/lib/photos/prepare";
+import { useLanguage } from "@/i18n/useLanguage";
 
 export interface ManagedPhoto {
   id: string;
@@ -19,13 +20,6 @@ export interface ManagedPhoto {
   focusX: number;
   focusY: number;
 }
-
-const categoryNames: Record<GalleryCategoryId, string> = {
-  "pre-wedding": "Pre-Wedding",
-  journey: "Our Journey",
-  engagement: "Proposal",
-  moments: "Moments",
-};
 
 const BATCH = 30;
 /** How long a finger must rest on a photo before it can be dragged. */
@@ -49,6 +43,9 @@ export function PhotoManager({ photos }: { photos: ManagedPhoto[] }) {
   const [dragging, setDragging] = useState(false);
   const [pending, startTransition] = useTransition();
   const inputRef = useRef<HTMLInputElement>(null);
+  const { t } = useLanguage();
+  // Same names the guests see in the Gallery.
+  const categoryName = (c: GalleryCategoryId) => t(`gallery.categories.${c}.label`);
 
   const shown = filter === "all" ? items : items.filter((p) => p.category === filter);
   const uploading = progress !== null;
@@ -95,11 +92,11 @@ export function PhotoManager({ photos }: { photos: ManagedPhoto[] }) {
 
     setProgress(null);
     if (inputRef.current) inputRef.current.value = "";
-    if (failed.length === 0) setMessage({ tone: "ok", text: `${saved} photo${saved === 1 ? "" : "s"} added to ${categoryNames[uploadCategory]}.` });
+    if (failed.length === 0) setMessage({ tone: "ok", text: t("dashboard.photos.added", { count: saved, category: categoryName(uploadCategory) }) });
     else
       setMessage({
         tone: "error",
-        text: `${saved} added. ${failed.length} couldn't be uploaded (${failed.slice(0, 3).join(", ")}${failed.length > 3 ? "…" : ""}). Please try those again as JPEG or PNG.`,
+        text: t("dashboard.photos.partial", { saved, failed: failed.length, names: `${failed.slice(0, 3).join(", ")}${failed.length > 3 ? "…" : ""}` }),
       });
   }
 
@@ -110,7 +107,7 @@ export function PhotoManager({ photos }: { photos: ManagedPhoto[] }) {
         await task();
       } catch {
         setItems(undo);
-        setMessage({ tone: "error", text: "That change couldn't be saved. Please try again." });
+        setMessage({ tone: "error", text: t("dashboard.saveError") });
       } finally {
         saving.current--;
       }
@@ -312,7 +309,7 @@ export function PhotoManager({ photos }: { photos: ManagedPhoto[] }) {
   }
 
   async function remove(photo: ManagedPhoto) {
-    if (!(await confirm({ title: "Delete this photo?", message: "It will be removed from the website.", confirmLabel: "Delete" }))) return;
+    if (!(await confirm({ title: t("dashboard.photos.deleteTitle"), message: t("dashboard.photos.deleteMessage"), confirmLabel: t("dashboard.delete") }))) return;
     const before = items;
     setItems(items.filter((p) => p.id !== photo.id));
     run(() => deletePhoto(photo.id), before);
@@ -321,9 +318,7 @@ export function PhotoManager({ photos }: { photos: ManagedPhoto[] }) {
   return (
     <div>
       <div>
-        <p className="text-sm text-cocoa-soft">
-          Photos appear in the website&apos;s Gallery, and the first few in the invitation&apos;s photo strip. Drag photos to change their order (on a phone: press and hold, then drag). Changes show on the website straight away.
-        </p>
+        <p className="text-sm text-cocoa-soft">{t("dashboard.photos.intro")}</p>
       </div>
 
       {/* Upload */}
@@ -342,7 +337,7 @@ export function PhotoManager({ photos }: { photos: ManagedPhoto[] }) {
       >
         <div className="flex flex-wrap items-end gap-3">
           <label className="block">
-            <span className="text-sm font-medium">Add to</span>
+            <span className="text-sm font-medium">{t("dashboard.photos.addTo")}</span>
             <select
               value={uploadCategory}
               onChange={(e) => setUploadCategory(e.target.value as GalleryCategoryId)}
@@ -351,7 +346,7 @@ export function PhotoManager({ photos }: { photos: ManagedPhoto[] }) {
             >
               {galleryCategoryIds.map((c) => (
                 <option key={c} value={c}>
-                  {categoryNames[c]}
+                  {categoryName(c)}
                 </option>
               ))}
             </select>
@@ -367,18 +362,16 @@ export function PhotoManager({ photos }: { photos: ManagedPhoto[] }) {
             onChange={(e) => void upload([...(e.target.files ?? [])])}
           />
           <label htmlFor="photo-upload" className={`dash-btn dash-btn-primary cursor-pointer ${uploading ? "pointer-events-none opacity-50" : ""}`}>
-            Choose photos
+            {t("dashboard.photos.choose")}
           </label>
-          <p className="text-sm text-cocoa-soft">or drag them here. Large photos are resized automatically.</p>
+          <p className="text-sm text-cocoa-soft">{t("dashboard.photos.dropHint")}</p>
         </div>
 
         {progress && (
           <div className="mt-4" role="status" aria-live="polite">
             <div className="flex justify-between text-sm">
-              <span>Uploading…</span>
-              <span>
-                {progress.done} of {progress.total}
-              </span>
+              <span>{t("dashboard.photos.uploading")}</span>
+              <span>{t("dashboard.photos.progress", { done: progress.done, total: progress.total })}</span>
             </div>
             <div className="mt-1.5 h-2 overflow-hidden rounded-full bg-beige/60">
               <div className="h-full rounded-full bg-gold-deep transition-[width]" style={{ width: `${(progress.done / progress.total) * 100}%` }} />
@@ -398,7 +391,7 @@ export function PhotoManager({ photos }: { photos: ManagedPhoto[] }) {
           const count = f === "all" ? items.length : items.filter((p) => p.category === f).length;
           return (
             <button key={f} type="button" onClick={() => setFilter(f)} aria-pressed={filter === f} className={`dash-btn ${filter === f ? "dash-btn-primary" : "dash-btn-outline"}`}>
-              {f === "all" ? "All" : categoryNames[f]} <span className="opacity-60">{count}</span>
+              {f === "all" ? t("dashboard.all") : categoryName(f)} <span className="opacity-60">{count}</span>
             </button>
           );
         })}
@@ -407,10 +400,10 @@ export function PhotoManager({ photos }: { photos: ManagedPhoto[] }) {
       {/* Grid */}
       {items.length === 0 ? (
         <div className="dash-card mt-4 p-10 text-center text-cocoa-soft">
-          No photos yet. Until you add some, guests see the illustrated &ldquo;Photo coming soon&rdquo; placeholders.
+          {t("dashboard.photos.empty")}
         </div>
       ) : shown.length === 0 ? (
-        <div className="dash-card mt-4 p-8 text-center text-cocoa-soft">No photos in {categoryNames[filter as GalleryCategoryId]} yet.</div>
+        <div className="dash-card mt-4 p-8 text-center text-cocoa-soft">{t("dashboard.photos.emptyCategory", { category: categoryName(filter as GalleryCategoryId) })}</div>
       ) : (
         <ul ref={listRef} className="relative mt-4 grid grid-cols-2 gap-3 sm:grid-cols-3 lg:grid-cols-4" aria-busy={pending}>
           {(drag ? drag.order.map((id) => shown.find((p) => p.id === id)!) : shown).map((p, i, list) => (
@@ -425,11 +418,11 @@ export function PhotoManager({ photos }: { photos: ManagedPhoto[] }) {
                 className={`relative aspect-[4/3] select-none bg-cream [-webkit-touch-callout:none] ${drag ? "cursor-grabbing" : "cursor-grab"}`}
                 onPointerDown={(e) => onPhotoPointerDown(e, p.id)}
                 onContextMenu={(e) => e.preventDefault()}
-                title="Drag to reorder"
+                title={t("dashboard.photos.dragTitle")}
               >
                 <img
                   src={p.url}
-                  alt={p.alt || `${categoryNames[p.category]} photo`}
+                  alt={p.alt || t("dashboard.photos.photoAlt", { category: categoryName(p.category) })}
                   loading="lazy"
                   draggable={false}
                   className={`pointer-events-none h-full w-full object-cover ${p.published ? "" : "opacity-40 grayscale"}`}
@@ -441,37 +434,37 @@ export function PhotoManager({ photos }: { photos: ManagedPhoto[] }) {
                   onClick={() => setAdjusting(p)}
                   className="absolute right-2 top-2 rounded-full bg-ivory/90 px-3 py-1.5 text-xs font-medium text-cocoa shadow hover:bg-ivory"
                 >
-                  Adjust
+                  {t("dashboard.adjust")}
                 </button>
-                {!p.published && <span className="absolute left-2 top-2 rounded-full bg-cocoa/85 px-2 py-0.5 text-xs text-ivory">Hidden</span>}
+                {!p.published && <span className="absolute left-2 top-2 rounded-full bg-cocoa/85 px-2 py-0.5 text-xs text-ivory">{t("dashboard.photos.hidden")}</span>}
               </div>
               <div className="space-y-2 p-2.5">
                 <select
                   value={p.category}
                   onChange={(e) => change(p.id, { category: e.target.value as GalleryCategoryId })}
-                  aria-label="Category"
+                  aria-label={t("dashboard.photos.category")}
                   className="dash-input dash-select py-1.5 text-sm"
                 >
                   {galleryCategoryIds.map((c) => (
                     <option key={c} value={c}>
-                      {categoryNames[c]}
+                      {categoryName(c)}
                     </option>
                   ))}
                 </select>
                 <div className="flex items-center justify-between gap-1">
                   <div className="flex">
-                    <button type="button" onClick={() => move(p.id, -1)} disabled={i === 0} aria-label="Move earlier" className="dash-btn dash-btn-ghost px-2.5">
+                    <button type="button" onClick={() => move(p.id, -1)} disabled={i === 0} aria-label={t("dashboard.photos.moveEarlier")} className="dash-btn dash-btn-ghost px-2.5">
                       ←
                     </button>
-                    <button type="button" onClick={() => move(p.id, 1)} disabled={i === list.length - 1} aria-label="Move later" className="dash-btn dash-btn-ghost px-2.5">
+                    <button type="button" onClick={() => move(p.id, 1)} disabled={i === list.length - 1} aria-label={t("dashboard.photos.moveLater")} className="dash-btn dash-btn-ghost px-2.5">
                       →
                     </button>
                   </div>
                   <button type="button" onClick={() => change(p.id, { published: !p.published })} className="dash-btn dash-btn-ghost px-2.5 text-xs">
-                    {p.published ? "Hide" : "Show"}
+                    {p.published ? t("dashboard.photos.hide") : t("dashboard.photos.show")}
                   </button>
                   <button type="button" onClick={() => remove(p)} className="dash-btn px-2.5 text-xs text-red-800 hover:bg-red-50">
-                    Delete
+                    {t("dashboard.delete")}
                   </button>
                 </div>
               </div>

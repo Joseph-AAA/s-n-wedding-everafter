@@ -10,12 +10,12 @@ export const metadata: Metadata = {
 };
 
 /**
- * The couple's private dashboard. English UI for now; lang="en" keeps the
- * guest-language typography (e.g. Burmese sizing) out of it.
+ * The couple's private dashboard. Its text follows the same language choice as
+ * the website (globe button), so it is in the couple's language on their device.
  */
 export default function DashboardRootLayout({ children }: { children: React.ReactNode }) {
   return (
-    <div lang="en" className="min-h-screen bg-[linear-gradient(180deg,var(--ea-background-200,#fbf3ec),var(--ea-background,#f3e6d6))] font-body text-cocoa">
+    <div className="min-h-screen bg-[linear-gradient(180deg,var(--ea-background-200,#fbf3ec),var(--ea-background,#f3e6d6))] font-body text-cocoa">
       {children}
     </div>
   );

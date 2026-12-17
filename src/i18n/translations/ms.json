@@ -278,5 +278,189 @@
     "title": "Akan Datang",
     "message": "Bahagian jemputan kami ini sedang disediakan dengan penuh kasih sayang. Sila kembali semula tidak lama lagi.",
     "back": "Kembali ke jemputan"
+  },
+  "dashboard": {
+    "title": "Papan Pemuka Pengantin",
+    "nav": {
+      "label": "Papan pemuka",
+      "guests": "Tetamu",
+      "photos": "Gambar",
+      "theme": "Tema",
+      "language": "Bahasa"
+    },
+    "viewSite": "Lihat laman ↗",
+    "signOut": "Log keluar",
+    "loading": "Memuatkan",
+    "cancel": "Batal",
+    "remove": "Buang",
+    "delete": "Padam",
+    "adjust": "Laraskan",
+    "all": "Semua",
+    "saveError": "Perubahan itu tidak dapat disimpan. Sila cuba lagi.",
+    "login": {
+      "email": "E-mel",
+      "password": "Kata laluan",
+      "signIn": "Log masuk",
+      "signingIn": "Sedang log masuk…",
+      "errors": {
+        "missing": "Sila masukkan e-mel dan kata laluan anda.",
+        "wrong": "E-mel dan kata laluan tidak sepadan. Sila cuba lagi.",
+        "noAccess": "Akaun ini tidak mempunyai akses ke papan pemuka perkahwinan ini."
+      }
+    },
+    "guests": {
+      "title": "Senarai tetamu",
+      "intro": "Setiap RSVP yang dihantar oleh tetamu akan dipaparkan di sini. Satu jawapan bagi setiap keluarga.",
+      "download": "Muat turun untuk Excel (.csv)",
+      "attendingPeople": "Tetamu hadir",
+      "attendingPeopleSub": "orang kesemuanya",
+      "attendingHouseholds": "Keluarga hadir",
+      "responsesSub": "jawapan",
+      "declined": "Tidak dapat hadir",
+      "responses": "Jawapan",
+      "respondedSub": "keluarga telah menjawab",
+      "filterAttending": "Hadir",
+      "search": "Cari nama atau telefon",
+      "searchLabel": "Cari tetamu",
+      "empty": "Belum ada jawapan. Apabila tetamu menghantar RSVP di laman web, jawapan mereka akan dipaparkan di sini.",
+      "noMatch": "Tiada jawapan yang sepadan.",
+      "samePhone": "Telefon sama dengan jawapan lain",
+      "samePhoneTitle": "Jawapan lain menggunakan nombor telefon yang sama",
+      "attending_other": "Hadir · {count} orang",
+      "with": "Bersama:",
+      "received": "Diterima {date}",
+      "removeTitle": "Padam jawapan {name}?",
+      "cantUndo": "Tindakan ini tidak boleh dibatalkan.",
+      "removeError": "Jawapan tidak dapat dipadam. Sila cuba lagi.",
+      "loadError": "Senarai tetamu tidak dapat dimuatkan. Sila muat semula halaman."
+    },
+    "photos": {
+      "title": "Gambar",
+      "tabsLabel": "Bahagian gambar",
+      "tabGallery": "Galeri",
+      "tabPages": "Kisah & Keluarga",
+      "loadError": "Gambar anda tidak dapat dimuatkan. Sila muat semula halaman.",
+      "intro": "Gambar dipaparkan dalam Galeri laman web, dan beberapa gambar pertama dalam jalur gambar kad jemputan. Seret gambar untuk menukar susunannya (di telefon: tekan lama, kemudian seret). Perubahan dipaparkan di laman web serta-merta.",
+      "addTo": "Tambah ke",
+      "choose": "Pilih gambar",
+      "dropHint": "atau seret ke sini. Gambar besar dikecilkan secara automatik.",
+      "uploading": "Sedang memuat naik…",
+      "progress": "{done} daripada {total}",
+      "added_other": "{count} gambar ditambah ke {category}.",
+      "partial": "{saved} ditambah. {failed} tidak dapat dimuat naik ({names}). Sila cuba semula dalam format JPEG atau PNG.",
+      "empty": "Belum ada gambar. Sehingga anda menambahnya, tetamu melihat gambar ilustrasi “Gambar akan datang”.",
+      "emptyCategory": "Belum ada gambar dalam {category}.",
+      "dragTitle": "Seret untuk menyusun semula",
+      "hidden": "Disembunyikan",
+      "category": "Kategori",
+      "moveEarlier": "Alih ke depan",
+      "moveLater": "Alih ke belakang",
+      "hide": "Sembunyi",
+      "show": "Tunjuk",
+      "deleteTitle": "Padam gambar ini?",
+      "deleteMessage": "Gambar ini akan dibuang daripada laman web.",
+      "photoAlt": "Gambar {category}"
+    },
+    "pagePhotos": {
+      "intro": "Satu gambar bagi setiap ruang di laman web. Ruang yang kosong memaparkan gambar ilustrasi lembut sehingga anda menambah gambar.",
+      "groups": {
+        "main": "Utama",
+        "families": "Keluarga Kami",
+        "story": "Kisah Kami"
+      },
+      "noPhoto": "Belum ada gambar",
+      "replace": "Ganti",
+      "add": "Tambah gambar",
+      "uploadError": "{name} tidak dapat dimuat naik. Sila cuba lagi dengan gambar JPEG atau PNG.",
+      "removeTitle": "Buang gambar ini ({label})?",
+      "removeMessage": "Laman web akan memaparkan gambar sementara semula.",
+      "slots": {
+        "couple": {
+          "label": "Gambar utama pasangan",
+          "where": "Kad “Kisah Kami” dalam jemputan dan bahagian atas halaman Kisah Kami, Keluarga, Galeri dan RSVP"
+        },
+        "families": {
+          "label": "Gambar keluarga",
+          "where": "Kad “Keluarga Kami” dalam jemputan"
+        },
+        "groom-portrait": {
+          "label": "Potret pengantin lelaki",
+          "where": "Halaman Keluarga, “Tentang pengantin lelaki”"
+        },
+        "bride-portrait": {
+          "label": "Potret pengantin perempuan",
+          "where": "Halaman Keluarga, “Tentang pengantin perempuan”"
+        },
+        "story-met": {
+          "label": "Bagaimana Kami Bertemu",
+          "where": "Halaman Kisah Kami, kisah pertama"
+        },
+        "story-closer": {
+          "label": "Semakin Rapat",
+          "where": "Halaman Kisah Kami, kisah kedua"
+        },
+        "story-proposal": {
+          "label": "Lamaran",
+          "where": "Halaman Kisah Kami, kisah ketiga"
+        },
+        "story-next": {
+          "label": "Bab Baharu Kami",
+          "where": "Halaman Kisah Kami, kisah terakhir"
+        }
+      }
+    },
+    "position": {
+      "title": "Laraskan kedudukan gambar",
+      "intro": "Seret gambar untuk memilih bahagian yang kekal kelihatan — contohnya, pastikan wajah berada dalam bingkai.",
+      "sliderLabel": "Kedudukan gambar (gunakan kekunci anak panah)",
+      "valueText": "{x}% melintang, {y}% menegak",
+      "dragHint": "✥ Seret untuk alih",
+      "reset": "Set semula ke tengah",
+      "save": "Simpan kedudukan",
+      "shapes": {
+        "photoStrip": "Jalur gambar jemputan",
+        "galleryCover": "Kulit kategori galeri",
+        "pageTops": "Bahagian atas halaman",
+        "invitationCard": "Kad jemputan",
+        "roundPortrait": "Potret bulat",
+        "storyPhoto": "Gambar kisah"
+      }
+    },
+    "theme": {
+      "title": "Tema",
+      "intro": "Pilih warna laman web anda. Mencuba tema hanya mengubahnya untuk anda, dalam pelayar ini, sehingga anda menerbitkannya.",
+      "guestsSee": "Tetamu melihat:",
+      "previewing": "Anda sedang pratonton:",
+      "onlyYou": "(hanya anda yang dapat melihatnya)",
+      "pickHint": "Pilih tema di bawah untuk pratonton.",
+      "seeOnSite": "Lihat di laman web ↗",
+      "discard": "Buang",
+      "publish": "Terbitkan untuk semua tetamu",
+      "publishing": "Sedang menerbitkan…",
+      "published": "Telah diterbitkan! Semua tetamu kini melihat tema ini.",
+      "publishError": "Tema tidak dapat diterbitkan. Sila cuba lagi.",
+      "designs": "Reka bentuk",
+      "designsIntro": "Lima tema warna sedia ada, setiap satu sepadan dengan hiasan kad jemputan.",
+      "designsLabel": "Reka bentuk tema",
+      "custom": "Warna tersuai",
+      "customIntro": "Mulakan daripada satu reka bentuk dan tukar mana-mana warna. “Guna” memaparkan pratonton untuk anda; kemudian terbitkan di atas.",
+      "apply": "Guna (pratonton)"
+    },
+    "language": {
+      "title": "Bahasa",
+      "intro": "Pilih bahasa yang mula-mula dilihat tetamu apabila mereka membuka laman web.",
+      "defaultHeading": "Bahasa lalai",
+      "defaultHint": "Laman web dibuka dalam bahasa ini bagi tetamu yang belum memilih bahasa.",
+      "followBrowser": "Gunakan bahasa telefon tetamu jika laman web menyediakannya",
+      "followHint": "Contohnya, tetamu yang telefonnya ditetapkan kepada bahasa Cina akan melihat bahasa Cina. Matikan pilihan ini supaya semua orang bermula dengan bahasa lalai.",
+      "note": "Tetamu boleh menukar bahasa pada bila-bila masa dengan butang glob, dan pilihan mereka diingati pada telefon mereka.",
+      "save": "Simpan",
+      "saving": "Sedang menyimpan…",
+      "saved": "Disimpan! Tetamu kini bermula dalam {language}.",
+      "savedFollow": "Disimpan! Tetamu melihat bahasa telefon mereka jika laman web menyediakannya, jika tidak {language}.",
+      "saveError": "Tidak dapat disimpan. Sila cuba lagi.",
+      "dashboardHeading": "Papan pemuka ini",
+      "dashboardHint": "Gunakan butang glob di bahagian atas untuk menukar bahasa papan pemuka ini. Ini juga menukar bahasa laman web pada peranti ini."
+    }
   }
 }
