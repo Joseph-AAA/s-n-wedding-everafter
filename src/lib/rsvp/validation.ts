@@ -2,29 +2,32 @@ import { wedding } from "@/data/wedding";
 import type { RsvpFormErrors, RsvpFormValues, RsvpIssue, RsvpSubmission } from "@/types/rsvp";
 
 /**
- * One form for every phone number: "+" country code + number, digits only.
- * A number typed with "+" or "00" keeps its own country code; one starting
- * with 0 is local (wedding.rsvp.phoneCountryCode); one already starting with
- * that code gets the "+". So "017-312 1310", "0173121310", "60173121310" and
- * "+60 17 312 1310" all become "+60173121310".
+ * Malaysian phone numbers are stored in the local form, digits only, starting
+ * with 0. "016-945 6639", "016 945 6639", "+60 16-945 6639", "60169456639" and
+ * "169456639" all become "0169456639", so they count as the same number (one
+ * RSVP per number). A number with another country code ("+95 …") keeps its "+"
+ * and then fails isValidPhone.
  */
 export function normalisePhone(raw: string): string {
   const trimmed = raw.trim();
   const digits = trimmed.replace(/[^\d]/g, "");
   if (!digits) return "";
-  const cc = wedding.rsvp.phoneCountryCode;
-  if (trimmed.startsWith("+")) return `+${digits}`;
-  if (digits.startsWith("00")) return `+${digits.slice(2)}`;
-  if (digits.startsWith("0")) return `+${cc}${digits.slice(1)}`;
-  if (digits.startsWith(cc)) return `+${digits}`;
-  return `+${cc}${digits}`;
+  if (digits.startsWith("0060")) return `0${digits.slice(4)}`;
+  if (digits.startsWith("60")) return `0${digits.slice(2)}`;
+  if (trimmed.startsWith("+")) return `+${digits}`; // another country
+  if (digits.startsWith("0")) return digits;
+  return `0${digits}`; // typed without the leading 0
 }
 
-/** 8–15 digits once in international form (E.164 allows at most 15), and only common separators. */
+/**
+ * A Malaysian number: mobile 01x (10 digits, or 11 for 011 and 015) or a
+ * landline 03–09 (9 or 10 digits). Spaces, dashes, dots and brackets are fine.
+ */
+export const MALAYSIAN_PHONE = /^(?:01\d{8,9}|0[3-9]\d{7,8})$/;
+
 export function isValidPhone(raw: string): boolean {
   if (!/^\+?[\d\s\-().]+$/.test(raw.trim())) return false;
-  const digits = normalisePhone(raw).replace("+", "");
-  return digits.length >= 8 && digits.length <= 15;
+  return MALAYSIAN_PHONE.test(normalisePhone(raw));
 }
 
 function nameError(value: string, empty: RsvpIssue): RsvpIssue | undefined {

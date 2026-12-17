@@ -16,14 +16,15 @@ type Draft = { id: string; attending: boolean; count: number };
 const MAX_EDIT_COUNT = 20;
 
 /**
- * Search by phone: stored numbers are "+60…", but the couple may type the
- * local form ("016…"), so a leading 0 is also tried without it.
+ * Search by phone: numbers are stored as "016…", and the couple may type
+ * "+60 16…" or "16…", so the query is tried in those forms too.
  */
 function phoneMatches(stored: string, query: string) {
   const q = query.replace(/\D/g, "");
   if (q.length < 3) return false;
   const digits = stored.replace(/\D/g, "");
-  return digits.includes(q) || (q.startsWith("0") && digits.includes(q.slice(1)));
+  const local = q.startsWith("60") ? `0${q.slice(2)}` : q;
+  return digits.includes(q) || digits.includes(local) || (q.startsWith("0") && digits.includes(q.slice(1)));
 }
 
 const DATE_OPTIONS: Intl.DateTimeFormatOptions = { day: "numeric", month: "short", hour: "2-digit", minute: "2-digit", timeZone: "Asia/Kuala_Lumpur" };

@@ -305,13 +305,6 @@ export const wedding = {
      * (e.g. a name) is optional; empty → only the number is shown.
      */
     contacts: [{ label: "", phone: "+60 17-312 1310" }] as { label: string; phone: string }[],
-    /**
-     * Country code assumed for phone numbers typed without one (a leading 0 is
-     * a local number). Every RSVP phone is stored as +<country><number>, so
-     * "017-312 1310", "0173121310" and "+60 17 312 1310" are the same number:
-     * one reply per number (see supabase/migrations/0007).
-     */
-    phoneCountryCode: "60",
   },
 
   /** Routes for the pages that will be built later. */
