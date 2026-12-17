@@ -27,7 +27,6 @@ const MY_DIGITS = "၀၁၂၃၄၅၆၇၈၉";
 const myNum = (n: number | string) => String(n).replace(/\d/g, (d) => MY_DIGITS[Number(d)]);
 const MY_WEEKDAYS = ["တနင်္ဂနွေ", "တနင်္လာ", "အင်္ဂါ", "ဗုဒ္ဓဟူး", "ကြာသပတေး", "သောကြာ", "စနေ"];
 const MY_MONTHS = ["ဇန်နဝါရီ", "ဖေဖော်ဝါရီ", "မတ်", "ဧပြီ", "မေ", "ဇွန်", "ဇူလိုင်", "ဩဂုတ်", "စက်တင်ဘာ", "အောက်တိုဘာ", "နိုဝင်ဘာ", "ဒီဇင်ဘာ"];
-const MY_MONTHS_SHORT = ["ဇန်", "ဖေ", "မတ်", "ဧ", "မေ", "ဇွန်", "ဇူ", "ဩ", "စက်", "အောက်", "နို", "ဒီ"];
 
 function formatDateMy(y: number, m: number, d: number): LocalDate {
   const weekday = MY_WEEKDAYS[new Date(Date.UTC(y, m - 1, d, 12)).getUTCDay()];
@@ -36,7 +35,8 @@ function formatDateMy(y: number, m: number, d: number): LocalDate {
     weekday,
     weekdayShort: weekday,
     day: myNum(d),
-    monthShort: MY_MONTHS_SHORT[m - 1],
+    // The couple's choice: the full month name (ဇန်နဝါရီ), not the short ဇန်.
+    monthShort: MY_MONTHS[m - 1],
     year: myNum(y),
     long,
     longWithWeekday: `${long} (${weekday})`,
