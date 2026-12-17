@@ -7,6 +7,10 @@ import { CalendarIcon, ClockIcon, GlassesIcon, PinIcon } from "@/components/shar
 import { Reveal } from "@/components/shared/Reveal";
 import { SectionHeading } from "./SectionHeading";
 
+/** Thin divider between columns, drawn on the left of an item, with a soft shadow. Hidden until a breakpoint shows it. */
+const DIVIDER =
+  "before:absolute before:inset-y-1 before:left-0 before:hidden before:w-px before:bg-[color-mix(in_srgb,var(--ea-foreground,#785032)_22%,transparent)] before:shadow-[1px_0_4px_color-mix(in_srgb,var(--ea-foreground,#785032)_28%,transparent)]";
+
 /** C. Date, ceremony, reception and venue at a glance. */
 export function WeddingDetails() {
   const { t, locale } = useT();
@@ -31,7 +35,7 @@ export function WeddingDetails() {
           <Reveal
             key={label}
             delay={i * 0.08}
-            className={`flex items-center gap-4 px-5 lg:justify-center ${i > 0 ? "lg:border-l lg:border-line/40" : ""} ${i % 2 === 1 ? "sm:border-l sm:border-line/40 lg:border-l" : ""} ${oddLast(i) ? "sm:col-span-2 sm:justify-center lg:col-span-1" : ""}`}
+            className={`relative flex items-center gap-4 px-5 lg:justify-center ${i > 0 ? `${DIVIDER} lg:before:block` : ""} ${i % 2 === 1 ? "sm:before:block" : ""} ${oddLast(i) ? "sm:col-span-2 sm:justify-center lg:col-span-1" : ""}`}
           >
             <span className="flex h-12 w-12 shrink-0 items-center justify-center rounded-full border border-line/40 bg-white/80 text-gold-deep shadow-[0_4px_14px_color-mix(in_srgb,var(--ea-primary-600,#a97c3c)_22%,transparent)]">
               <Icon size={26} />
