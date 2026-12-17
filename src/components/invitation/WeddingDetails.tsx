@@ -9,7 +9,7 @@ import { SectionHeading } from "./SectionHeading";
 
 /** Thin divider between columns, drawn on the left of an item, with a soft shadow. Hidden until a breakpoint shows it. */
 const DIVIDER =
-  "before:absolute before:inset-y-1 before:left-0 before:hidden before:w-px before:bg-[color-mix(in_srgb,var(--ea-foreground,#785032)_11%,transparent)] before:shadow-[1px_0_4px_color-mix(in_srgb,var(--ea-foreground,#785032)_18%,transparent)]";
+  "before:absolute before:inset-y-1 before:left-0 before:hidden before:w-px before:shadow-[0_0_3px_0.5px_color-mix(in_srgb,var(--ea-foreground,#785032)_30%,transparent)]";
 
 /** C. Date, ceremony, reception and venue at a glance. */
 export function WeddingDetails() {
