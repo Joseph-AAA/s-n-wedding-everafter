@@ -176,10 +176,12 @@ export const wedding = {
         id: "met",
         /** PLACEHOLDER — e.g. "March 2020". */
         date: "" as Localizable,
-        /** The couple's own words (2026-12-17). Chinese and Malay show the English until translated. */
+        /** The couple's own words (2026-12-17); zh/ms translated by Claude, not yet reviewed by a native speaker. */
         text: {
           en: ["By a sweet twist of fate, our story began unexpectedly on Facebook, where simple messages sparked a special connection and a beautiful friendship."],
           my: ["ကံကြမ္မာရဲ့ မထင်မှတ်ထားတဲ့ ဆုံစည်းမှုလေးအဖြစ် Facebook ကနေ စတင်ခင်မင်ရင်းနှီးခဲ့ကြရင်း နေ့စဉ်စကားလုံးလေးတွေနဲ့ အတူ ပိုမိုရင်းနှီးမှုလေးတွေ စတင်ခဲ့ကြပါတယ်။"],
+          zh: ["命运巧妙的安排，让我们的故事意外地从 Facebook 开始。简单的问候与聊天，悄悄牵起了一份特别的缘分和一段美好的友谊。"],
+          ms: ["Dengan aturan takdir yang manis, kisah kami bermula tanpa disangka di Facebook, apabila mesej-mesej ringkas mencetuskan hubungan yang istimewa dan sebuah persahabatan yang indah."],
         } as Localizable<string[]>,
         photo: { src: null, alt: "How we met", placeholder: "couple" } satisfies WeddingPhoto as WeddingPhoto,
       },
@@ -187,10 +189,12 @@ export const wedding = {
         id: "closer",
         /** PLACEHOLDER */
         date: "" as Localizable,
-        /** The couple's own words (2026-12-17). Chinese and Malay show the English until translated. */
+        /** The couple's own words (2026-12-17); zh/ms translated by Claude, not yet reviewed by a native speaker. */
         text: {
           en: ["As we grew closer online, every conversation brought our hearts nearer. On the day we marked seven months of knowing each other, we finally met in person for the very first time."],
           my: ["အွန်လိုင်းပေါ်ကနေ တစ်ယောက်အကြောင်း တစ်ယောက် ပိုမိုသိရှိနားလည်လာခဲ့ကြပြီး ခင်မင်မှု ၇ လပြည့်တဲ့ နေ့လေးမှာတော့ နှလုံးသားချင်း ပိုမိုနီးစပ်စေမယ့် ပထမဆုံးအကြိမ် အပြင်မှာ ဆုံတွေ့ခွင့် ရခဲ့ကြတာပေါ့။"],
+          zh: ["在网络上，我们越来越了解彼此，每一次聊天都让两颗心更加靠近。在相识满七个月的那一天，我们终于第一次见面了。"],
+          ms: ["Semakin hari kami semakin rapat dalam talian, dan setiap perbualan mendekatkan lagi hati kami. Pada hari genap tujuh bulan kami berkenalan, akhirnya kami bertemu buat kali pertama."],
         } as Localizable<string[]>,
         photo: { src: null, alt: "Growing closer", placeholder: "landscape" } satisfies WeddingPhoto as WeddingPhoto,
       },
@@ -198,10 +202,12 @@ export const wedding = {
         id: "proposal",
         /** PLACEHOLDER */
         date: "" as Localizable,
-        /** The couple's own words (2026-12-17). Chinese and Malay show the English until translated. */
+        /** The couple's own words (2026-12-17); zh/ms translated by Claude, not yet reviewed by a native speaker. */
         text: {
           en: ["From that unforgettable first meeting, our love deepened with every passing day. Over three wonderful years, we built an unbreakable bond and knew we had found our forever—leading us to the joyful decision to spend the rest of our lives together."],
           my: ["ပထမဆုံးတွေ့ဆုံခဲ့တဲ့ နေ့လေးကစလို့ တစ်ယောက်အပေါ်တစ်ယောက် ပိုမိုနားလည် ချစ်မြတ်နိုးလာခဲ့ကြကာ ၃ နှစ်တာ ကာလအတွင်းမှာ ခိုင်မြဲတဲ့ သံယောဇဉ်နဲ့ ချစ်ခြင်းမေတ္တာတွေ အတူတည်ဆောက်နိုင်ခဲ့ကြပြီး ဘဝတစ်သက်တာ ထာဝရလက်တွဲသွားဖို့ ဆုံးဖြတ်ခဲ့ကြပါပြီ။"],
+          zh: ["从那次难忘的初次见面开始，我们的爱一天比一天深。在三年美好的时光里，我们建立起坚不可摧的感情，也确信彼此就是一生的归宿，于是满怀喜悦地决定携手共度余生。"],
+          ms: ["Sejak pertemuan pertama yang tidak dapat dilupakan itu, cinta kami semakin mendalam dari hari ke hari. Sepanjang tiga tahun yang indah, kami membina ikatan yang teguh dan yakin bahawa kami telah menemui teman sehidup semati, lalu dengan penuh gembira kami memutuskan untuk menghabiskan sisa hidup bersama."],
         } as Localizable<string[]>,
         photo: { src: null, alt: "The proposal", placeholder: "rings" } satisfies WeddingPhoto as WeddingPhoto,
       },
@@ -209,10 +215,12 @@ export const wedding = {
         id: "next",
         /** Empty → the confirmed wedding date is shown. */
         date: "" as Localizable,
-        /** The couple's own words (2026-12-17). Chinese and Malay show the English until translated. */
+        /** The couple's own words (2026-12-17); zh/ms translated by Claude, not yet reviewed by a native speaker. */
         text: {
           en: ["Now, surrounded by our dearest family and friends, we are ready to open this beautiful new chapter of our lives side by side."],
           my: ["အခုအချိန်မှာတော့ ချစ်ခင်ရတဲ့ မိဘဆွေမျိုး မိတ်သင်္ဂဟများရဲ့ ရှေ့မှောက်မှာ လှပတဲ့ ဘဝစာမျက်နှာသစ်တစ်ခုကို အတူဖွင့်လှစ်ဖို့ အသင့်ဖြစ်နေပါပြီ။"],
+          zh: ["如今，在最亲爱的家人和朋友的陪伴下，我们准备好携手翻开人生中美好的新篇章。"],
+          ms: ["Kini, dikelilingi keluarga dan sahabat handai yang tersayang, kami bersedia untuk bersama-sama membuka lembaran baharu yang indah dalam hidup kami."],
         } as Localizable<string[]>,
         photo: { src: null, alt: "Our next chapter", placeholder: "couple" } satisfies WeddingPhoto as WeddingPhoto,
       },
