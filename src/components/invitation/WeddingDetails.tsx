@@ -26,14 +26,14 @@ export function WeddingDetails() {
   return (
     <section id="details" aria-labelledby="details-heading" className="relative scroll-mt-24 px-4 pt-14">
       <SectionHeading id="details-heading">{t("details.heading")}</SectionHeading>
-      <dl className={`mx-auto mt-8 grid max-w-6xl grid-cols-1 gap-y-5 sm:grid-cols-2 ${items.length === 4 ? "lg:grid-cols-4" : "lg:grid-cols-3"}`}>
+      <dl className={`glass-cream mx-auto mt-8 grid max-w-6xl grid-cols-1 gap-y-6 rounded-[28px] border border-line/30 px-2 py-7 shadow-[0_18px_50px_-18px_color-mix(in_srgb,var(--ea-foreground,#785032)_35%,transparent),0_2px_6px_color-mix(in_srgb,var(--ea-foreground,#785032)_8%,transparent)] sm:grid-cols-2 sm:px-4 sm:py-8 ${items.length === 4 ? "lg:grid-cols-4" : "lg:grid-cols-3"}`}>
         {items.map(({ Icon, title, sub, label }, i) => (
           <Reveal
             key={label}
             delay={i * 0.08}
             className={`flex items-center gap-4 px-5 lg:justify-center ${i > 0 ? "lg:border-l lg:border-line/40" : ""} ${i % 2 === 1 ? "sm:border-l sm:border-line/40 lg:border-l" : ""} ${oddLast(i) ? "sm:col-span-2 sm:justify-center lg:col-span-1" : ""}`}
           >
-            <span className="flex h-12 w-12 shrink-0 items-center justify-center rounded-full border border-line/40 bg-white/60 text-gold-deep shadow-[0_3px_10px_color-mix(in_srgb,var(--ea-primary-600,#a97c3c)_12%,transparent)]">
+            <span className="flex h-12 w-12 shrink-0 items-center justify-center rounded-full border border-line/40 bg-white/80 text-gold-deep shadow-[0_4px_14px_color-mix(in_srgb,var(--ea-primary-600,#a97c3c)_22%,transparent)]">
               <Icon size={26} />
             </span>
             <div className="min-w-0">
