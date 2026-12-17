@@ -1,7 +1,7 @@
 import type { ThemePreset } from "@/theme-engine";
 
 /**
- * EverAfter Studio theme presets.
+ * Crown & Seal Studio theme presets.
  *
  * Romantic Luxury is the site's original design: its colours are the ones
  * already in src/styles/globals.css and the components, and it is the

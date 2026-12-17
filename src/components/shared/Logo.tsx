@@ -11,38 +11,52 @@ interface LogoProps {
   className?: string;
 }
 
-/** EverAfter Studio wordmark with the looping heart flourish. */
+/** Crown & Seal Studio wordmark: "Crown & Seal" with a small crown above the ampersand. */
 export function Logo({ tone = "light", size = "md", showSubtitle = true, showTagline = false, className = "" }: LogoProps) {
   const { t, locale } = useT();
-  const text = tone === "light" ? "text-gold-gradient" : "text-cocoa-gradient";
-  const stroke = tone === "light" ? "var(--ea-border-200,#f3d9a4)" : "var(--ea-primary-600,#b88a4c)";
+  const [first, second] = wedding.studio.wordmark;
+  // Light tone sits on the coloured hero: cream words, gold ampersand (the logo's "light" version).
+  // Dark tone sits on pale backgrounds: cocoa words, deeper gold ampersand.
+  const words = tone === "light" ? "" : "text-cocoa-gradient";
+  const wordsStyle = tone === "light" ? { color: "var(--ea-card,#fff8ec)" } : undefined;
+  const amp = tone === "light" ? "text-gold-gradient" : "";
+  const ampStyle = tone === "light" ? undefined : { color: "var(--ea-primary-600,#b88a4c)" };
+  const gold = tone === "light" ? "var(--ea-border-200,#f0d29a)" : "var(--ea-primary-600,#b88a4c)";
+  const shadow =
+    tone === "light"
+      ? "drop-shadow-[0_1px_3px_color-mix(in_srgb,var(--ea-heading-600,#46231e)_55%,transparent)]"
+      : "drop-shadow-[0_1px_1px_color-mix(in_srgb,var(--ea-heading-700,#3c1e0a)_20%,transparent)]";
   const sub = tone === "light" ? "text-white/95 drop-shadow-[0_1px_2px_color-mix(in_srgb,var(--ea-heading-600,#462328)_55%,transparent)]" : "text-cocoa-soft";
   const sizes = {
-    sm: { word: "text-[22px]", heart: 26, sub: "text-[8px]" },
-    md: { word: "text-[28px] sm:text-[30px]", heart: 32, sub: "text-[9px]" },
-    lg: { word: "text-[34px] sm:text-[38px]", heart: 42, sub: "text-[10px]" },
+    sm: { word: "text-[22px]", amp: "text-[28px]", sub: "text-[8px]" },
+    md: { word: "text-[28px] sm:text-[30px]", amp: "text-[36px] sm:text-[38px]", sub: "text-[9px]" },
+    lg: { word: "text-[34px] sm:text-[38px]", amp: "text-[44px] sm:text-[48px]", sub: "text-[10px]" },
   }[size];
 
   return (
     <div className={`flex flex-col items-center leading-none ${className}`}>
-      <div className="relative">
-        <svg
-          width={sizes.heart}
-          height={sizes.heart * 0.8}
-          viewBox="0 0 40 32"
-          className="absolute left-1/2 -top-[0.62em] -translate-x-1/2 drop-shadow-[0_1px_2px_color-mix(in_srgb,var(--ea-heading,#50280a)_25%,transparent)]"
-          aria-hidden="true"
-        >
-          <path
-            d="M20 29C8 21 3 15 4.5 9.2 6 3.4 13.6 2 17.2 6.4 18.6 8 19.4 9.6 20 11c.6-1.4 1.4-3 2.8-4.6C26.4 2 34 3.4 35.5 9.2 37 15 32 21 20 29Zm0 0c-2 2-5 2.6-7.5 2"
-            fill="none"
-           
-            strokeWidth="1.4"
-            strokeLinecap="round" style={{ stroke }} />
-        </svg>
-        <span className={`font-display ${sizes.word} font-medium tracking-[0.01em] ${text} ${tone === "light" ? "drop-shadow-[0_1px_3px_color-mix(in_srgb,var(--ea-heading-600,#46231e)_55%,transparent)]" : "drop-shadow-[0_1px_1px_color-mix(in_srgb,var(--ea-heading-700,#3c1e0a)_20%,transparent)]"}`}>
-          {wedding.studio.name}
+      <div
+        className={`flex items-baseline gap-[0.18em] font-display ${sizes.word} font-medium tracking-[0.01em] ${shadow}`}
+        role="img"
+        aria-label={wedding.studio.name}
+      >
+        <span className={words} style={wordsStyle} aria-hidden="true">{first}</span>
+        <span className={`relative ${sizes.amp} font-semibold italic ${amp}`} style={ampStyle} aria-hidden="true">
+          &amp;
+          <svg
+            viewBox="0 0 64 44"
+            className="absolute left-1/2 top-[-0.2em] h-[0.3em] w-[0.44em] -translate-x-1/2"
+            style={{ fill: gold }}
+            aria-hidden="true"
+          >
+            <path d="M8 34 L5 12 L19 22 L32 6 L45 22 L59 12 L56 34 Z" />
+            <rect x="8" y="37" width="48" height="4" rx="2" />
+            <circle cx="5" cy="9" r="3" />
+            <circle cx="32" cy="3.5" r="3" />
+            <circle cx="59" cy="9" r="3" />
+          </svg>
         </span>
+        <span className={words} style={wordsStyle} aria-hidden="true">{second}</span>
       </div>
       {showSubtitle && (
         <span

@@ -2,7 +2,7 @@ import { Logo } from "@/components/shared/Logo";
 import { Laurel } from "@/components/shared/Ornaments";
 import { Reveal } from "@/components/shared/Reveal";
 
-/** H. EverAfter Studio sign-off. */
+/** H. Crown & Seal Studio sign-off. */
 export function Footer() {
   return (
     <footer className="relative mt-16 overflow-hidden pb-28 pt-8 md:pb-12">

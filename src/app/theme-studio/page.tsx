@@ -2,7 +2,7 @@ import type { Metadata } from "next";
 import { ThemeStudio } from "@/components/theme/ThemeStudio";
 
 export const metadata: Metadata = {
-  title: "Theme Studio · EverAfter Studio",
+  title: "Theme Studio · Crown & Seal Studio",
   description: "Preview and customise the invitation's colour theme.",
   robots: { index: false, follow: false },
 };

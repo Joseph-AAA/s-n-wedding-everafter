@@ -6,7 +6,7 @@
  *  Every wedding-specific fact lives here: names, date, venue, photos, music,
  *  RSVP settings. Guest-facing wording (headings, buttons, messages) is in
  *  src/i18n/translations/<language>.json so it can be translated. To reuse
- *  this site for another EverAfter Studio couple, edit this file and those
+ *  this site for another Crown & Seal Studio couple, edit this file and those
  *  dictionaries (and swap the files in /public).
  *
  *  Text the couple writes themselves (parents' names, family stories, intros,
@@ -328,12 +328,17 @@ export const wedding = {
     /** Regenerate with `npm run generate:og` (see scripts/generate-og-image.mjs). */
     ogImage: "/images/wedding-og.jpg",
     /** Bump after regenerating so WhatsApp / Facebook drop their cached copy. */
-    ogImageVersion: 2,
+    ogImageVersion: 3,
   },
 
-  /** Brand name (not translated). Subtitle and tagline: common.studioSubtitle / common.studioTagline. */
+  /**
+   * Brand name (not translated). The logo draws `wordmark` as "Crown & Seal"
+   * with a small crown above the ampersand. Subtitle and tagline:
+   * common.studioSubtitle / common.studioTagline.
+   */
   studio: {
-    name: "EverAfter Studio",
+    name: "Crown & Seal Studio",
+    wordmark: ["Crown", "Seal"],
   },
 } as const;
 
