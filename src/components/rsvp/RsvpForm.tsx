@@ -280,7 +280,6 @@ export function RsvpForm() {
                             t("rsvp.duplicateTextNoContact")
                           )}
                         </p>
-                        <p className="mt-1 text-cocoa-soft">{t("rsvp.duplicateShared")}</p>
                       </div>
                     </div>
                   </motion.div>

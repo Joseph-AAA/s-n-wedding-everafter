@@ -222,7 +222,6 @@
     "duplicateTitle": "此电话号码已经提交过回复。",
     "duplicateText": "如需更改回复，请联系新人：",
     "duplicateTextNoContact": "如需更改回复，请联系新人。",
-    "duplicateShared": "如果您是共用此号码的另一个家庭，请使用其他电话号码回复。",
     "errors": {
       "nameRequired": "请输入您的全名。",
       "nameInvalid": "请输入完整姓名。",

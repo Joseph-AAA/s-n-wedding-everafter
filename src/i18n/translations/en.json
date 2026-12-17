@@ -234,7 +234,6 @@
     "duplicateTitle": "This phone number has already sent an RSVP.",
     "duplicateText": "To change your reply, please contact the couple:",
     "duplicateTextNoContact": "To change your reply, please contact the couple.",
-    "duplicateShared": "Another household sharing this phone? Please reply with a different phone number.",
     "errors": {
       "nameRequired": "Please enter your full name.",
       "nameInvalid": "Please enter a full name.",
