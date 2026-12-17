@@ -245,7 +245,7 @@ export function RsvpForm() {
                     value={values.phoneNumber}
                     onChange={(e) => set("phoneNumber", e.target.value)}
                     onBlur={onPhoneBlur}
-                    className={`${inputBase} h-12 ${visibleError("phoneNumber") ? ERROR_BORDER : "border-line/50"}`}
+                    className={`${inputBase} h-12 ${visibleError("phoneNumber") || showDuplicate ? ERROR_BORDER : "border-line/50"}`}
                   />
                 )}
               </Field>
@@ -263,11 +263,11 @@ export function RsvpForm() {
                       id={id("duplicate")}
                       tabIndex={-1}
                       role="alert"
-                      className="flex gap-3 rounded-xl border border-gold/60 bg-gold-light/35 px-4 py-3 font-display text-[16px] leading-snug text-cocoa"
+                      className={`flex gap-3 rounded-xl border-2 ${ERROR_BORDER} bg-[#fdf1ef] px-4 py-3 font-display text-[16px] leading-snug text-cocoa`}
                     >
-                      <AlertIcon size={22} className="mt-0.5 shrink-0 text-gold-deep" />
+                      <AlertIcon size={22} className={`mt-0.5 shrink-0 ${ERROR_TEXT}`} />
                       <div>
-                        <p className="font-semibold">{t("rsvp.duplicateTitle")}</p>
+                        <p className={`font-semibold ${ERROR_TEXT}`}>{t("rsvp.duplicateTitle")}</p>
                         <p className="mt-1 text-cocoa-soft">
                           {contactPhone ? (
                             <>
