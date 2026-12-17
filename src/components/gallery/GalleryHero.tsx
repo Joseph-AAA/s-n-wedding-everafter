@@ -43,8 +43,8 @@ export function GalleryHero() {
               {...rise(0.6, 12)}
               id="gallery-title"
               className={`mt-1 font-script text-cocoa-gradient ${
-                // Burmese is wider: smaller from tablet width up, so the title stays on one line beside the photo.
-                locale === "my" ? "text-[64px] leading-[1.25] md:text-[40px] lg:text-[52px]" : "text-[64px] leading-[1.1] sm:text-[84px]"
+                // Burmese is wider: sized to stay on one line on phones and beside the photo from tablet width up.
+                locale === "my" ? "text-[30px] leading-[1.3] min-[380px]:text-[33px] min-[420px]:text-[36px] sm:text-[52px] md:text-[40px] lg:text-[52px]" : "text-[64px] leading-[1.1] sm:text-[84px]"
               }`}
             >
               {t("gallery.title")}
