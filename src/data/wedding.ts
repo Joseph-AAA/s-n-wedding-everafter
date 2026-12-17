@@ -99,7 +99,7 @@ export const wedding = {
     addressLines: [
       "1st Floor",
       "70, Changkat Bukit Bintang, Bukit Bintang",
-      "50200 Kuala Lumpur, Wilayah Persekutuan Kuala Lumpur, Malaysia",
+      "50200 Kuala Lumpur, Malaysia",
     ],
     /** Text Google Maps searches for. */
     mapsQuery: "Kuala Lumpur Baptist Church, 70 Changkat Bukit Bintang, 50200 Kuala Lumpur, Malaysia",
