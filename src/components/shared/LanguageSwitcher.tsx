@@ -110,7 +110,7 @@ export function LanguageSwitcher({ tone = "light", compact = false }: LanguageSw
             animate={{ opacity: 1, y: 0, scale: 1 }}
             exit={{ opacity: 0, y: -6, scale: 0.98 }}
             transition={{ duration: 0.18, ease: [0.22, 1, 0.36, 1] }}
-            className="glass-cream absolute right-0 top-full z-50 mt-2 w-[min(15rem,calc(100vw-1.5rem))] origin-top-right overflow-hidden rounded-2xl border border-line/40 p-1.5 shadow-[0_14px_36px_-10px_color-mix(in_srgb,var(--ea-foreground,#785032)_40%,transparent)]"
+            className="absolute right-0 top-full z-50 bg-[color-mix(in_srgb,var(--ea-background-100,#fffaf4)_97%,transparent)] backdrop-blur-md mt-2 w-[min(15rem,calc(100vw-1.5rem))] origin-top-right overflow-hidden rounded-2xl border border-line/40 p-1.5 shadow-[0_14px_36px_-10px_color-mix(in_srgb,var(--ea-foreground,#785032)_40%,transparent)]"
           >
             {enabled.map((code, i) => {
               const lang = languageCatalog[code];
