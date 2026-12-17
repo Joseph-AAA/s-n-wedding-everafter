@@ -50,6 +50,10 @@ export const metadata: Metadata = {
   title: `${coupleShortNames} · Wedding Invitation`,
   description: shareDescription,
   alternates: { canonical: "/" },
+  // The site has its own language switcher. Browser auto-translation (Chrome's
+  // Google Translate) rewrites the text React manages, which breaks page
+  // switching and mistranslates names and dates — so it is turned off.
+  other: { google: "notranslate" },
   openGraph: {
     title: shareTitle,
     description: shareDescription,
@@ -88,8 +92,9 @@ export default async function RootLayout({ children }: { children: React.ReactNo
     <html
       lang={languageCatalog[languages.defaultLocale].htmlLang}
       data-scroll-behavior="smooth"
+      translate="no"
       data-ea-theme={publishedTheme.themeId}
-      className={`${cormorant.variable} ${pinyon.variable} ${jost.variable} ${myanmar.variable}`}
+      className={`notranslate ${cormorant.variable} ${pinyon.variable} ${jost.variable} ${myanmar.variable}`}
       suppressHydrationWarning
     >
       <head>
