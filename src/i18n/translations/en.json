@@ -308,10 +308,31 @@
       "password": "Password",
       "signIn": "Sign in",
       "signingIn": "Signing in…",
+      "forgot": "Forgot password?",
       "errors": {
         "missing": "Please enter your email and password.",
         "wrong": "That email and password don't match. Please try again.",
         "noAccess": "This account doesn't have access to this wedding's dashboard."
+      }
+    },
+    "reset": {
+      "title": "Reset your password",
+      "intro": "Enter the email you use for the dashboard. We'll send you a link to set a new password.",
+      "send": "Send reset link",
+      "sending": "Sending…",
+      "sent": "If this email can use the dashboard, a reset link is on its way. Check your inbox and spam folder. The link works for 1 hour.",
+      "back": "Back to sign in",
+      "expired": "That reset link has expired or was already used. Please ask for a new one.",
+      "newTitle": "Set a new password",
+      "newPassword": "New password",
+      "confirmPassword": "Type it again",
+      "save": "Save new password",
+      "saving": "Saving…",
+      "errors": {
+        "missing": "Please enter your email.",
+        "short": "Use at least 8 characters.",
+        "mismatch": "The two passwords don't match.",
+        "failed": "The password couldn't be saved. Please ask for a new reset link."
       }
     },
     "guests": {

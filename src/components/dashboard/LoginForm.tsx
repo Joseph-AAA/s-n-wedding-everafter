@@ -1,5 +1,6 @@
 "use client";
 
+import Link from "next/link";
 import { useActionState } from "react";
 import { signIn, type LoginState } from "@/app/dashboard/actions";
 import { useLanguage } from "@/i18n/useLanguage";
@@ -27,6 +28,11 @@ export function LoginForm() {
       <button type="submit" disabled={pending} className="dash-btn dash-btn-primary w-full">
         {pending ? t("dashboard.login.signingIn") : t("dashboard.login.signIn")}
       </button>
+      <p className="text-center text-sm">
+        <Link href="/dashboard/forgot" className="text-gold-deep underline underline-offset-4 hover:text-cocoa">
+          {t("dashboard.login.forgot")}
+        </Link>
+      </p>
     </form>
   );
 }

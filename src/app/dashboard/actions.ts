@@ -1,9 +1,10 @@
 "use server";
 
 import { revalidatePath, revalidateTag } from "next/cache";
+import { headers } from "next/headers";
 import { redirect } from "next/navigation";
 import { isGalleryCategory, type GalleryCategoryId } from "@/data/gallery";
-import { getMember, requireMember } from "@/lib/dashboard/auth";
+import { DASHBOARD_SITE_ID, getMember, requireMember } from "@/lib/dashboard/auth";
 import { photosTag } from "@/lib/photos/data";
 import { isPageSlot, type PageSlotId } from "@/lib/photos/pageSlots";
 import { themeTag, validTheme } from "@/lib/theme/data";
@@ -45,6 +46,63 @@ export async function signOut() {
   const supabase = await createSessionClient();
   await supabase.auth.signOut();
   redirect("/dashboard/login");
+}
+
+// ── Forgotten password ───────────────────────────────────────────────────────
+
+export interface ResetRequestState {
+  sent: boolean;
+  error: "missing" | null;
+}
+
+/** This site's address as the visitor reached it (custom domain, .vercel.app or localhost). */
+async function requestOrigin(): Promise<string> {
+  const h = await headers();
+  const host = h.get("x-forwarded-host") ?? h.get("host") ?? "localhost:3000";
+  const proto = h.get("x-forwarded-proto") ?? (host.startsWith("localhost") ? "http" : "https");
+  return `${proto}://${host}`;
+}
+
+/**
+ * Emails a reset link, but only to people listed in `site_members` for this
+ * wedding. The answer is the same either way, so the form can't be used to
+ * find out who has access. The link opens /dashboard/auth/confirm, which needs
+ * the Supabase "Reset Password" email template to pass `token_hash` (see
+ * supabase/email-templates/reset-password.html).
+ */
+export async function requestPasswordReset(_prev: ResetRequestState, formData: FormData): Promise<ResetRequestState> {
+  const email = String(formData.get("email") ?? "").trim().toLowerCase();
+  if (!email) return { sent: false, error: "missing" };
+
+  const db = createAdminClient();
+  const { data: row } = await db.from("site_members").select("email").eq("site_id", DASHBOARD_SITE_ID).eq("email", email).maybeSingle();
+  if (row) {
+    // Errors (e.g. Supabase's one-email-per-minute limit) are not shown, for the same reason.
+    await db.auth.resetPasswordForEmail(email, { redirectTo: `${await requestOrigin()}/dashboard/auth/confirm` });
+  }
+  return { sent: true, error: null };
+}
+
+export interface NewPasswordState {
+  error: "short" | "mismatch" | "failed" | null;
+}
+
+/** Sets a new password for the person who opened a reset link (their session comes from /dashboard/auth/confirm). */
+export async function updatePassword(_prev: NewPasswordState, formData: FormData): Promise<NewPasswordState> {
+  const password = String(formData.get("password") ?? "");
+  const confirm = String(formData.get("confirm") ?? "");
+  if (password.length < 8) return { error: "short" };
+  if (password !== confirm) return { error: "mismatch" };
+
+  const supabase = await createSessionClient();
+  const { error } = await supabase.auth.updateUser({ password });
+  if (error) return { error: "failed" };
+
+  if (!(await getMember())) {
+    await supabase.auth.signOut();
+    redirect("/dashboard/login");
+  }
+  redirect("/dashboard/guests");
 }
 
 // ── Guests ───────────────────────────────────────────────────────────────────

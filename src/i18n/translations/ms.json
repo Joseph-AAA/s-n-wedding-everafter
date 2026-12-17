@@ -302,10 +302,31 @@
       "password": "Kata laluan",
       "signIn": "Log masuk",
       "signingIn": "Sedang log masuk…",
+      "forgot": "Lupa kata laluan?",
       "errors": {
         "missing": "Sila masukkan e-mel dan kata laluan anda.",
         "wrong": "E-mel dan kata laluan tidak sepadan. Sila cuba lagi.",
         "noAccess": "Akaun ini tidak mempunyai akses ke papan pemuka perkahwinan ini."
+      }
+    },
+    "reset": {
+      "title": "Tetapkan semula kata laluan",
+      "intro": "Masukkan e-mel yang anda gunakan untuk papan pemuka. Kami akan menghantar pautan untuk menetapkan kata laluan baharu.",
+      "send": "Hantar pautan",
+      "sending": "Sedang menghantar…",
+      "sent": "Jika e-mel ini boleh menggunakan papan pemuka, pautan tetapan semula sedang dihantar. Semak peti masuk dan folder spam anda. Pautan sah selama 1 jam.",
+      "back": "Kembali ke log masuk",
+      "expired": "Pautan ini telah tamat tempoh atau sudah digunakan. Sila minta pautan baharu.",
+      "newTitle": "Tetapkan kata laluan baharu",
+      "newPassword": "Kata laluan baharu",
+      "confirmPassword": "Taip sekali lagi",
+      "save": "Simpan kata laluan baharu",
+      "saving": "Sedang menyimpan…",
+      "errors": {
+        "missing": "Sila masukkan e-mel anda.",
+        "short": "Gunakan sekurang-kurangnya 8 aksara.",
+        "mismatch": "Kedua-dua kata laluan tidak sepadan.",
+        "failed": "Kata laluan tidak dapat disimpan. Sila minta pautan baharu."
       }
     },
     "guests": {

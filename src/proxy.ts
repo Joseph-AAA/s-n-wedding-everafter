@@ -8,6 +8,9 @@ import { isSupabaseConfigured, supabaseAnonKey, supabaseUrl } from "@/lib/supaba
  * page. This is a convenience check: every dashboard page and action still
  * verifies access itself (src/lib/dashboard/auth.ts).
  */
+/** Dashboard pages a signed-out visitor may open: sign in, and the forgotten-password steps. */
+const PUBLIC_PATHS = new Set(["/dashboard/login", "/dashboard/forgot", "/dashboard/auth/confirm"]);
+
 export async function proxy(request: NextRequest) {
   if (!isSupabaseConfigured) return NextResponse.next();
 
@@ -25,8 +28,7 @@ export async function proxy(request: NextRequest) {
 
   // Verifies the token locally (public signing key) and refreshes it when it has expired.
   const { data } = await supabase.auth.getClaims();
-  const onLogin = request.nextUrl.pathname === "/dashboard/login";
-  if (!data?.claims && !onLogin) {
+  if (!data?.claims && !PUBLIC_PATHS.has(request.nextUrl.pathname)) {
     const url = request.nextUrl.clone();
     url.pathname = "/dashboard/login";
     url.search = "";
