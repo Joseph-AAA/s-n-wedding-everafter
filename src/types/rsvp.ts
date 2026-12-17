@@ -66,7 +66,10 @@ export interface RsvpIssue {
 /** Field → problem. Accompanying guests are keyed `guest-0`, `guest-1`… */
 export type RsvpFormErrors = Partial<Record<"guestName" | "phoneNumber" | "attendance" | "attendeeCount" | "message" | `guest-${number}`, RsvpIssue>>;
 
-/** Result of the (future) duplicate check. Never blocks a response on its own. */
+/** Whether this wedding already has a reply from a phone number. */
 export interface DuplicateCheckResult {
   possibleDuplicate: boolean;
 }
+
+/** What sending an RSVP returns. One reply per phone number: a second one is refused. */
+export type RsvpSubmitResult = { ok: true; record: RsvpRecord } | { ok: false; reason: "alreadyReplied" };

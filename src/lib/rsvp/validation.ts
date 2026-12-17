@@ -1,13 +1,26 @@
+import { wedding } from "@/data/wedding";
 import type { RsvpFormErrors, RsvpFormValues, RsvpIssue, RsvpSubmission } from "@/types/rsvp";
 
-/** Removes spaces, dashes, dots and brackets; keeps a leading "+". "+60 12-345 6789" → "+60123456789". */
+/**
+ * One form for every phone number: "+" country code + number, digits only.
+ * A number typed with "+" or "00" keeps its own country code; one starting
+ * with 0 is local (wedding.rsvp.phoneCountryCode); one already starting with
+ * that code gets the "+". So "017-312 1310", "0173121310", "60173121310" and
+ * "+60 17 312 1310" all become "+60173121310".
+ */
 export function normalisePhone(raw: string): string {
   const trimmed = raw.trim();
-  const plus = trimmed.startsWith("+") ? "+" : "";
-  return plus + trimmed.replace(/[^\d]/g, "");
+  const digits = trimmed.replace(/[^\d]/g, "");
+  if (!digits) return "";
+  const cc = wedding.rsvp.phoneCountryCode;
+  if (trimmed.startsWith("+")) return `+${digits}`;
+  if (digits.startsWith("00")) return `+${digits.slice(2)}`;
+  if (digits.startsWith("0")) return `+${cc}${digits.slice(1)}`;
+  if (digits.startsWith(cc)) return `+${digits}`;
+  return `+${cc}${digits}`;
 }
 
-/** 8–15 digits (E.164 allows at most 15), an optional leading "+", and only common separators. */
+/** 8–15 digits once in international form (E.164 allows at most 15), and only common separators. */
 export function isValidPhone(raw: string): boolean {
   if (!/^\+?[\d\s\-().]+$/.test(raw.trim())) return false;
   const digits = normalisePhone(raw).replace("+", "");

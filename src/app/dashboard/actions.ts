@@ -115,6 +115,34 @@ export async function deleteRsvp(id: string) {
   revalidatePath("/dashboard/guests");
 }
 
+/**
+ * The couple changes a reply for a guest who called them (one reply per phone
+ * number, so guests can't send a second one): attending or not, and how many
+ * people. Fewer people drops the extra guest names; more keeps the names the
+ * guest sent (the couple can note the rest themselves).
+ */
+export async function updateRsvp(id: string, attending: boolean, attendeeCount: number) {
+  const member = await requireMember();
+  if (attending && (!Number.isInteger(attendeeCount) || attendeeCount < 1 || attendeeCount > 20)) throw new Error("Invalid number of people");
+  const db = createAdminClient();
+  const { data: row } = await db.from("rsvps").select("accompanying_guests").eq("id", id).eq("wedding_id", member.siteId).maybeSingle();
+  if (!row) throw new Error("Response not found");
+
+  const names = (row.accompanying_guests as string[]) ?? [];
+  const { error } = await db
+    .from("rsvps")
+    .update({
+      attendance_status: attending ? "attending" : "declined",
+      attendee_count: attending ? attendeeCount : 0,
+      accompanying_guests: attending ? names.slice(0, attendeeCount - 1) : [],
+      updated_at: new Date().toISOString(),
+    })
+    .eq("id", id)
+    .eq("wedding_id", member.siteId);
+  if (error) throw new Error("Could not update the response");
+  revalidatePath("/dashboard/guests");
+}
+
 // ── Photos ───────────────────────────────────────────────────────────────────
 
 const MAX_BATCH = 30;

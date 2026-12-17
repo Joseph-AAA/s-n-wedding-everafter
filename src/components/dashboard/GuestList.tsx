@@ -1,13 +1,30 @@
 "use client";
 
 import { useMemo, useState, useTransition } from "react";
-import { deleteRsvp } from "@/app/dashboard/actions";
+import { deleteRsvp, updateRsvp } from "@/app/dashboard/actions";
 import type { RsvpRecord } from "@/types/rsvp";
 import { useConfirm } from "./ConfirmDialog";
 import { languageCatalog } from "@/i18n/config";
 import { useLanguage } from "@/i18n/useLanguage";
 
 type Filter = "all" | "attending" | "declined";
+
+/** The reply being edited in place: attending or not, and how many people. */
+type Draft = { id: string; attending: boolean; count: number };
+
+/** Most people the couple can set on one reply (the database allows up to 20). */
+const MAX_EDIT_COUNT = 20;
+
+/**
+ * Search by phone: stored numbers are "+60…", but the couple may type the
+ * local form ("016…"), so a leading 0 is also tried without it.
+ */
+function phoneMatches(stored: string, query: string) {
+  const q = query.replace(/\D/g, "");
+  if (q.length < 3) return false;
+  const digits = stored.replace(/\D/g, "");
+  return digits.includes(q) || (q.startsWith("0") && digits.includes(q.slice(1)));
+}
 
 const DATE_OPTIONS: Intl.DateTimeFormatOptions = { day: "numeric", month: "short", hour: "2-digit", minute: "2-digit", timeZone: "Asia/Kuala_Lumpur" };
 /** The spreadsheet stays in English, so it reads the same whoever downloads it. */
@@ -46,6 +63,8 @@ export function GuestList({ responses }: { responses: RsvpRecord[] }) {
   const [query, setQuery] = useState("");
   const [pending, startTransition] = useTransition();
   const [removing, setRemoving] = useState<string | null>(null);
+  const [draft, setDraft] = useState<Draft | null>(null);
+  const [saving, setSaving] = useState(false);
   const [error, setError] = useState<string | null>(null);
   const [confirm, confirmDialog] = useConfirm();
   const { t, locale } = useLanguage();
@@ -75,7 +94,7 @@ export function GuestList({ responses }: { responses: RsvpRecord[] }) {
         (filter === "all" || r.attendance_status === filter) &&
         (!q ||
           r.guest_name.toLowerCase().includes(q) ||
-          r.phone_number.includes(q.replace(/[^\d+]/g, "") || "\u0000") ||
+          phoneMatches(r.phone_number, q) ||
           r.accompanying_guests.some((g) => g.toLowerCase().includes(q))),
     );
   }, [responses, filter, query]);
@@ -92,6 +111,27 @@ export function GuestList({ responses }: { responses: RsvpRecord[] }) {
         setError(t("dashboard.guests.removeError"));
       } finally {
         setRemoving(null);
+      }
+    });
+  }
+
+  function startEdit(r: RsvpRecord) {
+    setError(null);
+    setDraft({ id: r.id, attending: r.attendance_status === "attending", count: Math.max(1, r.attendee_count) });
+  }
+
+  function saveEdit() {
+    if (!draft) return;
+    setError(null);
+    setSaving(true);
+    startTransition(async () => {
+      try {
+        await updateRsvp(draft.id, draft.attending, draft.count);
+        setDraft(null);
+      } catch {
+        setError(t("dashboard.saveError"));
+      } finally {
+        setSaving(false);
       }
     });
   }
@@ -192,11 +232,79 @@ export function GuestList({ responses }: { responses: RsvpRecord[] }) {
                     “{r.additional_message}”
                   </blockquote>
                 )}
-                <div className="mt-3 flex items-center justify-between text-xs text-cocoa-soft">
-                  <span>{t("dashboard.guests.received", { date: dateTime.format(new Date(r.created_at)) })}</span>
-                  <button type="button" onClick={() => remove(r)} disabled={pending} className="rounded-full px-2 py-1 hover:bg-red-50 hover:text-red-800">
-                    {t("dashboard.remove")}
-                  </button>
+                {draft?.id === r.id && (
+                  <div className="mt-4 space-y-3 rounded-xl border border-line/40 bg-white/70 p-3.5">
+                    <div className="flex flex-wrap gap-2" role="radiogroup" aria-label={t("dashboard.guests.editTitle")}>
+                      {[true, false].map((yes) => (
+                        <button
+                          key={String(yes)}
+                          type="button"
+                          role="radio"
+                          aria-checked={draft.attending === yes}
+                          onClick={() => setDraft({ ...draft, attending: yes })}
+                          className={`dash-btn ${draft.attending === yes ? "dash-btn-primary" : "dash-btn-outline"}`}
+                        >
+                          {yes ? t("dashboard.guests.filterAttending") : t("dashboard.guests.declined")}
+                        </button>
+                      ))}
+                    </div>
+                    {draft.attending && (
+                      <div className="flex items-center gap-3">
+                        <span className="text-sm font-medium" id={`count-${r.id}`}>
+                          {t("dashboard.guests.peopleLabel")}
+                        </span>
+                        <div className="flex items-center gap-1" role="group" aria-labelledby={`count-${r.id}`}>
+                          <button
+                            type="button"
+                            onClick={() => setDraft({ ...draft, count: Math.max(1, draft.count - 1) })}
+                            disabled={draft.count <= 1}
+                            aria-label={t("dashboard.guests.fewer")}
+                            className="dash-btn dash-btn-outline h-10 w-10 p-0 text-lg"
+                          >
+                            −
+                          </button>
+                          <span aria-live="polite" className="w-10 text-center font-display text-2xl font-semibold tabular-nums">
+                            {draft.count}
+                          </span>
+                          <button
+                            type="button"
+                            onClick={() => setDraft({ ...draft, count: Math.min(MAX_EDIT_COUNT, draft.count + 1) })}
+                            disabled={draft.count >= MAX_EDIT_COUNT}
+                            aria-label={t("dashboard.guests.more")}
+                            className="dash-btn dash-btn-outline h-10 w-10 p-0 text-lg"
+                          >
+                            +
+                          </button>
+                        </div>
+                      </div>
+                    )}
+                    <div className="flex justify-end gap-2">
+                      <button type="button" onClick={() => setDraft(null)} disabled={saving} className="dash-btn dash-btn-ghost">
+                        {t("dashboard.cancel")}
+                      </button>
+                      <button type="button" onClick={saveEdit} disabled={saving} className="dash-btn dash-btn-primary">
+                        {saving ? t("dashboard.guests.saving") : t("dashboard.guests.save")}
+                      </button>
+                    </div>
+                  </div>
+                )}
+                <div className="mt-3 flex flex-wrap items-center justify-between gap-2 text-xs text-cocoa-soft">
+                  <span>
+                    {t("dashboard.guests.received", { date: dateTime.format(new Date(r.created_at)) })}
+                    {new Date(r.updated_at).getTime() - new Date(r.created_at).getTime() > 60_000 && (
+                      <> · {t("dashboard.guests.updated", { date: dateTime.format(new Date(r.updated_at)) })}</>
+                    )}
+                  </span>
+                  <span className="flex gap-1">
+                    {draft?.id !== r.id && (
+                      <button type="button" onClick={() => startEdit(r)} disabled={pending} className="rounded-full px-2 py-1 hover:bg-white hover:text-cocoa">
+                        {t("dashboard.guests.edit")}
+                      </button>
+                    )}
+                    <button type="button" onClick={() => remove(r)} disabled={pending} className="rounded-full px-2 py-1 hover:bg-red-50 hover:text-red-800">
+                      {t("dashboard.remove")}
+                    </button>
+                  </span>
                 </div>
               </li>
             );

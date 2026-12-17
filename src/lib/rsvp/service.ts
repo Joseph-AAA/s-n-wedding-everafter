@@ -1,4 +1,4 @@
-import type { DuplicateCheckResult, RsvpRecord, RsvpSubmission } from "@/types/rsvp";
+import type { DuplicateCheckResult, RsvpRecord, RsvpSubmission, RsvpSubmitResult } from "@/types/rsvp";
 import { isSupabaseConfigured } from "@/lib/supabase/env";
 import { checkRsvpDuplicate, submitRsvp } from "./actions";
 
@@ -10,13 +10,10 @@ import { checkRsvpDuplicate, submitRsvp } from "./actions";
 export interface RsvpService {
   /** True while responses are not really stored (shown honestly in the UI). */
   readonly isMock: boolean;
-  /**
-   * Whether this wedding already has a response from this phone number.
-   * Family members may share a number, so this only ever warns — it never
-   * rejects, overwrites or merges a response.
-   */
+  /** Whether this wedding already has a reply from this phone number (checked early, to tell the guest before they fill everything in). */
   checkDuplicate(weddingId: string, phoneNumber: string): Promise<DuplicateCheckResult>;
-  submit(submission: RsvpSubmission): Promise<RsvpRecord>;
+  /** Saves the reply, or refuses it when this phone number has already replied (the couple can edit replies in the dashboard). */
+  submit(submission: RsvpSubmission): Promise<RsvpSubmitResult>;
 }
 
 const wait = (ms: number) => new Promise((r) => setTimeout(r, ms));
@@ -24,7 +21,7 @@ const wait = (ms: number) => new Promise((r) => setTimeout(r, ms));
 /**
  * FRONTEND-ONLY MOCK. Responses are kept in memory for this browser tab and
  * vanish on reload — nothing is sent anywhere. Submitting twice with the same
- * phone number in one visit shows the duplicate warning.
+ * phone number in one visit is refused, as on the real site.
  */
 function createMockRsvpService(): RsvpService {
   const responses: RsvpRecord[] = [];
@@ -36,12 +33,15 @@ function createMockRsvpService(): RsvpService {
     },
     async submit(submission) {
       await wait(1200);
+      if (responses.some((r) => r.wedding_id === submission.wedding_id && r.phone_number === submission.phone_number)) {
+        return { ok: false, reason: "alreadyReplied" };
+      }
       const now = new Date().toISOString();
       // randomUUID needs a secure context (missing on http://192.168… phone testing).
       const id = typeof crypto.randomUUID === "function" ? crypto.randomUUID() : `mock-${Date.now()}-${responses.length}`;
       const record: RsvpRecord = { ...submission, id, created_at: now, updated_at: now };
       responses.push(record);
-      return record;
+      return { ok: true, record };
     },
   };
 }

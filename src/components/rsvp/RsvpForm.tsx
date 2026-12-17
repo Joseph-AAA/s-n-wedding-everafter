@@ -47,6 +47,9 @@ const inputBase =
 
 type DuplicateState = { phone: string; status: "checking" | "none" | "possible" } | null;
 
+/** Who a guest who has already replied should call to change their reply (the first RSVP contact). */
+const contactPhone = wedding.rsvp.contacts[0]?.phone ?? "";
+
 /** The household RSVP form, with a success view after (mock) submission. */
 export function RsvpForm() {
   const reduce = useReducedMotion();
@@ -62,8 +65,6 @@ export function RsvpForm() {
   const [duplicate, setDuplicate] = useState<DuplicateState>(null);
   const [record, setRecord] = useState<RsvpRecord | null>(null);
   const submittingRef = useRef(false);
-  /** Phone number whose duplicate warning the guest has already seen. */
-  const warnedFor = useRef<string | null>(null);
   const successHeading = useRef<HTMLHeadingElement>(null);
 
   const errors = useMemo(() => validateRsvp(values, { maxAttendees, messageMaxLength }), [values]);
@@ -104,7 +105,7 @@ export function RsvpForm() {
       setDuplicate((d) => (d?.phone === phone ? { phone, status } : d));
       return possibleDuplicate;
     } catch {
-      setDuplicate(null); // a failed check never blocks a response
+      setDuplicate(null); // a failed early check never blocks: the server checks again on submit
       return false;
     }
   }
@@ -112,7 +113,7 @@ export function RsvpForm() {
   async function onPhoneBlur() {
     touch("phoneNumber");
     if (!isValidPhone(values.phoneNumber) || duplicate?.phone === normalisedPhone) return;
-    if (await checkDuplicate(normalisedPhone)) warnedFor.current = normalisedPhone;
+    await checkDuplicate(normalisedPhone);
   }
 
   function focusFirstError(errs: RsvpFormErrors) {
@@ -136,16 +137,22 @@ export function RsvpForm() {
     submittingRef.current = true;
     setSubmitting(true);
     try {
-      // Warn (once) about a possible duplicate, but never refuse the response.
-      const possible = duplicate?.phone === normalisedPhone && duplicate.status !== "checking"
+      // One reply per phone number: if this one has replied, say so instead of sending.
+      const replied = duplicate?.phone === normalisedPhone && duplicate.status !== "checking"
         ? duplicate.status === "possible"
         : await checkDuplicate(normalisedPhone);
-      if (possible && warnedFor.current !== normalisedPhone) {
-        warnedFor.current = normalisedPhone;
-        document.getElementById(id("duplicate"))?.focus();
+      if (replied) {
+        window.setTimeout(() => document.getElementById(id("duplicate"))?.focus(), 50);
         return;
       }
-      setRecord(await rsvpService.submit(toSubmission(values, weddingId)));
+      const result = await rsvpService.submit(toSubmission(values, weddingId));
+      if (!result.ok) {
+        // Replied from another device in the meantime: the server refused it.
+        setDuplicate({ phone: normalisedPhone, status: "possible" });
+        window.setTimeout(() => document.getElementById(id("duplicate"))?.focus(), 50);
+        return;
+      }
+      setRecord(result.record);
     } catch {
       setSubmitError(true);
     } finally {
@@ -160,7 +167,6 @@ export function RsvpForm() {
     setSubmitAttempted(false);
     setSubmitError(false);
     setDuplicate(null);
-    warnedFor.current = null;
     setRecord(null);
     window.setTimeout(() => document.getElementById(id("guestName"))?.focus(), 50);
   }
@@ -256,13 +262,25 @@ export function RsvpForm() {
                     <div
                       id={id("duplicate")}
                       tabIndex={-1}
-                      role="status"
+                      role="alert"
                       className="flex gap-3 rounded-xl border border-gold/60 bg-gold-light/35 px-4 py-3 font-display text-[16px] leading-snug text-cocoa"
                     >
                       <AlertIcon size={22} className="mt-0.5 shrink-0 text-gold-deep" />
                       <div>
                         <p className="font-semibold">{t("rsvp.duplicateTitle")}</p>
-                        <p className="mt-1 text-cocoa-soft">{t("rsvp.duplicateText")}</p>
+                        <p className="mt-1 text-cocoa-soft">
+                          {contactPhone ? (
+                            <>
+                              {t("rsvp.duplicateText")}{" "}
+                              <a href={`tel:${contactPhone.replace(/[^\d+]/g, "")}`} className="whitespace-nowrap font-semibold text-cocoa underline underline-offset-2">
+                                {contactPhone}
+                              </a>
+                            </>
+                          ) : (
+                            t("rsvp.duplicateTextNoContact")
+                          )}
+                        </p>
+                        <p className="mt-1 text-cocoa-soft">{t("rsvp.duplicateShared")}</p>
                       </div>
                     </div>
                   </motion.div>

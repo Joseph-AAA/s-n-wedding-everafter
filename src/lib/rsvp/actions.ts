@@ -3,7 +3,7 @@
 import { headers } from "next/headers";
 import { wedding } from "@/data/wedding";
 import { createAdminClient } from "@/lib/supabase/admin";
-import type { DuplicateCheckResult, RsvpRecord, RsvpSubmission } from "@/types/rsvp";
+import type { DuplicateCheckResult, RsvpRecord, RsvpSubmission, RsvpSubmitResult } from "@/types/rsvp";
 import { isValidPhone, normalisePhone, toSubmission, validateRsvp } from "./validation";
 
 /*
@@ -58,16 +58,27 @@ async function assertNotFlooding() {
 export async function checkRsvpDuplicate(weddingId: string, phoneNumber: string): Promise<DuplicateCheckResult> {
   assertWedding(weddingId);
   if (typeof phoneNumber !== "string" || !isValidPhone(phoneNumber)) return { possibleDuplicate: false };
+  return { possibleDuplicate: await hasReplied(weddingId, normalisePhone(phoneNumber)) };
+}
+
+/** True when this wedding already has a reply from this (normalised) phone number. */
+async function hasReplied(weddingId: string, phone: string): Promise<boolean> {
   const { count, error } = await createAdminClient()
     .from("rsvps")
     .select("id", { count: "exact", head: true })
     .eq("wedding_id", weddingId)
-    .eq("phone_number", normalisePhone(phoneNumber));
-  if (error) throw new Error("Duplicate check failed");
-  return { possibleDuplicate: (count ?? 0) > 0 };
+    .eq("phone_number", phone);
+  if (error) throw new Error("Could not check the phone number");
+  return (count ?? 0) > 0;
 }
 
-export async function submitRsvp(submission: RsvpSubmission): Promise<RsvpRecord> {
+/**
+ * Saves a reply. One reply per phone number: a second one is refused (the
+ * guest is asked to contact the couple, who can edit the reply in the
+ * dashboard). A unique index enforces the same rule in the database, for two
+ * replies sent at the same moment (supabase/migrations/0007).
+ */
+export async function submitRsvp(submission: RsvpSubmission): Promise<RsvpSubmitResult> {
   assertWedding(submission?.wedding_id);
   const guests = Array.isArray(submission.accompanying_guests) ? submission.accompanying_guests : [];
   if (!guests.every((g) => typeof g === "string")) throw new Error("Invalid response");
@@ -83,13 +94,12 @@ export async function submitRsvp(submission: RsvpSubmission): Promise<RsvpRecord
   };
   const errors = validateRsvp(values, { maxAttendees: wedding.rsvp.maxAttendees, messageMaxLength: wedding.rsvp.messageMaxLength });
   if (Object.keys(errors).length > 0) throw new Error("Invalid response");
+  const row = toSubmission(values, wedding.rsvp.weddingId);
+  if (await hasReplied(row.wedding_id, row.phone_number)) return { ok: false, reason: "alreadyReplied" };
   await assertNotFlooding();
 
-  const { data, error } = await createAdminClient()
-    .from("rsvps")
-    .insert(toSubmission(values, wedding.rsvp.weddingId))
-    .select(RECORD_COLUMNS)
-    .single();
+  const { data, error } = await createAdminClient().from("rsvps").insert(row).select(RECORD_COLUMNS).single();
+  if (error?.code === "23505") return { ok: false, reason: "alreadyReplied" }; // unique index: sent twice at once
   if (error || !data) throw new Error("Could not save the response");
-  return data as RsvpRecord;
+  return { ok: true, record: data as RsvpRecord };
 }
