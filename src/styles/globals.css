@@ -164,8 +164,8 @@
 }
 @utility glass-cream {
   background: linear-gradient(160deg, rgba(255, 251, 245, 0.82), color-mix(in srgb,var(--ea-background-300,#faeee4) 66%,transparent));
-  backdrop-filter: blur(10px);
-  -webkit-backdrop-filter: blur(10px);
+  /* Tailwind's blur emits both the standard and -webkit- forms; written by hand, the build kept only -webkit- (no blur on Chrome/Android). */
+  @apply backdrop-blur-[10px];
 }
 
 /* ── Languages ─────────────────────────────────────────────────────────────── */
