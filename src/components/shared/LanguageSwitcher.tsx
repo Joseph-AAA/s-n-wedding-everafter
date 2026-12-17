@@ -21,6 +21,10 @@ interface LanguageSwitcherProps {
 export function LanguageSwitcher({ tone = "light", compact = false }: LanguageSwitcherProps) {
   const { locale, enabled, setLocale, t } = useLanguage();
   const [open, setOpen] = useState(false);
+  // The menu normally hangs from the button's right edge. When that would run
+  // off the screen (the dashboard header wraps on phones and moves the button
+  // left), it is shifted sideways so all of it stays visible.
+  const [menuLeft, setMenuLeft] = useState<number | null>(null);
   const rootRef = useRef<HTMLDivElement>(null);
   const buttonRef = useRef<HTMLButtonElement>(null);
   const itemRefs = useRef<(HTMLButtonElement | null)[]>([]);
@@ -79,10 +83,14 @@ export function LanguageSwitcher({ tone = "light", compact = false }: LanguageSw
       <button
         ref={buttonRef}
         type="button"
-        onClick={() => setOpen((o) => !o)}
+        onClick={() => {
+          if (!open) setMenuLeft(onScreenOffset(buttonRef.current));
+          setOpen((o) => !o);
+        }}
         onKeyDown={(e) => {
           if (e.key === "ArrowDown" || e.key === "ArrowUp") {
             e.preventDefault();
+            setMenuLeft(onScreenOffset(buttonRef.current));
             setOpen(true);
           }
         }}
@@ -110,7 +118,8 @@ export function LanguageSwitcher({ tone = "light", compact = false }: LanguageSw
             animate={{ opacity: 1, y: 0, scale: 1 }}
             exit={{ opacity: 0, y: -6, scale: 0.98 }}
             transition={{ duration: 0.18, ease: [0.22, 1, 0.36, 1] }}
-            className="absolute right-0 top-full z-50 bg-[color-mix(in_srgb,var(--ea-background-100,#fffaf4)_97%,transparent)] backdrop-blur-md mt-2 w-[min(15rem,calc(100vw-1.5rem))] origin-top-right overflow-hidden rounded-2xl border border-line/40 p-1.5 shadow-[0_14px_36px_-10px_color-mix(in_srgb,var(--ea-foreground,#785032)_40%,transparent)]"
+            style={menuLeft === null ? undefined : { left: menuLeft }}
+            className={`absolute top-full z-50 ${menuLeft === null ? "right-0 origin-top-right" : "origin-top"} bg-[color-mix(in_srgb,var(--ea-background-100,#fffaf4)_97%,transparent)] backdrop-blur-md mt-2 w-[min(15rem,calc(100vw-1.5rem))] overflow-hidden rounded-2xl border border-line/40 p-1.5 shadow-[0_14px_36px_-10px_color-mix(in_srgb,var(--ea-foreground,#785032)_40%,transparent)]`}
           >
             {enabled.map((code, i) => {
               const lang = languageCatalog[code];
@@ -148,4 +157,18 @@ export function LanguageSwitcher({ tone = "light", compact = false }: LanguageSw
       </AnimatePresence>
     </div>
   );
+}
+
+/**
+ * Where the menu should start, relative to the button, so it fits on screen
+ * with an 8px margin. null = the usual place (lined up with the button's right edge).
+ */
+function onScreenOffset(button: HTMLElement | null): number | null {
+  if (!button) return null;
+  const margin = 8;
+  const menuWidth = Math.min(240, window.innerWidth - 24); // matches w-[min(15rem,calc(100vw-1.5rem))]
+  const rect = button.getBoundingClientRect();
+  const usual = rect.right - menuWidth;
+  const fitted = Math.min(Math.max(usual, margin), window.innerWidth - menuWidth - margin);
+  return fitted === usual ? null : fitted - rect.left;
 }
