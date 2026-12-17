@@ -192,14 +192,24 @@ const EMBOSS_SHADOW = {
   style: { fill: "var(--ea-primary-700,#8a6430)", stroke: "var(--ea-primary-700,#8a6430)" },
 } as const;
 
-/** Small alternating leaves along both flap edges, computed once. */
-const FLAP_LEAVES = Array.from({ length: 14 }, (_, i) => {
-  const t = i / 13;
-  const lx = +(22 + t * 96).toFixed(2);
-  const ly = +(14 + t * 90 - Math.sin(t * Math.PI) * 6).toFixed(2);
-  const up = i % 2 === 0;
-  return { lx, ly, ang: up ? -78 : 12, ox: up ? 2 : 5, oy: up ? -4 : 1, size: 3.4 - t * 1.2 };
-});
+/**
+ * Small leaf pairs along both flap edges, computed once (left edge; the right
+ * edge is its mirror image). Each pair grows from one point on the vine and
+ * opens upward like a "V" (the couple's choice), its two leaves tilted 25°
+ * either side of straight up.
+ */
+const FLAP_LEAVES = Array.from({ length: 7 }, (_, k) => {
+  const t = (2 * k) / 13;
+  // Point on the vine (the quadratic curve M22 14 Q58 44 118 104 drawn below).
+  const bx = (1 - t) ** 2 * 22 + 2 * (1 - t) * t * 58 + t ** 2 * 118;
+  const by = (1 - t) ** 2 * 14 + 2 * (1 - t) * t * 44 + t ** 2 * 104 - 0.6;
+  const size = 3.4 - t * 1.2;
+  return [-115, -65].map((ang) => {
+    const rad = (ang * Math.PI) / 180;
+    // Centre each leaf one half-length from the base, so the pair meets at the vine.
+    return { cx: +(bx + Math.cos(rad) * size).toFixed(2), cy: +(by + Math.sin(rad) * size).toFixed(2), ang, size };
+  });
+}).flat();
 
 /** The flap's fine vines with leaves and the flourish near its tip; `shadow` draws the emboss shadow copy. */
 function FlapVines({ shadow = false }: { shadow?: boolean }) {
@@ -208,10 +218,10 @@ function FlapVines({ shadow = false }: { shadow?: boolean }) {
   return (
     <g {...(shadow ? EMBOSS_SHADOW : {})}>
       <path d="M22 14Q58 44 118 104M278 14Q242 44 182 104" fill="none" strokeWidth=".6" style={line} />
-      {FLAP_LEAVES.map(({ lx, ly, ang, ox, oy, size }, i) => (
+      {FLAP_LEAVES.map(({ cx, cy, ang, size }, i) => (
         <g key={i} strokeWidth=".35" style={leaf}>
-          <ellipse cx={lx + ox} cy={ly + oy} rx={size} ry={size * 0.38} transform={`rotate(${ang} ${lx + ox} ${ly + oy})`} />
-          <ellipse cx={300 - lx - ox} cy={ly + oy} rx={size} ry={size * 0.38} transform={`rotate(${-ang} ${300 - lx - ox} ${ly + oy})`} />
+          <ellipse cx={cx} cy={cy} rx={size} ry={size * 0.38} transform={`rotate(${ang} ${cx} ${cy})`} />
+          <ellipse cx={300 - cx} cy={cy} rx={size} ry={size * 0.38} transform={`rotate(${-ang} ${300 - cx} ${cy})`} />
         </g>
       ))}
       <path d="M138 112c-6-6-14-6-18 0M162 112c6-6 14-6 18 0" fill="none" strokeWidth=".6" style={line} />
