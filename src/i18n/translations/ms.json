@@ -2,6 +2,8 @@
   "common": {
     "studioSubtitle": "Jemputan Perkahwinan",
     "studioTagline": "Cinta anda. Kisah anda. Selamanya.",
+    "studioCredit": "Jemputan ini dihasilkan oleh {studio}",
+    "studioCreditCta": "Cipta jemputan anda",
     "musicOn": "Muzik: Hidup",
     "musicOff": "Muzik: Mati",
     "turnMusicOn": "Hidupkan muzik",

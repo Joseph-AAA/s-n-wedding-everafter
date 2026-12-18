@@ -2,6 +2,8 @@
   "common": {
     "studioSubtitle": "婚礼请柬",
     "studioTagline": "你们的爱，你们的故事，直到永远。",
+    "studioCredit": "本请柬由 {studio} 精心制作",
+    "studioCreditCta": "定制您的请柬",
     "musicOn": "音乐：开",
     "musicOff": "音乐：关",
     "turnMusicOn": "开启音乐",

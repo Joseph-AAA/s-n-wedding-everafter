@@ -1,6 +1,7 @@
 import { Logo } from "@/components/shared/Logo";
 import { Laurel } from "@/components/shared/Ornaments";
 import { Reveal } from "@/components/shared/Reveal";
+import { StudioCredit } from "./StudioCredit";
 
 /** H. Crown & Seal Studio sign-off. */
 export function Footer() {
@@ -21,6 +22,7 @@ export function Footer() {
         <Logo tone="dark" size="lg" showSubtitle={false} showTagline className="pt-8" />
         <Laurel size={70} flip className="mb-1 rotate-[40deg]" />
       </Reveal>
+      <StudioCredit />
     </footer>
   );
 }

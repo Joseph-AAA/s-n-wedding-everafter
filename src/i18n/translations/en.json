@@ -2,6 +2,8 @@
   "common": {
     "studioSubtitle": "Wedding Invitation",
     "studioTagline": "Your love. Your story. Forever.",
+    "studioCredit": "Invitation crafted by {studio}",
+    "studioCreditCta": "Create yours",
     "musicOn": "Music On",
     "musicOff": "Music Off",
     "turnMusicOn": "Turn music on",

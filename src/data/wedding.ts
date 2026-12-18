@@ -339,6 +339,8 @@ export const wedding = {
   studio: {
     name: "Crown & Seal Studio",
     wordmark: ["Crown", "Seal"],
+    /** Studio website, linked from the footer credit ("Invitation crafted by …"). */
+    url: "https://crownandsealstudio.com",
   },
 } as const;
 

@@ -2,6 +2,8 @@
   "common": {
     "studioSubtitle": "မင်္ဂလာဖိတ်စာ",
     "studioTagline": "သင်တို့၏ အချစ်။ သင်တို့၏ ဇာတ်လမ်း။ ထာဝရ။",
+    "studioCredit": "ဤဖိတ်စာကို {studio} မှ ဖန်တီးထားပါသည်",
+    "studioCreditCta": "သင့်ဖိတ်စာ ဖန်တီးရန်",
     "musicOn": "ဂီတ ဖွင့်ထားသည်",
     "musicOff": "ဂီတ ပိတ်ထားသည်",
     "turnMusicOn": "ဂီတ ဖွင့်ရန်",
