@@ -62,6 +62,8 @@ export const wedding = {
     families: false,
     /** "Reception" item in Wedding Details (`event.receptionTime`). Hidden at the couple's request (2026-12-16). */
     reception: false,
+    /** Closing "With love & thanks" with the Karen couple and drum illustrations (drum shown without the flag). Live 2026-12-21; awaiting the couple's feedback. */
+    blessing: true,
   },
 
   couple: {

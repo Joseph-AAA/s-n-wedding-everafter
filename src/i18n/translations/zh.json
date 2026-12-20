@@ -81,6 +81,12 @@
     "receptionLabel": "婚宴",
     "timeToBeConfirmed": "时间待定"
   },
+  "blessing": {
+    "title": "满怀爱与感恩",
+    "message": "感谢您与我们一同庆祝这特别的日子。",
+    "coupleAlt": "身穿克伦族传统服饰的新人插画",
+    "drumAlt": "克伦族青铜蛙鼓、牛角与克伦族编织包"
+  },
   "dressCode": {
     "title": "婚礼着装要求",
     "message": "我们诚挚希望各位宾客身着以下美丽的色彩，与我们一同庆祝。",

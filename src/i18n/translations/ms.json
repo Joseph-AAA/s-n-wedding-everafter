@@ -85,6 +85,12 @@
     "receptionLabel": "Majlis Resepsi",
     "timeToBeConfirmed": "Masa akan dimaklumkan"
   },
+  "blessing": {
+    "title": "Dengan kasih & terima kasih",
+    "message": "Terima kasih kerana meraikan hari ini bersama kami.",
+    "coupleAlt": "Ilustrasi pasangan dalam pakaian tradisional Karen",
+    "drumAlt": "Gendang katak gangsa Karen dengan tanduk kerbau dan beg tenunan Karen"
+  },
   "dressCode": {
     "title": "Kod Pakaian Majlis",
     "message": "Kami amat menghargai jika para tetamu dapat meraikan bersama kami dalam warna-warna indah ini.",

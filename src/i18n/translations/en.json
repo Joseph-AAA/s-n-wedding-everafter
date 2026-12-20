@@ -85,6 +85,12 @@
     "receptionLabel": "Wedding Reception",
     "timeToBeConfirmed": "Time to be confirmed"
   },
+  "blessing": {
+    "title": "With love & thanks",
+    "message": "Thank you for celebrating this day with us.",
+    "coupleAlt": "Illustration of the couple in traditional Karen dress",
+    "drumAlt": "Karen bronze frog drum with buffalo horns and a woven Karen bag"
+  },
   "dressCode": {
     "title": "Wedding Dress Code",
     "message": "We would love our guests to celebrate with us in these beautiful colours.",

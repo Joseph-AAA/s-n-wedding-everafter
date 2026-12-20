@@ -11,6 +11,7 @@ import { StoryPreview } from "./StoryPreview";
 import { GalleryPreview } from "./GalleryPreview";
 import { RsvpVenue } from "./RsvpVenue";
 import { Footer } from "./Footer";
+import { Blessing } from "./Blessing";
 import { wedding } from "@/data/wedding";
 
 /** The full invitation experience revealed after the envelope opens. */
@@ -37,6 +38,7 @@ export function InvitationPage() {
         <StoryPreview />
         <GalleryPreview />
         <RsvpVenue />
+        {wedding.show.blessing && <Blessing />}
       </main>
       <Footer />
     </motion.div>
