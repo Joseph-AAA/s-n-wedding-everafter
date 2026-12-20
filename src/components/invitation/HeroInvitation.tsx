@@ -17,6 +17,17 @@ export function HeroInvitation() {
   const reduce = useReducedMotion();
   const { t, tList, locale } = useT();
   const date = formatDate(wedding.event.date, locale);
+  const latin = locale === "en" || locale === "ms";
+  /** Burmese: break lines only between words (the browser has no Burmese word list). */
+  const keepWords = (text: string) =>
+    locale === "my"
+      ? text.split(" ").flatMap((word, i) => [
+          i > 0 ? " " : null, // the space stays outside, so the line can break there
+          <span key={i} className="whitespace-nowrap">
+            {word}
+          </span>,
+        ])
+      : text;
 
   const item = (i: number) => ({
     initial: { opacity: 0, y: reduce ? 0 : 14, filter: reduce ? "none" : "blur(5px)" },
@@ -73,6 +84,16 @@ export function HeroInvitation() {
           <CornerFlourish size={56} className="absolute left-2 top-2" />
           <CornerFlourish size={56} className="absolute right-2 top-2 rotate-90" />
 
+          {/* Bible verse chosen by the couple (from her printed card); hidden if the text is empty. */}
+          {t("invitation.verse") && (
+            <motion.figure {...item(0)} className="mx-auto mb-4 max-w-[30rem]">
+              {/* Only Latin text is set in italics (Burmese and Chinese have none; the browser would fake a slant). */}
+              <blockquote className={`font-display text-[15px] leading-snug text-cocoa sm:text-[17px] ${latin ? "italic" : "leading-relaxed"}`}>
+                “{keepWords(t("invitation.verse"))}”
+              </blockquote>
+              <figcaption className={`mt-1 font-display text-[13px] text-gold-deep sm:text-[14px] ${latin ? "italic" : ""}`}>{t("invitation.verseRef")}</figcaption>
+            </motion.figure>
+          )}
           {t("invitation.cordiallyInvited") && (
             <motion.p {...item(0)} className="font-display text-[11px] uppercase tracking-invite text-cocoa sm:text-[13px]">
               {t("invitation.cordiallyInvited")}

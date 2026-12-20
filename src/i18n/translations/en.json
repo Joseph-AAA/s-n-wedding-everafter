@@ -53,6 +53,8 @@
   },
   "invitation": {
     "sectionLabel": "Wedding invitation",
+    "verse": "We love because he first loved us.",
+    "verseRef": "1 John 4:19",
     "cordiallyInvited": "You are cordially invited to",
     "weddingOf": "The Wedding Of",
     "message": [

@@ -53,6 +53,8 @@
   },
   "invitation": {
     "sectionLabel": "婚礼请柬",
+    "verse": "我们爱，因为神先爱我们。",
+    "verseRef": "约翰一书 4:19",
     "cordiallyInvited": "诚挚邀请您出席",
     "weddingOf": "我们的婚礼",
     "message": ["携同双方家人，", "我们满怀喜悦，诚邀您一同庆祝我们的婚礼，", "见证我们携手开启人生的新旅程。"],

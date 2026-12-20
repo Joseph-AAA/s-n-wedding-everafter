@@ -67,8 +67,11 @@ export const wedding = {
   couple: {
     groom: { title: "Mr.", name: "Saw Nyi Nyi Htoo" },
     bride: { title: "Ms.", name: "Naw Kelister" },
-    /** Wax-seal monogram. */
-    monogram: { first: "S", second: "N" },
+    /**
+     * Wax-seal monogram. `divider` is what sits between the letters:
+     * "cross" (as on the bride's printed card: N ✝ K) or "ampersand" (S & N).
+     */
+    monogram: { first: "N", second: "K", divider: "cross" } as { first: string; second: string; divider: "cross" | "ampersand" },
   },
 
   event: {

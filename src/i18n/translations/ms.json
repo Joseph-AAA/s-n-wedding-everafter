@@ -53,6 +53,8 @@
   },
   "invitation": {
     "sectionLabel": "Jemputan perkahwinan",
+    "verse": "Kita mengasihi kerana Allah lebih dahulu mengasihi kita.",
+    "verseRef": "1 Yohanes 4:19",
     "cordiallyInvited": "Dengan hormatnya anda dijemput ke",
     "weddingOf": "Majlis Perkahwinan",
     "message": [
