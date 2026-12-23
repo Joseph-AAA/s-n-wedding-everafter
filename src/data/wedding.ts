@@ -271,8 +271,11 @@ export const wedding = {
   ] as WeddingPhoto[],
 
   music: {
-    /** PLACEHOLDER — local audio file under /public. Replace with the couple's chosen song. */
-    src: "/audio/placeholder-wedding-theme.wav",
+    /**
+     * "Aisle of Light": an original violin-and-orchestra processional composed for the
+     * studio (no samples, no copyright). Replace with the couple's chosen song if they have one.
+     */
+    src: "/audio/aisle-of-light.mp3",
     volume: 0.45,
     /**
      * Music is ON by default. Browsers block sound until the guest's first

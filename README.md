@@ -31,8 +31,9 @@ development only.
 | All copy | `copy` |
 | RSVP: deadline, contact numbers, max attendees, page text | `rsvp` (empty deadline/contacts stay hidden or show "shared soon") |
 
-The bundled `public/audio/placeholder-wedding-theme.wav` is a synthesized
-placeholder (`npm run generate:music`); replace it with the couple's song.
+The music is `public/audio/aisle-of-light.mp3`, an original violin processional
+composed for the studio (no samples, no copyright); its source script is
+`scripts/compose-violin-processional.py` in the Essential_Invitation project.
 
 ## Structure
 
