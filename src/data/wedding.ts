@@ -240,16 +240,16 @@ export const wedding = {
    */
   dressCode: {
     image: {
-      src: "/images/dress-code/dress-code-palette.jpg",
-      width: 993,
-      height: 613,
+      src: "/images/dress-code/dress-code-garden-palette.jpg",
+      width: 864,
+      height: 1144,
     },
     /** Names and the image's description are translated (dressCode.colours.<id>, dressCode.imageAlt). */
     colours: [
-      { id: "warmSand", swatch: "#d8c4ac" },
-      { id: "slateBlue", swatch: "#7e8f9b" },
-      { id: "terracotta", swatch: "#c77a5e" },
-      { id: "deepOlive", swatch: "#55694d" },
+      { id: "warmSand", swatch: "#dfcbb0" },
+      { id: "dustyBlue", swatch: "#9fb0c0" },
+      { id: "babyPink", swatch: "#f4d1d0" },
+      { id: "deepOlive", swatch: "#7a8158" },
     ],
   },
 

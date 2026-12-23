@@ -90,14 +90,14 @@
   "dressCode": {
     "title": "婚礼着装要求",
     "message": "我们诚挚希望各位宾客身着以下美丽的色彩，与我们一同庆祝。",
-    "imageAlt": "婚礼着装色彩：暖沙色、石板蓝、赤陶色和深橄榄绿，每种颜色都配有该色系的礼服和西装示例。",
+    "imageAlt": "婚礼着装卡：暖沙色、雾霾蓝、浅粉色和深橄榄绿。着装：正式 / 优雅花园风，柔和的大地色调。",
     "viewLarger": "查看大图",
     "viewLargerLabel": "放大查看着装色彩",
     "coloursLabel": "着装色彩",
     "colours": {
       "warmSand": "暖沙色",
-      "slateBlue": "石板蓝",
-      "terracotta": "赤陶色",
+      "dustyBlue": "雾霾蓝",
+      "babyPink": "浅粉色",
       "deepOlive": "深橄榄绿"
     }
   },

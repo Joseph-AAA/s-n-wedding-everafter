@@ -94,14 +94,14 @@
   "dressCode": {
     "title": "Kod Pakaian Majlis",
     "message": "Kami amat menghargai jika para tetamu dapat meraikan bersama kami dalam warna-warna indah ini.",
-    "imageAlt": "Palet warna kod pakaian majlis: Pasir Hangat, Biru Batu, Terakota dan Zaitun Gelap, setiap satu ditunjukkan dengan contoh gaun dan sut dalam warna tersebut.",
+    "imageAlt": "Kad kod pakaian majlis: palet warna Pasir Hangat, Biru Lembut, Merah Jambu Lembut dan Zaitun Gelap. Pakaian: Formal / Elegan Taman, dalam rona lembut dan semula jadi.",
     "viewLarger": "Lihat lebih besar",
     "viewLargerLabel": "Lihat warna kod pakaian dengan lebih besar",
     "coloursLabel": "Warna kod pakaian",
     "colours": {
       "warmSand": "Pasir Hangat",
-      "slateBlue": "Biru Batu",
-      "terracotta": "Terakota",
+      "dustyBlue": "Biru Lembut",
+      "babyPink": "Merah Jambu Lembut",
       "deepOlive": "Zaitun Gelap"
     }
   },

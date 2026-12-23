@@ -28,7 +28,8 @@ export function DressCode() {
         <p className="mx-auto mt-4 max-w-xl text-center font-display text-[19px] leading-relaxed text-cocoa">{t("dressCode.message")}</p>
       </Reveal>
 
-      <Reveal delay={0.1} className="mx-auto mt-7 max-w-4xl">
+      {/* A tall (portrait) card stays card-sized on wide screens; a wide picture uses the full width. */}
+      <Reveal delay={0.1} className={`mx-auto mt-7 ${image.height > image.width ? "max-w-md" : "max-w-4xl"}`}>
         <button
           type="button"
           onClick={() => setOpen(true)}
@@ -41,7 +42,7 @@ export function DressCode() {
             alt={t("dressCode.imageAlt")}
             width={image.width}
             height={image.height}
-            sizes="(max-width: 896px) 100vw, 896px"
+            sizes={image.height > image.width ? "(max-width: 448px) 100vw, 448px" : "(max-width: 896px) 100vw, 896px"}
             className="h-auto w-full rounded-xl"
           />
           <span className="absolute bottom-3 right-3 inline-flex items-center gap-1.5 rounded-full border border-line/50 bg-white/85 px-3 py-1 font-display text-[14px] font-semibold text-cocoa shadow-[0_3px_10px_color-mix(in_srgb,var(--ea-foreground,#785032)_18%,transparent)] transition group-hover:bg-white sm:bottom-5 sm:right-5">

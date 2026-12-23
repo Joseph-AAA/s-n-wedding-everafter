@@ -94,14 +94,14 @@
   "dressCode": {
     "title": "Wedding Dress Code",
     "message": "We would love our guests to celebrate with us in these beautiful colours.",
-    "imageAlt": "Wedding dress code colour palette: Warm Sand, Slate Blue, Terracotta and Deep Olive, each shown with example dresses and suits in that colour.",
+    "imageAlt": "Wedding dress code card: our colour palette of Warm Sand, Dusty Blue, Baby Pink and Deep Olive. Attire: Formal / Garden Elegant, in soft, earthy tones.",
     "viewLarger": "View larger",
     "viewLargerLabel": "View the dress code colours larger",
     "coloursLabel": "Dress code colours",
     "colours": {
       "warmSand": "Warm Sand",
-      "slateBlue": "Slate Blue",
-      "terracotta": "Terracotta",
+      "dustyBlue": "Dusty Blue",
+      "babyPink": "Baby Pink",
       "deepOlive": "Deep Olive"
     }
   },
