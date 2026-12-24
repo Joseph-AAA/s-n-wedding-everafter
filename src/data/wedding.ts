@@ -181,12 +181,12 @@ export const wedding = {
         id: "met",
         /** PLACEHOLDER — e.g. "March 2020". */
         date: "" as Localizable,
-        /** The couple's own words (2026-12-17); zh/ms translated by Claude, not yet reviewed by a native speaker. */
+        /** The couple's own words (en and my, 2026-12-24); zh/ms translated by Claude, not yet reviewed by a native speaker. */
         text: {
-          en: ["By a sweet twist of fate, our story began unexpectedly on Facebook, where simple messages sparked a special connection and a beautiful friendship."],
-          my: ["ကံကြမ္မာရဲ့ မထင်မှတ်ထားတဲ့ ဆုံစည်းမှုလေးအဖြစ် Facebook ကနေ စတင်ခင်မင်ရင်းနှီးခဲ့ကြရင်း နေ့စဉ်စကားလုံးလေးတွေနဲ့ အတူ ပိုမိုရင်းနှီးမှုလေးတွေ စတင်ခဲ့ကြပါတယ်။"],
-          zh: ["命运巧妙的安排，让我们的故事意外地从 Facebook 开始。简单的问候与聊天，悄悄牵起了一份特别的缘分和一段美好的友谊。"],
-          ms: ["Dengan aturan takdir yang manis, kisah kami bermula tanpa disangka di Facebook, apabila mesej-mesej ringkas mencetuskan hubungan yang istimewa dan sebuah persahabatan yang indah."],
+          en: ["In His perfect timing, God brought our paths together on Facebook, where simple messages blossomed into a special connection and a beautiful friendship."],
+          my: ["ဘုရားသခင်၏ အချိန်တော်နှင့် ပြည့်စုံလှသော အစီအစဉ်အတိုင်း Facebook ပေါ်တွင် ကျွန်ုပ်တို့နှစ်ဦးကို ဆုံဆည်းစေခဲ့ပြီး၊ ရိုးရှင်းလှသော စာတိုလေးများမှတစ်ဆင့် နှလုံးသားချင်း နီးစပ်လာကာ ချစ်ခြင်းမေတ္တာနှင့် လှပသော သံယောဇဉ်လေးတစ်ခုကို တဖြည်းဖြည်း ပုံဖော်လာခဲ့ကြပါသည်။"],
+          zh: ["在神完美的时间里，祂让我们在 Facebook 上相遇。简单的讯息渐渐绽放，成为一份特别的缘分和一段美好的友谊。"],
+          ms: ["Pada masa-Nya yang sempurna, Tuhan mempertemukan kami di Facebook, apabila mesej-mesej ringkas berkembang menjadi hubungan yang istimewa dan sebuah persahabatan yang indah."],
         } as Localizable<string[]>,
         photo: { src: null, alt: "How we met", placeholder: "couple" } satisfies WeddingPhoto as WeddingPhoto,
       },
