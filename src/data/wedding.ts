@@ -220,12 +220,12 @@ export const wedding = {
         id: "next",
         /** Empty → the confirmed wedding date is shown. */
         date: "" as Localizable,
-        /** The couple's own words (2026-12-17); zh/ms translated by Claude, not yet reviewed by a native speaker. */
+        /** The couple's own words (en and my, 2026-12-24); zh/ms translated by Claude, not yet reviewed by a native speaker. */
         text: {
-          en: ["Now, surrounded by our dearest family and friends, we are ready to open this beautiful new chapter of our lives side by side."],
-          my: ["အခုအချိန်မှာတော့ ချစ်ခင်ရတဲ့ မိဘဆွေမျိုး မိတ်သင်္ဂဟများရဲ့ ရှေ့မှောက်မှာ လှပတဲ့ ဘဝစာမျက်နှာသစ်တစ်ခုကို အတူဖွင့်လှစ်ဖို့ အသင့်ဖြစ်နေပါပြီ။"],
-          zh: ["如今，在最亲爱的家人和朋友的陪伴下，我们准备好携手翻开人生中美好的新篇章。"],
-          ms: ["Kini, dikelilingi keluarga dan sahabat handai yang tersayang, kami bersedia untuk bersama-sama membuka lembaran baharu yang indah dalam hidup kami."],
+          en: ["We do so knowing that our love is a precious gift from above, woven together not by chance, but by His grace. Together, we look forward to opening this beautiful new chapter of our lives, hand in hand, with faith, hope, and everlasting love."],
+          my: ["ဘုရားသခင်၏ ကျေးဇူးတော်ဖြင့် ဆုံဆည်းခဲ့ကြပြီး၊ ယနေ့တွင် မိသားစုနှင့် ချစ်ခင်ရသူများ၏ မေတ္တာဝန်းရံမှုအောက်မှာ ဘဝခရီးလမ်းသစ်တစ်ခုကို လက်တွဲလျှောက်လှမ်းရန် အသင့်ဖြစ်နေပါပြီ။"],
+          zh: ["我们深知，我们的爱是从天而来的珍贵礼物，不是偶然相遇，而是因祂的恩典而交织在一起。我们期待携手，怀着信心、盼望和永恒的爱，一同翻开人生中美好的新篇章。"],
+          ms: ["Kami melangkah dengan keyakinan bahawa cinta kami ialah anugerah berharga dari atas, dijalin bukan secara kebetulan, tetapi oleh kasih kurnia-Nya. Bersama-sama, kami menantikan saat membuka lembaran baharu yang indah dalam hidup kami, berpimpin tangan, dengan iman, harapan dan cinta yang kekal abadi."],
         } as Localizable<string[]>,
         photo: { src: null, alt: "Our next chapter", placeholder: "couple" } satisfies WeddingPhoto as WeddingPhoto,
       },
