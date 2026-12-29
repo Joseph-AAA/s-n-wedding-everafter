@@ -2,7 +2,7 @@
 
 import { createContext, useCallback, useLayoutEffect, useMemo, useSyncExternalStore, type ReactNode } from "react";
 import { usePathname } from "next/navigation";
-import { DASHBOARD_PATH, dashboardKey, detectLocale, isLocale, languageCatalog, matchTable, preferenceKey, type LocaleCode, type SiteLanguageConfig } from "./config";
+import { DASHBOARD_PATH, dashboardKey, detectLocale, isLocale, languageCatalog, matchTable, preferenceKey, sharedKey, type LocaleCode, type SiteLanguageConfig } from "./config";
 import { translate, translateList, type TKey, type TListKey, type TValues } from "./translate";
 
 export interface LanguageContextValue {
@@ -21,10 +21,10 @@ export const LanguageContext = createContext<LanguageContextValue | null>(null);
 export const PENDING_ATTR = "data-ea-i18n-pending";
 const CHANGE_EVENT = "everafter:language";
 
-/** The saved choice under `key`: the website's, or the dashboard's own (until one is made there, the website's). */
+/** The saved choice under `key`: the website's, or the dashboard's own (until one is made there, the old shared one). */
 function readSaved(siteId: string, key: string): string | null {
   try {
-    return window.localStorage.getItem(key) ?? window.localStorage.getItem(preferenceKey(siteId));
+    return window.localStorage.getItem(key) ?? (key === dashboardKey(siteId) ? window.localStorage.getItem(sharedKey(siteId)) : null);
   } catch {
     return null; // storage unavailable (private mode)
   }

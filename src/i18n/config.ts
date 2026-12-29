@@ -66,13 +66,19 @@ export const siteLanguages: SiteLanguageConfig = {
 /** English is the source language: every key exists in en.json. */
 export const SOURCE_LOCALE: LocaleCode = "en";
 
-export const preferenceKey = (siteId: string) => `everafter:language:${siteId}`;
+export const preferenceKey = (siteId: string) => `everafter:language:${siteId}:site`;
+
+/**
+ * Until 2026-12-29 the website and the dashboard shared this key, so a language chosen in the dashboard
+ * also changed the invitation. The website no longer reads it; the dashboard still does, as its starting point.
+ */
+export const sharedKey = (siteId: string) => `everafter:language:${siteId}`;
 
 /**
  * The dashboard remembers its own language, so a couple who reads the dashboard in English
  * still sees their invitation the way guests do.
  */
-export const dashboardKey = (siteId: string) => `${preferenceKey(siteId)}:dashboard`;
+export const dashboardKey = (siteId: string) => `${sharedKey(siteId)}:dashboard`;
 export const DASHBOARD_PATH = "/dashboard";
 
 /**
