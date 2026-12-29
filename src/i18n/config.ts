@@ -69,6 +69,13 @@ export const SOURCE_LOCALE: LocaleCode = "en";
 export const preferenceKey = (siteId: string) => `everafter:language:${siteId}`;
 
 /**
+ * The dashboard remembers its own language, so a couple who reads the dashboard in English
+ * still sees their invitation the way guests do.
+ */
+export const dashboardKey = (siteId: string) => `${preferenceKey(siteId)}:dashboard`;
+export const DASHBOARD_PATH = "/dashboard";
+
+/**
  * Picks the language to show. Order: the guest's saved choice (if still
  * enabled) → the first browser language that matches an enabled one (unless
  * the couple turned that off) → the wedding's default.

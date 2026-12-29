@@ -10,8 +10,8 @@ export const metadata: Metadata = {
 };
 
 /**
- * The couple's private dashboard. Its text follows the same language choice as
- * the website (globe button), so it is in the couple's language on their device.
+ * The couple's private dashboard. Its language (globe button) is remembered separately
+ * from the website's, so choosing one here never changes the invitation.
  */
 export default function DashboardRootLayout({ children }: { children: React.ReactNode }) {
   return (

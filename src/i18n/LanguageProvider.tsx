@@ -1,7 +1,8 @@
 "use client";
 
 import { createContext, useCallback, useLayoutEffect, useMemo, useSyncExternalStore, type ReactNode } from "react";
-import { detectLocale, isLocale, languageCatalog, matchTable, preferenceKey, type LocaleCode, type SiteLanguageConfig } from "./config";
+import { usePathname } from "next/navigation";
+import { DASHBOARD_PATH, dashboardKey, detectLocale, isLocale, languageCatalog, matchTable, preferenceKey, type LocaleCode, type SiteLanguageConfig } from "./config";
 import { translate, translateList, type TKey, type TListKey, type TValues } from "./translate";
 
 export interface LanguageContextValue {
@@ -20,9 +21,10 @@ export const LanguageContext = createContext<LanguageContextValue | null>(null);
 export const PENDING_ATTR = "data-ea-i18n-pending";
 const CHANGE_EVENT = "everafter:language";
 
-function readSaved(siteId: string): string | null {
+/** The saved choice under `key`: the website's, or the dashboard's own (until one is made there, the website's). */
+function readSaved(siteId: string, key: string): string | null {
   try {
-    return window.localStorage.getItem(preferenceKey(siteId));
+    return window.localStorage.getItem(key) ?? window.localStorage.getItem(preferenceKey(siteId));
   } catch {
     return null; // storage unavailable (private mode)
   }
@@ -30,13 +32,13 @@ function readSaved(siteId: string): string | null {
 
 /** The language to show on this device, recomputed only when something changes. */
 const cache = new Map<string, LocaleCode>();
-function currentLocale(config: SiteLanguageConfig): LocaleCode {
-  const hit = cache.get(config.siteId);
+function currentLocale(config: SiteLanguageConfig, key: string): LocaleCode {
+  const hit = cache.get(key);
   if (hit && isLocale(hit, config.enabled)) return hit;
   const nav = navigator.languages?.length ? navigator.languages : [navigator.language];
-  const picked = detectLocale(config.enabled, config.defaultLocale, matchTable, readSaved(config.siteId), nav, config.followBrowser !== false);
+  const picked = detectLocale(config.enabled, config.defaultLocale, matchTable, readSaved(config.siteId, key), nav, config.followBrowser !== false);
   const locale = isLocale(picked, config.enabled) ? picked : config.defaultLocale;
-  cache.set(config.siteId, locale);
+  cache.set(key, locale);
   return locale;
 }
 
@@ -51,18 +53,19 @@ function currentLocale(config: SiteLanguageConfig): LocaleCode {
  */
 export function LanguageProvider({ config, children }: { config: SiteLanguageConfig; children: ReactNode }) {
   const { siteId } = config;
+  const key = usePathname()?.startsWith(DASHBOARD_PATH) ? dashboardKey(siteId) : preferenceKey(siteId);
 
   const subscribe = useCallback(
     (notify: () => void) => {
       const onStorage = (e: StorageEvent) => {
-        if (e.key !== preferenceKey(siteId)) return;
-        cache.delete(siteId);
+        if (e.key !== key) return;
+        cache.delete(key);
         notify();
       };
-      const onLocal = (e: Event) => (e as CustomEvent).detail === siteId && notify();
+      const onLocal = (e: Event) => (e as CustomEvent).detail === key && notify();
       // A guest who changes browser language mid-visit (and never chose one here) follows it.
       const onLanguageChange = () => {
-        cache.delete(siteId);
+        cache.delete(key);
         notify();
       };
       window.addEventListener("storage", onStorage);
@@ -74,12 +77,12 @@ export function LanguageProvider({ config, children }: { config: SiteLanguageCon
         window.removeEventListener("languagechange", onLanguageChange);
       };
     },
-    [siteId],
+    [key],
   );
 
   const locale = useSyncExternalStore(
     subscribe,
-    () => currentLocale(config),
+    () => currentLocale(config, key),
     () => config.defaultLocale,
   );
 
@@ -87,14 +90,14 @@ export function LanguageProvider({ config, children }: { config: SiteLanguageCon
     (next: LocaleCode) => {
       if (!isLocale(next, config.enabled)) return;
       try {
-        window.localStorage.setItem(preferenceKey(siteId), next);
+        window.localStorage.setItem(key, next);
       } catch {
         /* the choice lasts for this page only */
       }
-      cache.set(siteId, next);
-      window.dispatchEvent(new CustomEvent(CHANGE_EVENT, { detail: siteId }));
+      cache.set(key, next);
+      window.dispatchEvent(new CustomEvent(CHANGE_EVENT, { detail: key }));
     },
-    [config.enabled, siteId],
+    [config.enabled, key],
   );
 
   // Keep <html lang> in step (screen readers, fonts, hyphenation) and reveal the
