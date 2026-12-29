@@ -27,8 +27,11 @@ interface SiteHeaderProps {
 }
 
 /**
- * Fixed top bar shared by the landing page and the invitation: transparent
+ * Top bar shared by the landing page and the invitation: transparent
  * with white text over the dusk sky, cream glass with cocoa text once scrolled.
+ *
+ * It sticks to the top (a zero-height sticky box) instead of being `fixed`: iPhones can slide fixed
+ * bars down while scrolling. Place it first in the page, outside anything with overflow hidden.
  */
 export function SiteHeader({ onLogoClick, logoLabel, children }: SiteHeaderProps) {
   const { t } = useT();
@@ -39,8 +42,9 @@ export function SiteHeader({ onLogoClick, logoLabel, children }: SiteHeaderProps
   const tone = light ? "light" : "dark";
 
   return (
+    <div className="sticky top-0 z-40 h-0">
     <header
-      className={`fixed inset-x-0 top-0 z-40 transition-all duration-500 ${
+      className={`absolute inset-x-0 top-0 transition-all duration-500 ${
         scrolled ? "glass-cream shadow-[0_4px_24px_color-mix(in_srgb,var(--ea-foreground,#785032)_12%,transparent)]" : "bg-gradient-to-b from-[var(--ea-foreground,#5f4c68)]/45 to-transparent"
       }`}
     >
@@ -67,5 +71,6 @@ export function SiteHeader({ onLogoClick, logoLabel, children }: SiteHeaderProps
         </div>
       </div>
     </header>
+    </div>
   );
 }

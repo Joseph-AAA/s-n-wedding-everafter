@@ -149,10 +149,13 @@ export function LandingPage({ onOpened }: LandingPageProps) {
   return (
     <motion.main
       ref={scope}
-      className="relative isolate min-h-[100svh] overflow-hidden"
+      className="relative isolate min-h-[100svh] overflow-clip"
       exit={{ opacity: 0 }}
       transition={{ duration: 0.35 }}
     >
+      {/* Navbar — same bar as the invitation page */}
+      <SiteHeader onLogoClick={() => window.scrollTo({ top: 0, behavior: "smooth" })} />
+
       <SceneBackdrop horizon={62} />
 
       {/* warm bloom used at the end of the opening */}
@@ -163,10 +166,6 @@ export function LandingPage({ onOpened }: LandingPageProps) {
       />
 
       <div className="relative z-10 mx-auto flex min-h-[100svh] max-w-6xl flex-col px-5 pb-8 pt-5 sm:px-8">
-        {/* Header */}
-        {/* Navbar — same fixed bar as the invitation page */}
-        <SiteHeader onLogoClick={() => window.scrollTo({ top: 0, behavior: "smooth" })} />
-
         {/* Title block */}
         <section data-title className="mt-[84px] flex flex-col items-center text-center text-white sm:mt-[88px]" aria-label={tr("invitation.sectionLabel")}>
           {tr("invitation.cordiallyInvited") && (
