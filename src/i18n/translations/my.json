@@ -14,7 +14,7 @@
     "backToInvitation": "ဖိတ်စာသို့ ပြန်သွားရန်",
     "close": "ပိတ်ရန်",
     "required": "(မဖြစ်မနေ ဖြည့်ရန်)",
-    "optional": "(ဆန္ဒရှိလျှင်)",
+    "optional": "",
     "opensInNewTab": "(တက်ဘ်အသစ်တွင် ဖွင့်ပါမည်)",
     "photoComingSoon": "ဓာတ်ပုံ မကြာမီ တင်ပေးပါမည်",
     "photoComingSoonLabel": "{label} — ဓာတ်ပုံ မကြာမီ တင်ပေးပါမည်",
