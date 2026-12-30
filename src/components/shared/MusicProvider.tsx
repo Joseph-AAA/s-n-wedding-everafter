@@ -74,6 +74,8 @@ export function MusicProvider({ children }: { children: React.ReactNode }) {
     const audio = getAudio();
     try {
       await audio.play();
+      // Switched back on during the fade-out: it never stopped, so no "play" event comes.
+      setIsPlaying(true);
       fadeTo(audio, wedding.music.volume);
       return true;
     } catch {

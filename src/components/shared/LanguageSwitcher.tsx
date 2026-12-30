@@ -139,11 +139,11 @@ export function LanguageSwitcher({ tone = "light", compact = false }: LanguageSw
                   }`}
                 >
                   <span className="min-w-0 flex-1">
-                    <span lang={lang.htmlLang} className={`block font-display text-[17px] leading-snug ${selected ? "font-semibold" : ""}`}>
+                    <span lang={lang.htmlLang} className={`block font-display text-[17px] leading-[1.7] [font-size-adjust:0.42] ${selected ? "font-semibold" : ""}`}>
                       {lang.nativeName}
                     </span>
                     {lang.englishName !== lang.nativeName && (
-                      <span lang="en" className="block font-display text-[13px] leading-tight text-cocoa-soft">
+                      <span lang="en" className="block font-display text-[13px] leading-[1.7] [font-size-adjust:0.42] text-cocoa-soft">
                         {lang.englishName}
                       </span>
                     )}

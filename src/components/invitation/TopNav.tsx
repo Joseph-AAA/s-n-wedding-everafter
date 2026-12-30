@@ -1,11 +1,15 @@
 "use client";
 
-import { useCallback, useEffect, useRef, useState } from "react";
+import { useCallback, useEffect, useLayoutEffect, useRef, useState } from "react";
 import { motion } from "framer-motion";
 import { useRouter } from "next/navigation";
-import { navigateToInvitation, peekIncomingSection, sections, scrollToSection, type SectionId } from "@/lib/sections";
+import { FADE_OUT, LOOK, navigateToInvitation, parkSection, peekIncomingSection, sections, scrollToSection, type SectionId } from "@/lib/sections";
 import { SiteHeader } from "@/components/shared/SiteHeader";
 import { useT } from "@/i18n/useLanguage";
+
+/** On <html> while the invitation opens from another page (see globals.css). */
+const LEAVING_ATTR = "data-ea-leaving";
+const moveAgain = () => document.documentElement.removeAttribute(LEAVING_ATTR);
 
 /**
  * Tracks which section is in view. A clicked item is highlighted immediately
@@ -17,11 +21,21 @@ function useActiveSection(): [SectionId, (id: SectionId) => void] {
   const [arriving] = useState(() => peekIncomingSection());
   const [active, setActive] = useState<SectionId>(arriving ?? "invitation");
   const lockedRef = useRef(arriving !== null);
+  // Another item was tapped while this page was being prepared: that one counts.
+  useLayoutEffect(() => {
+    const latest = peekIncomingSection();
+    if (latest) setActive(latest);
+  }, []);
   const unlockTimer = useRef<number | null>(null);
+  // Arriving: the glide starts a moment after the page shows, so wait longer before following the scroll.
+  const settleMs = useRef(arriving !== null ? LOOK + 700 : 250);
 
   const scheduleUnlock = useCallback(() => {
     if (unlockTimer.current) window.clearTimeout(unlockTimer.current);
-    unlockTimer.current = window.setTimeout(() => (lockedRef.current = false), 250);
+    unlockTimer.current = window.setTimeout(() => {
+      lockedRef.current = false;
+      settleMs.current = 250;
+    }, settleMs.current);
   }, []);
 
   const select = useCallback(
@@ -29,7 +43,7 @@ function useActiveSection(): [SectionId, (id: SectionId) => void] {
       lockedRef.current = true;
       setActive(id);
       scrollToSection(id);
-      scheduleUnlock(); // released 250ms after the last scroll event
+      scheduleUnlock(); // released shortly after the last scroll event
     },
     [scheduleUnlock],
   );
@@ -75,21 +89,51 @@ export function TopNav({ page }: { page?: SectionId } = {}) {
   const router = useRouter();
   const { t } = useT();
   const [observed, scrollSelect] = useActiveSection();
-  const active = page ?? observed;
+  // On a dedicated page: the item just tapped lights up at once, while the invitation opens.
+  const [tapped, setTapped] = useState<SectionId | null>(null);
+  const active = page ? (tapped ?? page) : observed;
+
+  // A guest may land here first (the card's QR opens /rsvp): fetch the invitation
+  // in the background, so the first tap in the menu opens it without a wait.
+  useEffect(() => {
+    if (page) router.prefetch("/");
+  }, [page, router]);
+
+  const leaving = useRef<number | null>(null);
+  useEffect(
+    () => () => {
+      if (leaving.current) window.clearTimeout(leaving.current);
+      moveAgain();
+    },
+    [],
+  );
+
+  const leaveTo = useCallback(
+    (id: SectionId) => {
+      setTapped(id);
+      // Petals and other decorations stand still meanwhile: on slower phones they delay the next page by seconds.
+      document.documentElement.setAttribute(LEAVING_ATTR, "");
+      window.setTimeout(moveAgain, 6000);
+      // Let the page fade out first; another tap, until the invitation shows, only changes where to go.
+      parkSection(id);
+      leaving.current ??= window.setTimeout(() => navigateToInvitation(router.push, peekIncomingSection() ?? id), FADE_OUT);
+    },
+    [router],
+  );
 
   const select = useCallback(
     (id: SectionId) => {
-      if (id === page) window.scrollTo({ top: 0, behavior: "smooth" });
-      else if (page) navigateToInvitation(router.push, id);
+      if (id === page && !leaving.current) window.scrollTo({ top: 0, behavior: "smooth" });
+      else if (page) leaveTo(id);
       else scrollSelect(id);
     },
-    [page, router, scrollSelect],
+    [page, leaveTo, scrollSelect],
   );
 
   return (
     <>
       <SiteHeader
-        onLogoClick={() => (page ? navigateToInvitation(router.push) : select("invitation"))}
+        onLogoClick={() => (page ? leaveTo("invitation") : select("invitation"))}
         logoLabel={page ? t("common.backToInvitation") : undefined}
       >
         {(light) => (

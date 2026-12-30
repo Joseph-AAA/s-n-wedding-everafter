@@ -132,14 +132,14 @@ export const wedding = {
    */
   familiesPage: {
     groomFamily: {
-      /** PLACEHOLDER — e.g. "Mr. & Mrs. …" exactly as the couple wants it printed. */
-      parents: "" as Localizable,
+      /** Supplied 2026-12-30. Also shown under the groom's name on the invitation card; empty → hidden there. */
+      parents: "Mr. Htoo Tha & Mrs. Khin Nyine" as Localizable,
       /** PLACEHOLDER — one or more paragraphs written or approved by the couple. */
       story: [] as Localizable<string[]>,
     },
     brideFamily: {
-      /** PLACEHOLDER */
-      parents: "" as Localizable,
+      /** Supplied 2026-12-30. Also shown under the bride's name on the invitation card; empty → hidden there. */
+      parents: "Mr. Saw Ba Aung Gyi & Mrs. Naw Khu Htoo" as Localizable,
       /** PLACEHOLDER */
       story: [] as Localizable<string[]>,
     },
@@ -308,11 +308,11 @@ export const wedding = {
     /** Last day to respond, "YYYY-MM-DD". Left empty on purpose (2026-12-16: no deadline wanted) → no deadline card. */
     deadline: "" as string,
     /**
-     * Who guests may call with questions (confirmed 2026-12-16). Phone in
+     * Who guests may call with questions (the number on the printed card, 2026-12-29). Phone in
      * international form so the tap-to-call link works from abroad. `label`
      * (e.g. a name) is optional; empty → only the number is shown.
      */
-    contacts: [{ label: "", phone: "+60 17-312 1310" }] as { label: string; phone: string }[],
+    contacts: [{ label: "", phone: "+60 17-305 4028" }] as { label: string; phone: string }[],
   },
 
   /** Routes for the pages that will be built later. */

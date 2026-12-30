@@ -57,9 +57,10 @@
     "verseRef": "1 Yohanes 4:19",
     "cordiallyInvited": "Dengan hormatnya anda dijemput ke",
     "weddingOf": "Majlis Perkahwinan",
+    "sonOf": "Anak lelaki kepada {parents}",
+    "daughterOf": "Anak perempuan kepada {parents}",
     "message": [
-      "Bersama keluarga kami,",
-      "dengan penuh kegembiraan kami menjemput anda meraikan perkahwinan kami",
+      "Dengan penuh kegembiraan kami menjemput anda meraikan perkahwinan kami",
       "dan permulaan perjalanan baharu kami bersama."
     ],
     "openInvitation": "Buka Jemputan",

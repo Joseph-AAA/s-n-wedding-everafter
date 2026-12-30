@@ -3,6 +3,7 @@
 import { motion, useReducedMotion } from "framer-motion";
 import { brideFullName, groomFullName, wedding } from "@/data/wedding";
 import { useT } from "@/i18n/useLanguage";
+import { localize } from "@/i18n/translate";
 import { formatDate } from "@/i18n/format";
 import { SceneBackdrop } from "@/components/shared/SceneBackdrop";
 import { Lantern } from "@/components/shared/Lantern";
@@ -12,12 +13,19 @@ import { CornerFlourish, HeartDivider, Laurel } from "@/components/shared/Orname
 
 const ease = [0.22, 1, 0.36, 1] as const;
 
+/** Lines may break after "&", never inside a name. */
+const wholeNames = (names = "") => names.split("& ").map((name) => name.replace(/ /g, "\u00a0")).join("& ");
+
 /** A. Wedding introduction — the invitation card rising out of its envelope. */
 export function HeroInvitation() {
   const reduce = useReducedMotion();
   const { t, tList, locale } = useT();
   const date = formatDate(wedding.event.date, locale);
   const latin = locale === "en" || locale === "ms";
+  const message = tList("invitation.message");
+  const groomParents = wholeNames(localize(wedding.familiesPage.groomFamily.parents, locale));
+  const brideParents = wholeNames(localize(wedding.familiesPage.brideFamily.parents, locale));
+  const parentsLine = "mx-auto mt-1.5 block max-w-[26rem] text-balance text-[16px] font-medium not-italic leading-snug sm:text-[18px]";
   /** Burmese: break lines only between words (the browser has no Burmese word list). */
   const keepWords = (text: string) =>
     locale === "my"
@@ -107,8 +115,14 @@ export function HeroInvitation() {
             <Laurel size={92} className="absolute -left-3 top-[55%] hidden -translate-y-1/2 sm:block" />
             <h1 className="font-display font-semibold italic leading-[1.08] text-cocoa-gradient">
               <span className="block text-[30px] sm:text-[44px]">{groomFullName}</span>
+              {groomParents && (
+                <span className={parentsLine}>{t("invitation.sonOf", { parents: groomParents })}</span>
+              )}
               <span className="block font-script text-[30px] font-normal not-italic text-gold-deep sm:text-[38px]">&amp;</span>
               <span className="block text-[30px] sm:text-[44px]">{brideFullName}</span>
+              {brideParents && (
+                <span className={parentsLine}>{t("invitation.daughterOf", { parents: brideParents })}</span>
+              )}
             </h1>
             <Laurel size={92} flip className="absolute -right-3 top-[55%] hidden -translate-y-1/2 sm:block" />
           </motion.div>
@@ -117,11 +131,13 @@ export function HeroInvitation() {
             <HeartDivider width={280} className="mx-auto mt-3" />
           </motion.div>
 
-          <motion.div {...item(4)} className="mt-3 space-y-0.5 font-display text-[16px] leading-snug text-cocoa sm:text-[18px]">
-            {tList("invitation.message").map((line) => (
-              <p key={line}>{line}</p>
-            ))}
-          </motion.div>
+          {message.length > 0 && (
+            <motion.div {...item(4)} className="mt-3 space-y-0.5 text-balance font-display text-[16px] leading-snug text-cocoa sm:text-[18px]">
+              {message.map((line) => (
+                <p key={line}>{keepWords(line)}</p>
+              ))}
+            </motion.div>
+          )}
 
           <motion.div {...item(5)} className="mt-5 flex items-center justify-center gap-4 font-display text-cocoa sm:gap-6">
             <span className="text-lg tracking-[0.2em] sm:text-xl">{date.weekdayShort}</span>

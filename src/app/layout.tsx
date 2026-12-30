@@ -12,6 +12,7 @@ import { themePresets } from "@/theme/presets";
 import { allowThemePreference, showFloatingThemeSwitcher, siteTheme } from "@/theme/site";
 import { FloatingThemeSwitcher } from "@/components/theme/FloatingThemeSwitcher";
 import { languageCatalog } from "@/i18n/config";
+import { ArrivalHead } from "@/components/shared/ArrivalHead";
 import { LanguageHead } from "@/i18n/LanguageHead";
 import { LanguageProvider } from "@/i18n/LanguageProvider";
 import { PagePhotosProvider } from "@/components/shared/PagePhotos";
@@ -100,6 +101,7 @@ export default async function RootLayout({ children }: { children: React.ReactNo
       <head>
         <ThemeHead siteId={siteTheme.siteId} presets={themePresets} published={publishedTheme} allowPreference={allowThemePreference} />
         <LanguageHead config={languages} />
+        <ArrivalHead />
       </head>
       <body>
         <ThemeProvider siteId={siteTheme.siteId} presets={themePresets} published={publishedTheme} allowPreference={allowThemePreference}>

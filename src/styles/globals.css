@@ -168,6 +168,27 @@
   @apply backdrop-blur-[10px];
 }
 
+/* While the next page opens, decorations stand still so the phone can work on it (TopNav). */
+html[data-ea-leaving] * {
+  animation-play-state: paused !important;
+}
+/* The page answers the tap at once: it lifts and fades out, then the invitation comes in. */
+html[data-ea-leaving] main {
+  transition: opacity 0.5s ease-in-out, transform 0.5s ease-in-out; /* FADE_OUT in lib/sections.ts */
+  opacity: 0;
+  transform: translateY(-20px);
+}
+@media (prefers-reduced-motion: reduce) {
+  html[data-ea-leaving] main {
+    transform: none;
+  }
+}
+
+/* A full page load on the way to a section: the envelope isn't shown (ArrivalHead). */
+html[data-ea-arriving] body > * {
+  visibility: hidden;
+}
+
 /* ── Languages ─────────────────────────────────────────────────────────────── */
 /* While the <head> script has chosen a language the server didn't render, keep
    the page hidden for that instant (it removes itself after 1.5 s regardless). */

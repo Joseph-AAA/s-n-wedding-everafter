@@ -14,14 +14,14 @@ import { Footer } from "./Footer";
 import { Blessing } from "./Blessing";
 import { wedding } from "@/data/wedding";
 
-/** The full invitation experience revealed after the envelope opens. */
-export function InvitationPage() {
+/** The full invitation experience revealed after the envelope opens. `quick`: a shorter fade, when coming from another page. */
+export function InvitationPage({ quick = false }: { quick?: boolean }) {
   return (
     <motion.div
       initial={{ opacity: 0 }}
       animate={{ opacity: 1 }}
       exit={{ opacity: 0 }}
-      transition={{ duration: 0.9, ease: "easeOut" }}
+      transition={{ duration: quick ? 0.7 : 0.9, ease: "easeOut" }}
       className="relative min-h-screen overflow-x-clip"
       style={{
         background:

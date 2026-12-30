@@ -1,11 +1,11 @@
 "use client";
 
-import { useCallback, useEffect, useState } from "react";
+import { useCallback, useEffect, useLayoutEffect, useState } from "react";
 import { AnimatePresence } from "framer-motion";
 import { LandingPage } from "./landing/LandingPage";
 import { InvitationPage } from "./invitation/InvitationPage";
 import { FallingPetals } from "./shared/FallingPetals";
-import { clearIncomingSection, peekIncomingSection, scrollToSection, type SectionId } from "@/lib/sections";
+import { clearIncomingSection, glideToSection, LOOK, peekIncomingSection, recoverIncomingSection, scrollToSection, SECTION_EVENT, type SectionId } from "@/lib/sections";
 
 type View = "landing" | "invitation";
 const HASH = "#invitation";
@@ -23,12 +23,35 @@ export function Experience() {
     const s = peekIncomingSection();
     return s && s !== "invitation" ? s : null;
   });
-  // Coming back from another page lands on the section at once; after the
+  // Coming back from another page shows its top, then glides to the section; after the
   // envelope opens, the invitation fades in first and then glides there.
-  const [arrivedFromPage] = useState(() => peekIncomingSection() !== null);
+  const [arrivedFromPage, setArrivedFromPage] = useState(() => peekIncomingSection() !== null);
+
+  // The same, when the browser had to load this page from scratch: the server's envelope
+  // (kept hidden by <ArrivalHead>) is swapped for the invitation before anything is seen.
+  const [reloaded, setReloaded] = useState(false);
+  useLayoutEffect(() => {
+    if (recoverIncomingSection()) {
+      const s = peekIncomingSection();
+      window.history.replaceState(null, "", HASH);
+      setReloaded(true);
+      setArrivedFromPage(true);
+      setPendingSection(s === "invitation" ? null : s);
+      setView("invitation");
+    } else {
+      // Another menu item was tapped while this page was being prepared: go there instead.
+      const latest = peekIncomingSection();
+      if (latest) setPendingSection(latest === "invitation" ? null : latest);
+    }
+    document.documentElement.removeAttribute("data-ea-arriving");
+  }, []);
+
+  // Once the invitation has read it.
+  useEffect(() => {
+    if (view === "invitation") clearIncomingSection();
+  }, [view]);
 
   useEffect(() => {
-    clearIncomingSection();
     const sync = () => setView(window.location.hash === HASH ? "invitation" : "landing");
     sync();
     window.addEventListener("popstate", sync);
@@ -43,34 +66,31 @@ export function Experience() {
   }, []);
 
   // After the invitation mounts, go to the section chosen on the landing
-  // previews or in another page's navbar.
-  useEffect(() => {
+  // previews or in another page's navbar. A layout effect, so that a tap is heard from the
+  // very moment the page shows.
+  useLayoutEffect(() => {
     if (view !== "invitation" || !pendingSection) return;
     if (arrivedFromPage) {
-      // Land at once, and stay on the section while images and fonts above it
-      // finish loading (the page is still fading in), unless the guest scrolls.
+      // Show the top of the invitation for a moment, then glide down to the section.
       const target = pendingSection;
-      const land = () => scrollToSection(target, true);
-      const frame = requestAnimationFrame(land);
-      const ro = new ResizeObserver(land);
-      ro.observe(document.body);
-      const stop = () => {
-        ro.disconnect();
-        window.removeEventListener("wheel", stop);
-        window.removeEventListener("touchstart", stop);
-        window.removeEventListener("keydown", stop);
+      window.scrollTo({ top: 0, behavior: "instant" });
+      let stopGlide = () => {};
+      // Arrived: forget the section (this also runs the clean-up below).
+      const finish = () => setPendingSection(null);
+      const begin = window.setTimeout(() => (stopGlide = glideToSection(target, finish)), LOOK);
+      // The guest scrolls, or picks another section: stop at once. A plain tap doesn't count, as it
+      // may be a menu tap that fell just between the two pages.
+      const takeOver = () => {
+        window.clearTimeout(begin);
+        stopGlide();
+        finish();
       };
-      window.addEventListener("wheel", stop, { passive: true });
-      window.addEventListener("touchstart", stop, { passive: true });
-      window.addEventListener("keydown", stop);
-      const done = window.setTimeout(() => {
-        stop();
-        setPendingSection(null);
-      }, 1200);
+      const events = ["wheel", "touchmove", "keydown", SECTION_EVENT];
+      events.forEach((e) => window.addEventListener(e, takeOver, { passive: true }));
       return () => {
-        cancelAnimationFrame(frame);
-        window.clearTimeout(done);
-        stop();
+        window.clearTimeout(begin);
+        stopGlide();
+        events.forEach((e) => window.removeEventListener(e, takeOver));
       };
     }
     const id = window.setTimeout(() => {
@@ -87,8 +107,8 @@ export function Experience() {
   return (
     <>
       <FallingPetals density={view === "landing" ? 1 : 0.6} />
-      <AnimatePresence mode="wait">
-        {view === "landing" ? <LandingPage key="landing" onOpened={handleOpened} /> : <InvitationPage key="invitation" />}
+      <AnimatePresence key={reloaded ? "reloaded" : "first"} mode="wait">
+        {view === "landing" ? <LandingPage key="landing" onOpened={handleOpened} /> : <InvitationPage key="invitation" quick={arrivedFromPage} />}
       </AnimatePresence>
     </>
   );

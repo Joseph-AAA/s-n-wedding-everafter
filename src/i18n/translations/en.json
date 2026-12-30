@@ -57,9 +57,10 @@
     "verseRef": "1 John 4:19",
     "cordiallyInvited": "You are cordially invited to",
     "weddingOf": "The Wedding Of",
+    "sonOf": "Son of {parents}",
+    "daughterOf": "Daughter of {parents}",
     "message": [
-      "Together with our families,",
-      "we joyfully invite you to celebrate our wedding",
+      "We joyfully invite you to celebrate our wedding",
       "and the beginning of our new journey together."
     ],
     "openInvitation": "Open Invitation",
