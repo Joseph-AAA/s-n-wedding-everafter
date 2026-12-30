@@ -25,7 +25,7 @@ export function HeroInvitation() {
   const message = tList("invitation.message");
   const groomParents = wholeNames(localize(wedding.familiesPage.groomFamily.parents, locale));
   const brideParents = wholeNames(localize(wedding.familiesPage.brideFamily.parents, locale));
-  const parentsLine = "mx-auto mt-1.5 block max-w-[26rem] text-balance text-[16px] font-medium not-italic leading-snug sm:text-[18px]";
+  const parentsLine = "mx-auto mb-1 mt-2 block max-w-[26rem] text-balance text-[16px] font-medium not-italic leading-snug sm:text-[18px]";
   /** Burmese: break lines only between words (the browser has no Burmese word list). */
   const keepWords = (text: string) =>
     locale === "my"
@@ -114,15 +114,15 @@ export function HeroInvitation() {
           <motion.div {...item(2)} className="relative flex items-center justify-center">
             <Laurel size={92} className="absolute -left-3 top-[55%] hidden -translate-y-1/2 sm:block" />
             <h1 className="font-display font-semibold italic leading-[1.08] text-cocoa-gradient">
-              <span className="block text-[30px] sm:text-[44px]">{groomFullName}</span>
               {groomParents && (
                 <span className={parentsLine}>{t("invitation.sonOf", { parents: groomParents })}</span>
               )}
+              <span className="block text-[30px] sm:text-[44px]">{groomFullName}</span>
               <span className="block font-script text-[30px] font-normal not-italic text-gold-deep sm:text-[38px]">&amp;</span>
-              <span className="block text-[30px] sm:text-[44px]">{brideFullName}</span>
               {brideParents && (
                 <span className={parentsLine}>{t("invitation.daughterOf", { parents: brideParents })}</span>
               )}
+              <span className="block text-[30px] sm:text-[44px]">{brideFullName}</span>
             </h1>
             <Laurel size={92} flip className="absolute -right-3 top-[55%] hidden -translate-y-1/2 sm:block" />
           </motion.div>

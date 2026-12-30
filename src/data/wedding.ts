@@ -132,13 +132,13 @@ export const wedding = {
    */
   familiesPage: {
     groomFamily: {
-      /** Supplied 2026-12-30. Also shown under the groom's name on the invitation card; empty → hidden there. */
+      /** Supplied 2026-12-30. Also shown above the groom's name on the invitation card; empty → hidden there. */
       parents: "Mr. Htoo Tha & Mrs. Khin Nyine" as Localizable,
       /** PLACEHOLDER — one or more paragraphs written or approved by the couple. */
       story: [] as Localizable<string[]>,
     },
     brideFamily: {
-      /** Supplied 2026-12-30. Also shown under the bride's name on the invitation card; empty → hidden there. */
+      /** Supplied 2026-12-30. Also shown above the bride's name on the invitation card; empty → hidden there. */
       parents: "Mr. Saw Ba Aung Gyi & Mrs. Naw Khu Htoo" as Localizable,
       /** PLACEHOLDER */
       story: [] as Localizable<string[]>,
